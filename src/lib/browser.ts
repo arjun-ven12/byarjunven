@@ -35,18 +35,45 @@ declare global {
 
 function highlightSection() {
   if (location.pathname !== '/') return;
-  const nav = document.querySelector('.primary-nav');
-  const anchors = nav?.querySelectorAll<HTMLAnchorElement>('a');
-  if (!anchors) return;
-  const active = Array.from(anchors).find((anchor) => anchor.hash && anchor.hash === location.hash);
-  for (const anchor of anchors) {
-    if (anchor === active) anchor.setAttribute('aria-current', 'location');
-    else if (!active && !anchor.hash && anchor.getAttribute('href') === '/') anchor.setAttribute('aria-current', 'page');
-    else anchor.removeAttribute('aria-current');
+  for (const nav of document.querySelectorAll('.primary-nav, .mobile-nav')) {
+    const anchors = nav.querySelectorAll<HTMLAnchorElement>('a');
+    const active = Array.from(anchors).find((anchor) => anchor.hash && anchor.hash === location.hash);
+    for (const anchor of anchors) {
+      if (anchor === active) anchor.setAttribute('aria-current', 'location');
+      else if (!active && anchor.getAttribute('href') === '/') anchor.setAttribute('aria-current', 'page');
+      else anchor.removeAttribute('aria-current');
+    }
   }
 }
 highlightSection();
 addEventListener('hashchange', highlightSection);
+
+const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+const more = mobileNav?.querySelector<HTMLDetailsElement>('details');
+const moreToggle = more?.querySelector<HTMLElement>('summary');
+if (mobileNav && more && moreToggle) {
+  document.addEventListener('click', (event) => {
+    if (!more.open || !(event.target instanceof Element)) return;
+    if (!more.contains(event.target) || event.target.closest('a')) {
+      if (more.contains(event.target)) moreToggle.focus({ preventScroll: true });
+      more.open = false;
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !more.open) return;
+    if (more.contains(document.activeElement)) moreToggle.focus();
+    more.open = false;
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!(event.target instanceof HTMLElement) || mobileNav.contains(event.target)) return;
+    more.open = false;
+    const dock = mobileNav.getBoundingClientRect();
+    const target = event.target.getBoundingClientRect();
+    if (dock.height && target.bottom > dock.top && target.top < innerHeight) {
+      event.target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+}
 
 analytics('pageview');
 document.addEventListener('click', (event) => {
