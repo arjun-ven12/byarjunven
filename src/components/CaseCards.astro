@@ -2,15 +2,22 @@
 import { studies } from '../lib/site';
 ---
 <div class="case-grid">
-  {Object.entries(studies).map(([slug, study]) => (
-    <a class="case-card" href={`/work/${slug}/`}>
-      <div class="case-image">
-        <img src={`/images/${slug}-640.webp`} srcset={`/images/${slug}-640.webp 640w, /images/${slug}-1200.webp 1200w`}
-          sizes="(max-width: 680px) 92vw, (max-width: 1300px) 45vw, 600px"
-          width={640} height={slug === 'blacksealed' ? 310 : 427} alt={study.imageAlt} loading="lazy" decoding="async" />
-      </div>
-      <p class="kicker">{study.name} <span aria-hidden="true">/</span> {study.category}</p>
-      <h3>{study.title} <span aria-hidden="true">↗</span></h3>
-    </a>
-  ))}
+  {Object.entries(studies).map(([slug, study]) => {
+    const display = slug === 'displayzen';
+    const image = display ? 'displayzen-apps' : slug;
+    const large = display ? 1080 : 1200;
+    return (
+      <a class:list={['case-card', `case-preview-${slug}`]} href={`/work/${slug}/`}>
+        <div class="case-image">
+          <img src={`/images/${image}-640.webp`} srcset={`/images/${image}-640.webp 640w, /images/${image}-${large}.webp ${large}w`}
+            sizes="(max-width: 740px) 90vw, 43vw" width={640} height={display ? 350 : 310}
+            alt={display ? 'DisplayZen wallpaper designs shown on Android phones in the original app case study' : study.imageAlt}
+            loading="lazy" decoding="async" />
+        </div>
+        <div class="case-meta"><strong>{study.name}</strong><span class="kicker">{study.category}</span></div>
+        <h3>{study.title} <span aria-hidden="true">↗</span></h3>
+        <p class="case-preview-detail">{study.preview}</p>
+      </a>
+    );
+  })}
 </div>

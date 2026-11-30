@@ -1,0 +1,17 @@
+---
+import { formatDate, readTime, type Essay } from '../lib/writing';
+interface Props { essay: Essay; heading?: 'h2' | 'h3'; }
+const { essay, heading: Heading = 'h2' } = Astro.props;
+---
+<a class="featured-essay" href={`/writing/${essay.id}/`}>
+  <div>
+    <p class="kicker">Featured essay</p>
+    <Heading>{essay.data.title}</Heading>
+    {essay.data.description && <p class="featured-deck">{essay.data.description}</p>}
+    <div class="featured-meta">
+      {essay.data.published && <time datetime={essay.data.published.toISOString()}>{formatDate(essay.data.published)}</time>}
+      <span>{readTime(essay.body ?? '')} min read</span>
+    </div>
+  </div>
+  <span class="featured-link">Read the essay <span aria-hidden="true">↗</span></span>
+</a>

@@ -10,8 +10,8 @@ const id = `letters-${source}`;
 ---
 <section class:list={['newsletter', { 'newsletter-page': standalone }]} id={source === 'home' ? 'newsletter' : undefined} aria-labelledby={id}>
   <div class="frame newsletter-inner">
-    <div>
-      <p class="newsletter-brand"><span aria-hidden="true">✳</span> {letters.masthead}</p>
+    <div class="newsletter-editorial">
+      <p class="newsletter-brand"><span aria-hidden="true">✳</span> {letters.name}</p>
       <p class="kicker byline">{letters.byline}</p>
       <Title id={id}>{letters.headline}</Title>
       <p class="newsletter-deck">{letters.description}</p>
@@ -22,7 +22,7 @@ const id = `letters-${source}`;
         <div class="form-trap" aria-hidden="true"><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <label class="form-label" for={`email-${source}`}>Email address</label>
         <div class="signup-row">
-          <input id={`email-${source}`} name="email" type="email" autocomplete="email" required maxlength="254" />
+          <input id={`email-${source}`} name="email" type="email" autocapitalize="off" spellcheck="false" autocomplete="email" required maxlength="254" />
           <button type="submit" class="button button-light">Subscribe <span aria-hidden="true">↗</span></button>
         </div>
         <div class="consent-row">

@@ -1,15 +1,25 @@
 ---
-interface Props { kind: string; }
-const { kind } = Astro.props;
+interface Props { kind: string; preload?: boolean; }
+const { kind, preload = false } = Astro.props;
 ---
-<div class:list={['product-art', kind === 'athena' ? 'agent-art' : 'quant-art']} aria-hidden="true">
-  {kind === 'athena' ? (
-    <div class="orbit-art">
-      <i></i><i></i><i></i><i></i><i></i><b></b>
+{kind === 'athena' ? (
+  <figure class="product-visual athena-visual">
+    <div class="agent-flow" role="img" aria-label="An illustrative flow from an objective through two specialized agents to a research brief">
+      <div class="flow-objective">Objective</div>
+      <ul role="list">
+        <li>Research agent</li>
+        <li>Synthesis agent</li>
+      </ul>
+      <div class="flow-output">Research brief</div>
     </div>
-  ) : (
-    <div class="quant-mark">
-      {[25, 41, 36, 65, 50, 92, 62, 75, 108, 85, 125, 110, 148, 108, 155, 129].map((height, index) => <i style={`--bar:${height};--index:${index}`}></i>)}
-    </div>
-  )}
-</div>
+    <figcaption>Illustrative agent workflow</figcaption>
+  </figure>
+) : (
+  <figure class="product-visual quant-visual">
+    <img src="/images/quant-portfolio.webp" srcset="/images/quant-portfolio-small.webp 640w, /images/quant-portfolio.webp 1040w"
+      sizes="(max-width: 740px) 90vw, 52vw" width="1040" height="555"
+      alt="Quant’s Trade demo portfolio with cash, simulated profit and loss, post-trade exposure, and a chart"
+      loading={preload ? 'eager' : 'lazy'} decoding="async" />
+    <figcaption>Portfolio view · Quant’s Trade demo data</figcaption>
+  </figure>
+)}
