@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+---
+<Base title="Privacy" description="How Arjun Ven handles newsletter signup information and website analytics.">
+  <article class="frame">
+    <header class="page-heading article-heading"><h1>Privacy</h1></header>
+    <div class="article-body small-page">
+      <h2>Newsletter</h2>
+      <p>When you sign up, your email address and the signup location are sent to MailerLite to manage your subscription. You can unsubscribe using the link in any issue.</p>
+      <h2>Website analytics</h2>
+      <p>When enabled, website analytics count page views, broad referral sources, product link clicks, and accepted signups. These analytics use no cookies and contain no email addresses or full referral URLs.</p>
+      <h2>Contact</h2>
+      <p>For questions about your information, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </article>
+</Base>

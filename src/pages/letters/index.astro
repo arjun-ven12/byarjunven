@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { letters } from '../../lib/site';
+---
+<Base title={letters.name} description={letters.description}>
+  <Newsletter source="newsletter" standalone />
+</Base>

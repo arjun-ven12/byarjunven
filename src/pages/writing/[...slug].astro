@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import WritingList from '../../components/WritingList.astro';
+import { getWriting, readTime, formatDate, type Essay } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const { published } = await getWriting();
+  return published.map((essay) => {
+    const related = published.filter((other) => other.id !== essay.id)
+      .map((other) => ({ other, overlap: other.data.tags.filter((tag) => essay.data.tags.includes(tag)).length }))
+      .sort((a, b) => b.overlap - a.overlap)
+      .slice(0, 3).map(({ other }) => other);
+    return { params: { slug: essay.id }, props: { essay, related } };
+  });
+}
+interface Props { essay: Essay; related: Essay[]; }
+const { essay, related } = Astro.props;
+const { Content } = await render(essay);
+const { title, published, description } = essay.data;
+---
+<Base {title} {description} article={published ? { published: published.toISOString() } : undefined}>
+  <article class="frame" data-reader>
+    <progress class="reading-progress" aria-label="Reading progress" max="100" value="0" hidden></progress>
+    <header class="page-heading article-heading">
+      <a href="/writing/" class="text-link"><span aria-hidden="true">←</span> Writing</a>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      <p class="entry-meta">
+        <span>Arjun Ven</span>
+        {published && <time datetime={published.toISOString()}>{formatDate(published)}</time>}
+        <span>{readTime(essay.body ?? '')} min read</span>
+      </p>
+    </header>
+    <div class="article-body"><Content /></div>
+  </article>
+  {related.length > 0 && (
+    <section class="frame related" aria-labelledby="related-title">
+      <h2 id="related-title">Related essays</h2>
+      <WritingList essays={related} />
+    </section>
+  )}
+  <Newsletter source="article" />
+</Base>

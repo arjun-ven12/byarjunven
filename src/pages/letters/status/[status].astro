@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { subscriptionMessages, type SubscriptionStatus } from '../../../lib/subscription';
+
+export function getStaticPaths() {
+  return Object.keys(subscriptionMessages).map((status) => ({ params: { status } }));
+}
+const status = Astro.params.status as SubscriptionStatus;
+---
+<Base title="Subscription status" description="Your Letters from Arjun subscription status." noindex>
+  <header class="frame page-heading">
+    <p class="kicker accent">Letters from Arjun</p>
+    <h1>{status === 'accepted' ? 'Thanks for signing up.' : 'Subscription status'}</h1>
+    <p role="status">{subscriptionMessages[status]}</p>
+    <div class="actions"><a class="button button-dark" href="/letters/">Back to newsletter <span aria-hidden="true">↗</span></a></div>
+  </header>
+</Base>

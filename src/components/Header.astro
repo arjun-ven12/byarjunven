@@ -1,0 +1,26 @@
+---
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Writing', href: '/writing/' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Case Studies', href: '/#case-studies' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
+const path = Astro.url.pathname;
+function current(href: string) {
+  if (href === '/') return path === '/';
+  if (href === '/#products') return path.startsWith('/products/');
+  if (href === '/#case-studies') return path.startsWith('/work/');
+  return href.startsWith('/writing/') && path.startsWith('/writing/');
+}
+---
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="/" aria-label="Arjun Ven home">Arjun Ven<span>.</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      {links.map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button button-outline header-cta" href="/letters/" aria-current={path === '/letters/' ? 'page' : undefined}>Subscribe <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

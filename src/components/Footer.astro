@@ -1,0 +1,17 @@
+---
+import { site } from '../lib/site';
+---
+<footer class="footer">
+  <div class="frame">
+    <div class="footer-main">
+      <a class="wordmark" href="/" aria-label="Arjun Ven home">Arjun Ven<span>.</span></a>
+      <nav aria-label="Footer">
+        <a href="/writing/">Writing</a><a href="/#products">Products</a><a href="/#case-studies">Case Studies</a><a href="/letters/">Newsletter</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <small>© {new Date().getUTCFullYear()} Arjun Ven</small>
+      <small><a href="/privacy/">Privacy</a><a href={'mailto:' + site.email}>{site.email}</a></small>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+---
+interface Props { kind: string; }
+const { kind } = Astro.props;
+---
+<div class:list={['product-art', kind === 'athena' ? 'agent-art' : 'quant-art']} aria-hidden="true">
+  {kind === 'athena' ? (
+    <div class="orbit-art">
+      <i></i><i></i><i></i><i></i><i></i><b></b>
+    </div>
+  ) : (
+    <div class="quant-mark">
+      {[25, 41, 36, 65, 50, 92, 62, 75, 108, 85, 125, 110, 148, 108, 155, 129].map((height, index) => <i style={`--bar:${height};--index:${index}`}></i>)}
+    </div>
+  )}
+</div>

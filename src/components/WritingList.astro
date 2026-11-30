@@ -1,0 +1,22 @@
+---
+import { readTime, formatDate, type Essay } from '../lib/writing';
+interface Props { essays: Essay[]; upcoming?: boolean; showStatus?: boolean; }
+const { essays, upcoming = false, showStatus = false } = Astro.props;
+---
+<ol class="editorial-list" role="list">
+  {essays.map((essay) => (
+    <li>
+      {upcoming ? (
+        <div class="editorial-row"><h3>{essay.data.title}</h3>{showStatus && <span class="entry-status">Upcoming</span>}</div>
+      ) : (
+        <a class="editorial-row" href={`/writing/${essay.id}/`}>
+          <div><h3>{essay.data.title}</h3>{essay.data.description && <p>{essay.data.description}</p>}</div>
+          <span class="entry-meta">
+            {essay.data.published && <time datetime={essay.data.published.toISOString()}>{formatDate(essay.data.published)}</time>}
+            <span>{readTime(essay.body ?? '')} min read <span class="arrow" aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      )}
+    </li>
+  ))}
+</ol>

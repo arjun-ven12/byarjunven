@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import WritingList from '../../components/WritingList.astro';
+import { formatDate, getWriting, readTime } from '../../lib/writing';
+const { published, upcoming, featured } = await getWriting();
+---
+<Base title="Writing" description="Essays by Arjun Ven on human nature, technology, and the ideas that shape how we think and build.">
+  <header class="frame page-heading">
+    <p class="kicker accent">By Arjun Ven</p>
+    <h1>Writing</h1>
+    <p>Essays on human nature, technology, and the ideas that shape how we think and build.</p>
+  </header>
+  <div class="frame archive">
+    {featured && (
+      <section class="featured" aria-labelledby="featured-title">
+        <p class="kicker accent">Featured essay</p>
+        <h2 id="featured-title">{featured.data.title}</h2>
+        <p>{featured.data.description}</p>
+        <p class="entry-meta">
+          {featured.data.published && <time datetime={featured.data.published.toISOString()}>{formatDate(featured.data.published)}</time>}
+          <span>{readTime(featured.body ?? '')} min read</span>
+        </p>
+        <a class="text-link" href={`/writing/${featured.id}/`}>Read the essay <span aria-hidden="true">↗</span></a>
+      </section>
+    )}
+    {published.length > 0 && (
+      <section class="archive-group" aria-labelledby="archive-title">
+        <h2 id="archive-title">Essay archive</h2>
+        <WritingList essays={published} />
+      </section>
+    )}
+    {upcoming.length > 0 && (
+      <section class="archive-group" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">Upcoming essays</h2>
+        <WritingList essays={upcoming} upcoming />
+      </section>
+    )}
+  </div>
+  <Newsletter source="writing" />
+</Base>

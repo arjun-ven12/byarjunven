@@ -1,0 +1,16 @@
+---
+import { studies } from '../lib/site';
+---
+<div class="case-grid">
+  {Object.entries(studies).map(([slug, study]) => (
+    <a class="case-card" href={`/work/${slug}/`}>
+      <div class="case-image">
+        <img src={`/images/${slug}-640.webp`} srcset={`/images/${slug}-640.webp 640w, /images/${slug}-1200.webp 1200w`}
+          sizes="(max-width: 680px) 92vw, (max-width: 1300px) 45vw, 600px"
+          width={640} height={slug === 'blacksealed' ? 310 : 427} alt={study.imageAlt} loading="lazy" decoding="async" />
+      </div>
+      <p class="kicker">{study.name} <span aria-hidden="true">/</span> {study.category}</p>
+      <h3>{study.title} <span aria-hidden="true">↗</span></h3>
+    </a>
+  ))}
+</div>

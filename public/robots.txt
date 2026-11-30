@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /letters/status/
+
+Sitemap: https://arjunven.com/sitemap-index.xml

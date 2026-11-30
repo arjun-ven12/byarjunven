@@ -1,0 +1,23 @@
+---
+import { testimonials } from '../lib/testimonials';
+---
+{testimonials.length > 0 && (
+  <section class="section-pad frame" aria-labelledby="testimonials-title">
+    <div class="section-intro">
+      <p class="kicker accent">Testimonials</p>
+      <h2 id="testimonials-title">The work, in their words.</h2>
+      <p>Good work leaves an impression. Perspectives from clients, collaborators, and people who've experienced our products firsthand.</p>
+    </div>
+    <div class="testimonial-grid">
+      {testimonials.map((item) => (
+        <figure>
+          <blockquote>{item.quote}</blockquote>
+          <figcaption>
+            {item.image && <img src={item.image} alt="" width="44" height="44" loading="lazy" />}
+            <p>{item.source ? <a href={item.source}>{item.name}</a> : item.name}<br /><small>{item.attribution}</small></p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,116 @@
+import { subscriptionMessages, type SubscriptionStatus } from './subscription';
+
+function referral() {
+  const campaign = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase();
+  const networks = new Set(['instagram', 'linkedin', 'github', 'x', 'twitter', 'facebook', 'newsletter']);
+  if (campaign && networks.has(campaign)) return campaign === 'twitter' ? 'x' : campaign;
+  if (!document.referrer) return campaign ? 'other' : 'direct';
+  try {
+    const host = new URL(document.referrer).hostname.toLowerCase();
+    if (host === location.hostname) return 'internal';
+    for (const [domain, name] of Object.entries({
+      'instagram.com': 'instagram', 'linkedin.com': 'linkedin', 'lnkd.in': 'linkedin',
+      'github.com': 'github', 'x.com': 'x', 'twitter.com': 'x', 't.co': 'x',
+      'facebook.com': 'facebook', 'google.com': 'search', 'bing.com': 'search', 'duckduckgo.com': 'search',
+    })) {
+      if (host === domain || host.endsWith('.' + domain)) return name;
+    }
+    return 'other';
+  } catch {
+    return 'other';
+  }
+}
+
+function analytics(event: 'pageview' | 'product_cta', product?: string) {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (import.meta.env.DEV) return;
+  const payload = new URLSearchParams({ event, page: location.pathname, referral: referral() });
+  if (product) payload.set('product', product);
+  navigator.sendBeacon?.('/api/analytics', payload);
+}
+
+declare global {
+  interface Navigator { readonly globalPrivacyControl?: boolean; }
+}
+
+function highlightSection() {
+  if (location.pathname !== '/') return;
+  const nav = document.querySelector('.primary-nav');
+  const anchors = nav?.querySelectorAll<HTMLAnchorElement>('a');
+  if (!anchors) return;
+  const active = Array.from(anchors).find((anchor) => anchor.hash && anchor.hash === location.hash);
+  for (const anchor of anchors) {
+    if (anchor === active) anchor.setAttribute('aria-current', 'location');
+    else if (!active && !anchor.hash && anchor.getAttribute('href') === '/') anchor.setAttribute('aria-current', 'page');
+    else anchor.removeAttribute('aria-current');
+  }
+}
+highlightSection();
+addEventListener('hashchange', highlightSection);
+
+analytics('pageview');
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLElement>('[data-product-event]');
+  if (link) analytics('product_cta', link.dataset.productEvent);
+});
+
+for (const form of document.querySelectorAll<HTMLFormElement>('[data-newsletter]')) {
+  const status = form.querySelector<HTMLElement>('.form-status');
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (!status || !button) continue;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    status.dataset.state = 'pending';
+    status.textContent = 'Subscribing…';
+    button.disabled = true;
+    try {
+      const payload = new URLSearchParams();
+      for (const [name, value] of new FormData(form)) {
+        if (typeof value === 'string') payload.append(name, value);
+      }
+      payload.set('page', location.pathname);
+      if (!navigator.globalPrivacyControl && navigator.doNotTrack !== '1') payload.set('referral', referral());
+      const response = await fetch(form.action, {
+        method: 'POST', headers: { Accept: 'application/json' }, body: payload, signal: AbortSignal.timeout(12000),
+      });
+      const result = await response.json() as { status?: SubscriptionStatus };
+      const key = result?.status;
+      const state = key && Object.hasOwn(subscriptionMessages, key) && (key === 'accepted') === response.ok
+        ? key
+        : 'unavailable';
+      status.dataset.state = state;
+      status.textContent = subscriptionMessages[state];
+      if (state === 'accepted') form.reset();
+    } catch {
+      status.dataset.state = 'unavailable';
+      status.textContent = subscriptionMessages.unavailable;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+const reader = document.querySelector<HTMLElement>('[data-reader]');
+const progress = reader?.querySelector<HTMLProgressElement>('.reading-progress');
+if (reader && progress) {
+  progress.hidden = false;
+  let scheduled = false;
+  function update() {
+    if (!reader || !progress) return;
+    const box = reader.getBoundingClientRect();
+    const travel = Math.max(1, box.height - innerHeight);
+    progress.value = Math.min(100, Math.max(0, Math.round(-box.top * 100 / travel)));
+    scheduled = false;
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(update);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(reader);
+  update();
+}
