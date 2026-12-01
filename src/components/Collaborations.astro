@@ -1,9 +1,27 @@
 ---
-import { originalPortfolio } from '../lib/site';
+import { appCaseStudy, originalPortfolio } from '../lib/site';
 
-const collaborators = [
-  { name: 'Jan Mraz', role: 'Designer', href: 'https://adplist.org/mentors/jan-mraz' },
-  { name: 'Sahil Jasuja', handle: '@iamsahiljasuja', role: 'Marketer', href: 'https://thepausemarketing.com/' },
+interface Collaborator {
+  name: string;
+  handle?: string;
+  role: string;
+  profile?: { href: string; label: string };
+  testimonial?: string;
+}
+
+const collaborators: Collaborator[] = [
+  {
+    name: 'Jan Mraz',
+    role: 'Product & UX designer · Co-founder of Atheros',
+    profile: { href: 'https://builder.atheros.ai/about', label: 'Atheros founding team' },
+    testimonial: '#testimonial-jan-mraz',
+  },
+  {
+    name: 'Sahil Jasuja',
+    handle: '@iamsahiljasuja',
+    role: 'Marketing strategist · Founder of The Pause Marketing',
+    profile: { href: 'https://thepausemarketing.com/', label: 'The Pause Marketing' },
+  },
   { name: 'alexrcopy', role: 'Copywriter' },
   { name: 'i.copywrite_', role: 'Copywriter' },
   { name: 'yourwallpapers', role: 'Designer' },
@@ -11,20 +29,27 @@ const collaborators = [
 ---
 <section class="collaboration-band" id="collaborations" aria-labelledby="collaborations-title">
   <div class="frame section-pad collaboration-layout">
-    <div class="section-intro">
+    <div class="collaboration-intro">
       <h2 id="collaborations-title">Collaborations</h2>
       <p>Creators and professionals I worked with through DisplayZen.</p>
-      <a class="text-link" href={originalPortfolio + '#experience'}>Original portfolio <span aria-hidden="true">↗</span></a>
     </div>
+    <a class="collaboration-proof" href={appCaseStudy + '#results'}>
+      <strong>15+</strong>
+      <span>Creator collaborations reported by DisplayZen <small>Android app case study <span aria-hidden="true">↗</span></small></span>
+    </a>
     <ul class="collaboration-list" role="list">
       {collaborators.map(person => (
-        <li>
-          {person.href ? (
-            <a class="collaboration-name" href={person.href}>{person.name} <span aria-hidden="true">↗</span></a>
-          ) : <span class="collaboration-name">{person.name}</span>}
-          <span class="collaboration-meta">{person.role}{person.handle && <small>{person.handle}</small>}</span>
+        <li class:list={{ 'collaboration-featured': Boolean(person.profile) }}>
+          <h3 class="collaboration-name">{person.name}</h3>
+          <p class="collaboration-role">{person.role}</p>
+          {person.handle && <p class="collaboration-handle">{person.handle}</p>}
+          {person.profile && <div class="collaboration-links">
+            <a class="text-link" href={person.profile.href}>{person.profile.label} <span aria-hidden="true">↗</span></a>
+            {person.testimonial && <a class="text-link" href={person.testimonial}>DisplayZen eBook testimonial <span aria-hidden="true">↓</span></a>}
+          </div>}
         </li>
       ))}
     </ul>
+    <a class="text-link collaboration-archive" href={originalPortfolio + '#experience'}>Original collaborator roster <span aria-hidden="true">↗</span></a>
   </div>
 </section>

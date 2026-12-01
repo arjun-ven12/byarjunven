@@ -6,12 +6,14 @@ export interface Testimonial {
   attribution: string;
   image?: string;
   source: string;
+  id?: string;
 }
 
 export const testimonials: Testimonial[] = [
   {
     quote: 'This book is truly the best for any designer wanting to launch their own business.',
     name: 'Jan Mraz',
+    id: 'testimonial-jan-mraz',
     attribution: 'Designer · Market Driven Design eBook',
     source: originalPortfolio + '#experience',
   },
