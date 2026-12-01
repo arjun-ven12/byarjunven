@@ -17,21 +17,54 @@ const id = `letters-${source}`;
       <p class="newsletter-deck">{letters.description}</p>
     </div>
     <div class="newsletter-action">
-      <form data-newsletter action="/api/subscribe" method="post">
-        <input type="hidden" name="source" value={source} />
-        <div class="form-trap" aria-hidden="true"><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <label class="form-label" for={`email-${source}`}>Email address</label>
-        <div class="signup-row">
-          <input id={`email-${source}`} name="email" type="email" autocapitalize="off" spellcheck="false" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
-          <button type="submit" class="button button-light">Subscribe <span aria-hidden="true">↗</span></button>
+      {source === 'home' ? (
+        <div class="newsletter-embed" data-mailerlite>
+          <div class="ml-embedded" data-form="p1uxyc"></div>
+          <p class="embed-loading form-status" role="status">Loading signup…</p>
+          <p class="embed-fallback form-status" hidden>Signup is temporarily unavailable here. <a href="/letters/">Open the newsletter signup page</a>.</p>
+          <noscript><p class="form-status"><a href="/letters/">Open the newsletter signup page</a>.</p></noscript>
+          <template data-mailerlite-consent>
+            <div class="consent-row">
+              <label><input type="checkbox" required /> <span>I agree to receive {letters.name} by email.</span></label>
+              <a href="/privacy/">Privacy policy</a>
+            </div>
+          </template>
         </div>
-        <div class="consent-row">
-          <label><input type="checkbox" name="consent" value="yes" required /> <span>I agree to receive {letters.name} by email.</span></label>
-          <a href="/privacy/">Privacy policy</a>
-        </div>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
+      ) : (
+        <form data-newsletter action="/api/subscribe" method="post">
+          <input type="hidden" name="source" value={source} />
+          <div class="form-trap" aria-hidden="true"><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="form-label" for={`email-${source}`}>Email address</label>
+          <div class="signup-row">
+            <input id={`email-${source}`} name="email" type="email" autocapitalize="off" spellcheck="false" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+            <button type="submit" class="button button-light">Subscribe <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="consent-row">
+            <label><input type="checkbox" name="consent" value="yes" required /> <span>I agree to receive {letters.name} by email.</span></label>
+            <a href="/privacy/">Privacy policy</a>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      )}
       <p class="signoff">{letters.signoff}</p>
     </div>
   </div>
 </section>
+
+<script>
+  import '../lib/mailerlite-embed';
+</script>
+
+<style>
+  .newsletter-embed:not([data-ready]) :global(.ml-embedded) { display: none; }
+  .newsletter-embed .embed-loading { display: none; }
+  .newsletter-embed[data-loading]:not([data-settled]) .embed-loading { display: block; }
+
+  .newsletter-embed :global(.ml-form-embedContent),
+  .newsletter-embed :global(.ml-form-embedPermissions),
+  .newsletter-embed :global(.ml-mobileButton-horizontal) { display: none; }
+
+  .newsletter-embed :global(.ml-button-horizontal button) { width: 100%; }
+  .newsletter-embed :global(.ml-button-horizontal .loading) { pointer-events: none; }
+  .newsletter-embed :global(input[aria-invalid="true"]) { border-color: var(--form-invalid); }
+</style>
