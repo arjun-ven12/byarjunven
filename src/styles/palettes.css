@@ -21,6 +21,37 @@
   --quant-frame: #0d1821;
   --quant-line: #304354;
   --quant-caption: #bbcfd7;
+
+  --editorial-hover: var(--accent);
+  --control-edge: var(--line-strong);
+  --skip-link-ink: white;
+  --hero-cta-fill: var(--ink);
+  --hero-cta-hover: var(--editorial-hover);
+  --hero-secondary-ink: var(--ink);
+  --technical-accent: var(--accent);
+  --technical-hover: var(--editorial-hover);
+  --technical-rule: var(--line);
+  --technical-divider: var(--line-strong);
+  --technical-workflow: var(--wash);
+  --technical-panel: var(--surface);
+  --products-bg: transparent;
+  --product-cta-fill: var(--ink);
+  --product-cta-hover: var(--editorial-hover);
+
+  --newsletter-bg: var(--dark);
+  --newsletter-ink: var(--on-dark);
+  --newsletter-muted: var(--muted-dark);
+  --newsletter-detail: var(--soft-accent);
+  --newsletter-rule: var(--dark-line);
+  --newsletter-field: var(--dark-raised);
+  --newsletter-field-edge: var(--field-edge);
+  --newsletter-cta-fill: var(--on-dark);
+  --newsletter-cta-hover: var(--tint);
+  --newsletter-cta-ink: var(--ink);
+  --form-pending: #f7ddb2;
+  --form-accepted: #cde7c6;
+  --form-invalid: #ffc6af;
+  --case-image-frame: #020204;
 }
 
 :root[data-palette="refined"] {
@@ -96,4 +127,63 @@
   --quant-frame: #202126;
   --quant-line: #4d4f5c;
   --quant-caption: #d6d7e3;
+}
+
+/* The hybrids share an editorial foundation. Blue is scoped to technical surfaces and Letters. */
+:root:is([data-palette="warm-hybrid"], [data-palette="balanced-hybrid"]) {
+  --paper: #f6f1ea;
+  --wash: #eee6dc;
+  --surface: #e9dfd3;
+  --ink: #1f1e1c;
+  --muted: #5b544d;
+  --line: #d8d0c7;
+  --line-strong: #c9b9ae;
+  --accent: #6b3a3a;
+  --editorial-hover: #4a2727;
+  --soft-accent: #d8a7a2;
+  --tint: #e9d0ca;
+  --control-edge: #86766b;
+  --dark: #252220;
+  --dark-line: #6c625c;
+  --on-dark: var(--paper);
+  --muted-dark: #ded3c9;
+
+  --navy: #183047;
+  --navy-hover: #263f56;
+  --slate: #466279;
+  --slate-strong: #36546c;
+  --blue-gray: #d9e3ea;
+  --blue-wash: #e7edf1;
+  --blue-line: #b7c8d3;
+
+  --hero-cta-fill: var(--navy);
+  --hero-cta-hover: var(--navy-hover);
+  --hero-secondary-ink: var(--accent);
+  --technical-accent: var(--slate);
+  --technical-hover: var(--navy);
+  --product-cta-fill: var(--navy);
+  --product-cta-hover: var(--navy-hover);
+
+  --newsletter-bg: var(--navy);
+  --newsletter-muted: var(--blue-gray);
+  --newsletter-detail: #b6cadb;
+  --newsletter-rule: #5f778c;
+  --newsletter-field: #233d54;
+  --newsletter-field-edge: #849eb2;
+  --newsletter-cta-hover: var(--blue-gray);
+  --newsletter-cta-ink: var(--navy);
+}
+
+:root[data-palette="balanced-hybrid"] {
+  --products-bg: var(--blue-wash);
+  --technical-workflow: var(--blue-gray);
+  --technical-panel: var(--blue-gray);
+  --technical-rule: var(--blue-line);
+  --technical-divider: var(--blue-line);
+  --technical-accent: var(--slate-strong);
+  --product-cta-fill: var(--slate-strong);
+  --product-cta-hover: var(--navy);
+  --newsletter-field: #29455e;
+  --newsletter-cta-fill: var(--blue-gray);
+  --newsletter-cta-hover: var(--paper);
 }

@@ -72,32 +72,34 @@ const inquiries = [
     <p class="credentials-note"><a href={originalPortfolio + '#experience'}>Accenture · Business Analyst Intern <span aria-hidden="true">↗</span></a></p>
   </section>
 
-  <section class="frame section-pad product-showcase" id="products" aria-labelledby="products-title">
-    <div class="section-intro">
-      <p class="kicker accent">Products</p>
-      <h2 id="products-title">Built for what comes next.</h2>
-      <p>Making advanced technology more accessible through thoughtfully engineered products and systems.</p>
-    </div>
-    <div class="showcase-list">
-      {products.map((product) => (
-        <article class="showcase-item">
-          <header class="showcase-heading">
-            <p class="kicker accent">{product.category}</p>
-            <h3>{product.name}</h3>
-            <p class="showcase-deck">{product.title}</p>
-          </header>
-          <ProductArt kind={product.slug} />
-          <div class="showcase-copy">
-            {product.description.map(paragraph => <p>{paragraph}</p>)}
-            {product.slug === 'athena' && <ul class="showcase-labels" role="list">
-              {product.labels.slice(0, 2).map(label => <li>{label}</li>)}
-            </ul>}
-            <a class="button button-dark" data-product-event={product.slug} href={`/products/${product.slug}/`}>Explore {product.name} <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
+  <div class="products-band">
+    <section class="frame section-pad product-showcase" id="products" aria-labelledby="products-title">
+      <div class="section-intro">
+        <p class="kicker accent">Products</p>
+        <h2 id="products-title">Built for what comes next.</h2>
+        <p>Making advanced technology more accessible through thoughtfully engineered products and systems.</p>
+      </div>
+      <div class="showcase-list">
+        {products.map((product) => (
+          <article class="showcase-item">
+            <header class="showcase-heading">
+              <p class="kicker accent">{product.category}</p>
+              <h3>{product.name}</h3>
+              <p class="showcase-deck">{product.title}</p>
+            </header>
+            <ProductArt kind={product.slug} />
+            <div class="showcase-copy">
+              {product.description.map(paragraph => <p>{paragraph}</p>)}
+              {product.slug === 'athena' && <ul class="showcase-labels" role="list">
+                {product.labels.slice(0, 2).map(label => <li>{label}</li>)}
+              </ul>}
+              <a class="button button-dark" data-product-event={product.slug} href={`/products/${product.slug}/`}>Explore {product.name} <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
 
   <section class="writing-band" id="writing" aria-labelledby="writing-title">
     <div class="frame section-pad writing-layout">
