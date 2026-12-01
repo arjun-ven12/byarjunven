@@ -17,7 +17,7 @@ const id = `letters-${source}`;
       <p class="newsletter-deck">{letters.description}</p>
     </div>
     <div class="newsletter-action">
-      {source === 'home' ? (
+      {source === 'home' && import.meta.env.MAILERLITE_EMBED === 'true' ? (
         <div class="newsletter-embed" data-mailerlite>
           <div class="ml-embedded" data-form="p1uxyc"></div>
           <p class="embed-loading form-status" role="status">Loading signup…</p>

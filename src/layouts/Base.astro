@@ -49,6 +49,8 @@ const structured = article ? {
     <meta name="twitter:image" content={imageUrl} />
     {structured && <script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, '\\u003c')} />}
     <slot name="head" />
+    {import.meta.env.MAILERLITE_EMBED === 'true' && (
+      <Fragment>
     <!-- MailerLite Universal -->
     <script is:inline>
         (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -58,6 +60,8 @@ const structured = article ? {
         ml('account', '2834199');
     </script>
     <!-- End MailerLite Universal -->
+      </Fragment>
+    )}
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
