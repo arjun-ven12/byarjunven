@@ -187,3 +187,86 @@
   --newsletter-cta-fill: var(--blue-gray);
   --newsletter-cta-hover: var(--paper);
 }
+
+:root:is([data-palette="porcelain"], [data-palette="editorial-white"]) {
+  --paper: #f6f2ec;
+  --wash: #eee8df;
+  --surface: #eae3da;
+  --ink: #1f2529;
+  --muted: #4a5155;
+  --line: #d7d0c7;
+  --line-strong: #c1b9b0;
+  --accent: #733e3d;
+  --editorial-hover: #532b2a;
+  --control-edge: #86766b;
+  --tint: #e7d5d0;
+
+  --navy: #172d40;
+  --navy-hover: #233e54;
+  --slate: #54738b;
+  --slate-ink: #49677d;
+  --porcelain: #edf2f5;
+  --blue-gray: #e9eef2;
+  --blue-rule: #c4cfd6;
+  --blue-detail: #ccdbe6;
+
+  --achievements-bg: var(--porcelain);
+  --achievement-ink: var(--navy);
+  --writing-bg: var(--blue-gray);
+  --collaboration-bg: var(--porcelain);
+  --cool-rule: var(--blue-rule);
+
+  --hero-cta-fill: var(--navy);
+  --hero-cta-hover: var(--navy-hover);
+  --hero-secondary-ink: var(--slate-ink);
+  --technical-accent: var(--slate-ink);
+  --technical-hover: var(--navy);
+  --technical-rule: var(--blue-rule);
+  --technical-divider: var(--blue-rule);
+  --technical-workflow: var(--blue-gray);
+  --technical-panel: var(--porcelain);
+  --product-cta-fill: var(--slate);
+  --product-cta-hover: var(--navy);
+  --product-cta-ink: white;
+
+  --newsletter-bg: var(--navy);
+  --newsletter-ink: var(--paper);
+  --newsletter-muted: var(--blue-detail);
+  --newsletter-detail: #b7d0e2;
+  --newsletter-rule: #587084;
+  --newsletter-field: #223e53;
+  --newsletter-field-edge: #91a9bc;
+  --newsletter-cta-fill: var(--paper);
+  --newsletter-cta-hover: var(--blue-detail);
+  --newsletter-cta-ink: var(--navy);
+}
+
+:root[data-palette="editorial-white"] {
+  --white: #ffffff;
+  --ivory: #f6f2ec;
+  --paper: #faf9f6;
+  --wash: #efeae3;
+  --writing-bg: #e9eff4;
+  --surface: var(--wash);
+  --neutral-rule: #dfd9d1;
+  --line: var(--neutral-rule);
+  --line-strong: #c9c1b7;
+
+  --achievements-bg: var(--white);
+  --products-bg: var(--ivory);
+  --case-studies-bg: var(--white);
+  --collaboration-bg: var(--ivory);
+  --testimonials-bg: var(--white);
+  --footer-bg: var(--paper);
+
+  --link-ink: var(--slate-ink);
+  --focus-ink: var(--navy);
+  --dock-detail: var(--blue-detail);
+  --dock-current: var(--navy-hover);
+  --technical-rule: var(--line);
+  --technical-divider: var(--line-strong);
+  --technical-workflow: var(--ivory);
+  --technical-panel: var(--paper);
+  --newsletter-ink: var(--ivory);
+  --newsletter-cta-fill: var(--ivory);
+}

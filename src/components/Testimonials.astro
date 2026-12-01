@@ -2,24 +2,26 @@
 import { testimonials } from '../lib/testimonials';
 ---
 {testimonials.length > 0 && (
-  <section class="section-pad frame testimonials" id="testimonials" aria-labelledby="testimonials-title">
-    <div class="section-intro">
-      <h2 id="testimonials-title">The work, in their words.</h2>
-      <p>Good work leaves an impression. Perspectives from clients, collaborators, and people who've experienced our products firsthand.</p>
-    </div>
-    <div class="testimonial-grid">
-      {testimonials.map((item, index) => (
-        <figure id={item.id} tabindex={item.id ? -1 : undefined} class:list={{ 'featured-testimonial': index === 0 }}>
-          <blockquote><p><span aria-hidden="true">“</span>{item.quote}<span aria-hidden="true">”</span></p></blockquote>
-          <figcaption>
-            {item.image && <img src={item.image} alt="" width="44" height="44" loading="lazy" decoding="async" />}
-            <div>
-              <a href={item.source}>{item.name} <span aria-hidden="true">↗</span></a>
-              <small>{item.attribution}</small>
-            </div>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+  <div class="testimonials-band">
+    <section class="section-pad frame testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-intro">
+        <h2 id="testimonials-title">The work, in their words.</h2>
+        <p>Good work leaves an impression. Perspectives from clients, collaborators, and people who've experienced our products firsthand.</p>
+      </div>
+      <div class="testimonial-grid">
+        {testimonials.map((item, index) => (
+          <figure id={item.id} tabindex={item.id ? -1 : undefined} class:list={{ 'featured-testimonial': index === 0 }}>
+            <blockquote><p><span aria-hidden="true">“</span>{item.quote}<span aria-hidden="true">”</span></p></blockquote>
+            <figcaption>
+              {item.image && <img src={item.image} alt="" width="44" height="44" loading="lazy" decoding="async" />}
+              <div>
+                <a href={item.source}>{item.name} <span aria-hidden="true">↗</span></a>
+                <small>{item.attribution}</small>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </div>
 )}

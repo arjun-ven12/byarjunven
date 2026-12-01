@@ -127,9 +127,9 @@ For campaign links, use values such as `utm_source=instagram` and `utm_source=li
 - The original mobile-app case study reports 10,000+ paid Android downloads across seven apps in 12 months. This figure is reported by DisplayZen and is distinct from unique paid users. The homepage also uses wallpaper artwork from that case study. [Mobile-app case study](https://arjunaravapalli.framer.website/work/mobile-app-monetization-ux-optimisation)
 - The original portfolio lists Accenture as a business analyst internship. The DisplayZen growth case study separately reports 200+ pre-launch waitlist signups. [Experience](https://arjunaravapalli.framer.website/#experience) · [Growth case study](https://arjunaravapalli.framer.website/work/product-monetisation-growth)
 
-## Final editorial preview
+## Editorial palettes
 
-The default palette retains the current ivory and rust colors. On local or `workers.dev` previews, add `?palette=refined`, `?palette=mineral`, or `?palette=monochrome` to compare the three alternatives. Production uses the default palette. The tokens are in `src/styles/palettes.css`.
+The default palette uses warm white, ivory, and deep navy. On local or `workers.dev` previews, add `?palette=porcelain` or `?palette=original` to review earlier treatments. Use `?palette=editorial-white` to return to the default. The tokens are in `src/styles/palettes.css`.
 
 ### Credibility and attribution
 
@@ -141,5 +141,5 @@ The default palette retains the current ivory and rust colors. On local or `work
 ### Awaiting approval
 
 - Confirm republishing permissions for collaborator and testimonial portraits or logos, and confirm current profile destinations for `alexrcopy`, `i.copywrite_`, and `yourwallpapers`. Preet.designs, Skelinrodriguez, and Droidbeauty appear in the older roster. Confirm whether to add them to the new roster.
-- Confirm Haris/Hariz Mazhar attribution and the preferred source version of the Amine Tiffrent and Raj Arya testimonials before expanding the selection. Select a color direction if the production palette should change.
+- Confirm Haris/Hariz Mazhar attribution and the preferred source version of the Amine Tiffrent and Raj Arya testimonials before expanding the selection.
 - Athena’s approved copy includes “objectices” and the fragment beginning “Helping individuals.” Its existing Enterprise Grade label stays on the dedicated page pending substantiation before wider use. Confirm the Free To Start and Business Solutions Available labels against the launch scope. The homepage retains the approved Quant’s Trade description, including the live-execution claim. Its dedicated page carries the documented availability context.

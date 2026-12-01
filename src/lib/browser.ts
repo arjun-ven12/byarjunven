@@ -1,19 +1,19 @@
 import { subscriptionMessages, type SubscriptionStatus } from './subscription';
 
 if (location.hostname.endsWith('.workers.dev') || ['localhost', '127.0.0.1'].includes(location.hostname)) {
-  const availablePalettes = new Set(['refined', 'mineral', 'monochrome', 'warm-hybrid', 'balanced-hybrid']);
+  const availablePalettes = new Set(['original', 'refined', 'mineral', 'monochrome', 'warm-hybrid', 'balanced-hybrid', 'porcelain', 'editorial-white']);
   const requested = new URLSearchParams(location.search).get('palette');
   const storageKey = 'arjun-preview-palette';
   let palette = requested;
   try {
-    if (requested === 'original') sessionStorage.removeItem(storageKey);
-    else if (requested && availablePalettes.has(requested)) sessionStorage.setItem(storageKey, requested);
+    if (requested && availablePalettes.has(requested)) sessionStorage.setItem(storageKey, requested);
     else if (!requested) palette = sessionStorage.getItem(storageKey);
   } catch {
     // Explicit preview links still work when browser storage is unavailable.
   }
   if (palette && availablePalettes.has(palette)) {
-    document.documentElement.dataset.palette = palette;
+    if (palette === 'original') delete document.documentElement.dataset.palette;
+    else document.documentElement.dataset.palette = palette;
     const background = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
   }
