@@ -1,0 +1,30 @@
+---
+import { originalPortfolio } from '../lib/site';
+
+const collaborators = [
+  { name: 'Jan Mraz', role: 'Designer', href: 'https://adplist.org/mentors/jan-mraz' },
+  { name: 'Sahil Jasuja', handle: '@iamsahiljasuja', role: 'Marketer', href: 'https://thepausemarketing.com/' },
+  { name: 'alexrcopy', role: 'Copywriter' },
+  { name: 'i.copywrite_', role: 'Copywriter' },
+  { name: 'yourwallpapers', role: 'Designer' },
+];
+---
+<section class="collaboration-band" id="collaborations" aria-labelledby="collaborations-title">
+  <div class="frame section-pad collaboration-layout">
+    <div class="section-intro">
+      <h2 id="collaborations-title">Collaborations</h2>
+      <p>Creators and professionals I worked with through DisplayZen.</p>
+      <a class="text-link" href={originalPortfolio + '#experience'}>Original portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="collaboration-list" role="list">
+      {collaborators.map(person => (
+        <li>
+          {person.href ? (
+            <a class="collaboration-name" href={person.href}>{person.name} <span aria-hidden="true">↗</span></a>
+          ) : <span class="collaboration-name">{person.name}</span>}
+          <span class="collaboration-meta">{person.role}{person.handle && <small>{person.handle}</small>}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

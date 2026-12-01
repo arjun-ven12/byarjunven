@@ -1,5 +1,15 @@
 import { subscriptionMessages, type SubscriptionStatus } from './subscription';
 
+if (location.hostname.endsWith('.workers.dev') || ['localhost', '127.0.0.1'].includes(location.hostname)) {
+  const palette = new URLSearchParams(location.search).get('palette');
+  if (palette === 'refined' || palette === 'mineral' || palette === 'monochrome') {
+    document.documentElement.dataset.palette = palette;
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+  }
+}
+
+
 function referral() {
   const campaign = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase();
   const networks = new Set(['instagram', 'linkedin', 'github', 'x', 'twitter', 'facebook', 'newsletter']);
@@ -35,6 +45,9 @@ declare global {
 
 function highlightSection() {
   if (location.pathname !== '/') return;
+  const headerCta = document.querySelector('.header-cta');
+  if (location.hash === '#newsletter') headerCta?.setAttribute('aria-current', 'location');
+  else headerCta?.removeAttribute('aria-current');
   for (const nav of document.querySelectorAll('.primary-nav, .mobile-nav')) {
     const anchors = nav.querySelectorAll<HTMLAnchorElement>('a');
     const active = Array.from(anchors).find((anchor) => anchor.hash && anchor.hash === location.hash);
@@ -69,7 +82,7 @@ if (mobileNav && more && moreToggle) {
     more.open = false;
     const dock = mobileNav.getBoundingClientRect();
     const target = event.target.getBoundingClientRect();
-    if (dock.height && target.bottom > dock.top && target.top < innerHeight) {
+    if (event.target.tabIndex >= 0 && dock.height && target.bottom > dock.top && target.top < innerHeight) {
       event.target.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   });

@@ -1,0 +1,99 @@
+:root {
+  --paper: #f7f5ef;
+  --wash: #efebe2;
+  --surface: #eae5db;
+  --ink: #211f1b;
+  --muted: #57534b;
+  --line: #d9d3c8;
+  --line-strong: #c9c1b4;
+  --accent: #963f29;
+  --soft-accent: #e49d81;
+  --tint: #e9c2ac;
+  --dark: #23211e;
+  --dark-raised: #302d29;
+  --dark-line: #696056;
+  --field-edge: #897f72;
+  --on-dark: #f6f1e8;
+  --muted-dark: #dcd2c7;
+  --agent-frame: #272521;
+  --agent-accent: #ac826b;
+  --agent-output: #423127;
+  --quant-frame: #0d1821;
+  --quant-line: #304354;
+  --quant-caption: #bbcfd7;
+}
+
+:root[data-palette="refined"] {
+  --paper: #f8f2e7;
+  --wash: #eee5d9;
+  --surface: #e9ddce;
+  --ink: #211919;
+  --muted: #5d4d47;
+  --line: #dacaba;
+  --line-strong: #c6b09c;
+  --accent: #842e38;
+  --soft-accent: #e3a79e;
+  --tint: #efc8bf;
+  --dark: #291d1b;
+  --dark-raised: #392b27;
+  --dark-line: #826763;
+  --field-edge: #a78a81;
+  --on-dark: #fbefe6;
+  --muted-dark: #ead4c7;
+  --agent-frame: #302421;
+  --agent-accent: #c39b88;
+  --agent-output: #51332e;
+  --quant-frame: #1a171b;
+  --quant-line: #54404a;
+  --quant-caption: #ead2d6;
+}
+
+:root[data-palette="mineral"] {
+  --paper: #f1f3ef;
+  --wash: #e5eae4;
+  --surface: #dce5de;
+  --ink: #192522;
+  --muted: #4a5953;
+  --line: #cbd6cc;
+  --line-strong: #aab9ae;
+  --accent: #265746;
+  --soft-accent: #a8c9b4;
+  --tint: #caddcf;
+  --dark: #1c2b27;
+  --dark-raised: #293d35;
+  --dark-line: #677e73;
+  --field-edge: #8ba196;
+  --on-dark: #f1f5ee;
+  --muted-dark: #ceddd3;
+  --agent-frame: #20332d;
+  --agent-accent: #96b5a4;
+  --agent-output: #344f44;
+  --quant-frame: #132821;
+  --quant-line: #375748;
+  --quant-caption: #c3ded0;
+}
+
+:root[data-palette="monochrome"] {
+  --paper: #f7f7f5;
+  --wash: #ebebea;
+  --surface: #e3e3e4;
+  --ink: #202124;
+  --muted: #55575e;
+  --line: #d2d3d5;
+  --line-strong: #bdbfc3;
+  --accent: #454577;
+  --soft-accent: #bebbeb;
+  --tint: #dddaf2;
+  --dark: #24252a;
+  --dark-raised: #32333a;
+  --dark-line: #737582;
+  --field-edge: #9294a3;
+  --on-dark: #f5f5f8;
+  --muted-dark: #d8d8e0;
+  --agent-frame: #292a31;
+  --agent-accent: #aaa7ca;
+  --agent-output: #414154;
+  --quant-frame: #202126;
+  --quant-line: #4d4f5c;
+  --quant-caption: #d6d7e3;
+}

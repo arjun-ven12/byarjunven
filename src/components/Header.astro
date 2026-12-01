@@ -12,10 +12,10 @@ function current(href: string) {
   if (href === '/') return path === '/';
   if (href === '/#products') return path.startsWith('/products/');
   if (href === '/#case-studies') return path.startsWith('/work/');
-  if (href === '/letters/') return path.startsWith('/letters/');
+  if (href === '/#newsletter') return path.startsWith('/letters/');
   return href.startsWith('/writing/') && path.startsWith('/writing/');
 }
-const more = [...links.slice(3), { label: 'Newsletter', href: '/letters/' }];
+const more = [...links.slice(2, 4), { label: 'Collaborations', href: '/#collaborations' }, ...links.slice(4)];
 ---
 <header class="site-header">
   <div class="frame header-inner">
@@ -23,11 +23,12 @@ const more = [...links.slice(3), { label: 'Newsletter', href: '/letters/' }];
     <nav class="primary-nav" aria-label="Primary">
       {links.map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="button button-outline header-cta" href="/letters/" aria-current={current('/letters/') ? 'page' : undefined}>Subscribe <span aria-hidden="true">↗</span></a>
+    <a class="button button-outline header-cta" href="/#newsletter" aria-current={current('/#newsletter') ? 'page' : undefined}>Subscribe <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile" data-mobile-nav>
-  {links.slice(0, 3).map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+  {links.slice(0, 2).map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+  <a class="dock-letters" href="/#newsletter" aria-current={current('/#newsletter') ? 'page' : undefined}>Letters</a>
   <details>
     <summary>More <span aria-hidden="true">⌃</span></summary>
     <ul>
