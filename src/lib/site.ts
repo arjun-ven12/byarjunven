@@ -12,7 +12,7 @@ export const site = {
 
 export const letters = {
   name: 'Letters from Arjun',
-  byline: 'A publication by arjun ven',
+  byline: 'A publication by Arjun Ven',
   headline: 'For the questions without easy answers',
   description: 'Letters on human nature and the possibilities of science and tech',
   signoff: 'From my desk, delivered weekly, forever free.',
@@ -26,22 +26,13 @@ export const home = {
   description: "I’m Arjun. I've built and commercialized over 16 digital products with over 10000 paid users, engineered advanced systems across agentic ai and quantitative finance, with collaborations reaching millions of audiences worldwide.",
 };
 
-export const credentials = [
-  {
-    name: 'DisplayZen',
-    detail: '10,000+ paid Android app downloads',
-    source: 'https://arjunaravapalli.framer.website/work/mobile-app-monetization-ux-optimisation',
-  },
-  {
-    name: 'Accenture',
-    detail: 'Business analyst internship',
-    source: 'https://arjunaravapalli.framer.website/#experience',
-  },
-  {
-    name: 'BlackSealed',
-    detail: 'Financial analytics and trading simulation',
-    source: '/work/blacksealed/',
-  },
+export const appCaseStudy = 'https://arjunaravapalli.framer.website/work/mobile-app-monetization-ux-optimisation';
+export const originalPortfolio = 'https://arjunaravapalli.framer.website/';
+
+export const achievements = [
+  { value: '10K+', detail: 'Paid Android app downloads', context: 'DisplayZen' },
+  { value: '4.7/5', detail: 'Average across 300+ reviews', context: 'DisplayZen on Google Play' },
+  { value: '#2', detail: 'Peak in Paid Customization', context: 'Historical Google Play ranking' },
 ];
 
 export const studies = {

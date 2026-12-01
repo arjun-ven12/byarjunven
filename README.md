@@ -126,3 +126,20 @@ For campaign links, use values such as `utm_source=instagram` and `utm_source=li
 
 - The original mobile-app case study reports 10,000+ paid Android downloads across seven apps in 12 months. This figure is reported by DisplayZen and is distinct from unique paid users. The homepage also uses wallpaper artwork from that case study. [Mobile-app case study](https://arjunaravapalli.framer.website/work/mobile-app-monetization-ux-optimisation)
 - The original portfolio lists Accenture as a business analyst internship. The DisplayZen growth case study separately reports 200+ pre-launch waitlist signups. [Experience](https://arjunaravapalli.framer.website/#experience) · [Growth case study](https://arjunaravapalli.framer.website/work/product-monetisation-growth)
+
+## Final editorial preview
+
+The default palette retains the current ivory and rust colors. On local or `workers.dev` previews, add `?palette=refined`, `?palette=mineral`, or `?palette=monochrome` to compare the three alternatives. Production uses the default palette. The tokens are in `src/styles/palettes.css`.
+
+### Credibility and attribution
+
+- **DisplayZen and Google Play.** The app case study reports 10,000+ paid downloads, a 4.7/5 average across 300+ reviews, and a peak of #2 in Paid Customization. The older portfolio reports a different duration for the ranking, so the preview states the historical peak. These are portfolio-reported figures. [App case study](https://arjunaravapalli.framer.website/work/mobile-app-monetization-ux-optimisation)
+- **Accenture.** The original experience section lists Business Analyst Intern. [Original portfolio](https://arjunaravapalli.framer.website/#experience)
+- **Collaborations.** Jan Mraz, Sahil Jasuja (`iamsahiljasuja`), `alexrcopy`, `i.copywrite_`, and `yourwallpapers` are listed in the original Framer portfolio. Jan and Sahil have independently matched profile links. The other three appear under their archived handles. [Original portfolio](https://arjunaravapalli.framer.website/#experience) · [Jan Mraz profile](https://adplist.org/mentors/jan-mraz) · [Sahil Jasuja profile](https://thepausemarketing.com/)
+- **Testimonials.** Jan Mraz and Angelo Libero reviewed the Market Driven Design eBook. Dave Majka is attributed as Founder, Droidbeauty in the Webflow portfolio. Each quote uses the wording and punctuation of its cited source. [Jan Mraz in the original portfolio](https://arjunaravapalli.framer.website/#experience) · [eBook context and Angelo Libero quote](https://www.displayzendev.com/opbsystem) · [Dave Majka in the older portfolio](https://arjun-aravapalli-portfolio.webflow.io/)
+
+### Awaiting approval
+
+- Confirm republishing permissions for collaborator and testimonial portraits or logos, and confirm current profile destinations for `alexrcopy`, `i.copywrite_`, and `yourwallpapers`. Preet.designs, Skelinrodriguez, and Droidbeauty appear in the older roster. Confirm whether to add them to the new roster.
+- Confirm Haris/Hariz Mazhar attribution and the preferred source version of the Amine Tiffrent and Raj Arya testimonials before expanding the selection. Select a color direction if the production palette should change.
+- Athena’s approved copy includes “objectices” and the fragment beginning “Helping individuals.” Its existing Enterprise Grade label stays on the dedicated page pending substantiation before wider use. Confirm the Free To Start and Business Solutions Available labels against the launch scope. The homepage retains the approved Quant’s Trade description, including the live-execution claim. Its dedicated page carries the documented availability context.
