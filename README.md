@@ -62,6 +62,10 @@ Add the essay below the frontmatter and rebuild. The site generates the page, ar
 
 5. Use a test inbox to verify signup, the source field, confirmation when enabled, and the welcome email. Verify repeat signup behavior separately from new subscribers. MailerLite retains control of previously unsubscribed or suppressed addresses.
 
+### Homepage embed review
+
+Set `MAILERLITE_EMBED=true` when building the preview for form `p1uxyc`. The default build keeps the existing Worker-backed signup enabled. Use a test inbox you control to submit the embed, verify MailerLite receives the subscriber, and confirm the double opt-in email. Set `MAILERLITE_EMBED=true` in the production build environment only after that live test passes and the rollout is approved.
+
 ## Deploy to Cloudflare
 
 ### Preview
