@@ -9,7 +9,7 @@ import { testimonials } from '../lib/testimonials';
     </div>
     <div class="testimonial-grid">
       {testimonials.map((item, index) => (
-        <figure class:list={{ 'featured-testimonial': index === 0 }}>
+        <figure id={item.id} tabindex={item.id ? -1 : undefined} class:list={{ 'featured-testimonial': index === 0 }}>
           <blockquote><p><span aria-hidden="true">“</span>{item.quote}<span aria-hidden="true">”</span></p></blockquote>
           <figcaption>
             {item.image && <img src={item.image} alt="" width="44" height="44" loading="lazy" decoding="async" />}
