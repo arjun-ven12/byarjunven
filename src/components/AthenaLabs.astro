@@ -1,0 +1,35 @@
+---
+import { athenaLabs } from '../lib/research';
+import RelatedWork from './RelatedWork.astro';
+---
+<section class="research-band" id={athenaLabs.slug} aria-labelledby="research-title">
+  <div class="frame section-pad research-layout">
+    <header class="research-intro">
+      <p class="kicker accent">From the desk / Research &amp; experimentation</p>
+      <h2 id="research-title">Currently exploring.</h2>
+      <p>Some of the questions I'm working through, and the systems I'm building to answer them.</p>
+    </header>
+    <article class="research-note" aria-labelledby="labs-title">
+      <header>
+        <p class="kicker research-affiliation">Internal research &amp; development within Athena</p>
+        <h3 id="labs-title">{athenaLabs.name}</h3>
+        <p class="research-theme">{athenaLabs.theme}</p>
+      </header>
+      <p class="research-description">{athenaLabs.description}</p>
+      <div class="research-scope">
+        <div>
+          <h4>Research scope</h4>
+          <ul role="list">
+            {athenaLabs.scope.map((topic) => <li>{topic}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h4>Future experiments</h4>
+          <p>Experiments using real quantum hardware where supported.</p>
+        </div>
+      </div>
+      <p class="research-status">The scope describes research objectives. Implementation, benchmarks, and hardware runs are awaiting verification.</p>
+      <RelatedWork references={athenaLabs.related} label="Related to Athena Labs" />
+    </article>
+  </div>
+</section>

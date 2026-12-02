@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import '@fontsource-variable/caveat/wght.css';
+import Philosophy from '../components/Philosophy.astro';
+import AthenaLabs from '../components/AthenaLabs.astro';
 import serifRegular from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import serifItalic from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
 import Newsletter from '../components/Newsletter.astro';
@@ -9,13 +12,14 @@ import ProductArt from '../components/ProductArt.astro';
 import CaseCards from '../components/CaseCards.astro';
 import Collaborations from '../components/Collaborations.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { achievements, appCaseStudy, home, letters, originalPortfolio, site } from '../lib/site';
+import { achievements, appCaseStudy, home, letters, originalPortfolio, portraits, site } from '../lib/site';
 import { products } from '../lib/products';
 import { getWriting } from '../lib/writing';
 const { published, upcoming, featured } = await getWriting();
 const selected = published.filter(essay => essay.id !== featured?.id).slice(0, 3);
 const headlineWords = home.headline.split(' ');
 const [writerTagline, founderTagline] = home.tagline.split(/(?<=\.) /);
+const marginNotes = ['Technology', 'Finance', 'Mathematics', 'Quantum', 'AI / ML', 'Philosophy'];
 const inquiries = [
   { label: 'Business and product', subject: 'Business or product enquiry' },
   { label: 'Research and collaboration', subject: 'Research or collaboration enquiry' },
@@ -39,21 +43,26 @@ const inquiries = [
           <a href="#products" class="button button-outline">Explore My Work <span aria-hidden="true">↘</span></a>
         </div>
       </div>
-      <figure class:list={['hero-art', { 'hero-portrait': Boolean(site.portrait) }]}>
-        {site.portrait ? (
-          <img src={site.portrait} alt="Portrait of Arjun Ven" width="900" height="1125" fetchpriority="high" />
-        ) : (
-          <picture>
-            <source media="(max-width: 740px)" type="image/avif" width="720" height="526"
-              srcset="/images/headland-mobile-420.avif 420w, /images/headland-mobile-720.avif 720w, /images/headland-mobile-1050.avif 1050w"
-              sizes="(max-width: 365px) calc(100vw - 36px), 89vw" />
-            <img src="/images/headland-900.webp"
-              srcset="/images/headland-560.webp 560w, /images/headland-900.webp 900w, /images/headland-1200.webp 1122w"
-              sizes="(max-width: 740px) 89vw, (max-width: 1440px) 36vw, 510px"
-              alt="Black coastal cliffs meeting pale, breaking surf" width="900" height="1125" fetchpriority="high" />
-          </picture>
-        )}
-      </figure>
+      <div class="hero-margin">
+        <figure class:list={['hero-art', { 'hero-portrait': Boolean(portraits.hero) }]}>
+          {portraits.hero ? (
+            <img src={portraits.hero.src} alt="Portrait of Arjun Ven" width={portraits.hero.width} height={portraits.hero.height} fetchpriority="high" />
+          ) : (
+            <picture>
+              <source media="(max-width: 740px)" type="image/avif" width="720" height="526"
+                srcset="/images/headland-mobile-420.avif 420w, /images/headland-mobile-720.avif 720w, /images/headland-mobile-1050.avif 1050w"
+                sizes="(max-width: 365px) calc(100vw - 36px), 89vw" />
+              <img src="/images/headland-900.webp"
+                srcset="/images/headland-560.webp 560w, /images/headland-900.webp 900w, /images/headland-1200.webp 1122w"
+                sizes="(max-width: 740px) 89vw, (max-width: 1440px) 36vw, 510px"
+                alt="Black coastal cliffs meeting pale, breaking surf" width="900" height="1125" fetchpriority="high" />
+            </picture>
+          )}
+        </figure>
+        <ul class="hero-notes" aria-label="Interests" role="list">
+          {marginNotes.map(note => <li>{note}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -73,6 +82,8 @@ const inquiries = [
       <p class="credentials-note"><a href={originalPortfolio + '#experience'}>Accenture · Business Analyst Intern <span aria-hidden="true">↗</span></a></p>
     </section>
   </div>
+
+  <Philosophy />
 
   <div class="products-band">
     <section class="frame section-pad product-showcase" id="products" aria-labelledby="products-title">
@@ -102,6 +113,8 @@ const inquiries = [
       </div>
     </section>
   </div>
+
+  <AthenaLabs />
 
   <section class="writing-band" id="writing" aria-labelledby="writing-title">
     <div class="frame section-pad writing-layout">
@@ -140,7 +153,13 @@ const inquiries = [
 
   <div class="about-band">
     <section class="frame section-pad about-layout" id="about" aria-labelledby="about-title">
-      <div><p class="kicker accent">About</p><h2 id="about-title">I’m Arjun Ven.</h2></div>
+      <div class="about-heading">
+        <p class="kicker accent">About</p>
+        <h2 id="about-title">I’m Arjun Ven.</h2>
+        {portraits.about && (
+          <img class="about-portrait" src={portraits.about.src} alt="Arjun Ven" width={portraits.about.width} height={portraits.about.height} loading="lazy" decoding="async" />
+        )}
+      </div>
       <div class="about-copy">
         <p>I write about human nature and what science and technology make possible. Building gives me another way to work through those questions, from designing systems of AI agents to exploring how mathematics can improve decisions under uncertainty.</p>
         <p>My work spans digital products, quantitative finance, and the ideas that connect them.</p>
@@ -153,6 +172,11 @@ const inquiries = [
     </section>
   </div>
 
+  <div class="frame closing">
+    <picture class="closing-photo" aria-hidden="true">
+      <img src="/images/headland-mobile-1050.avif" srcset="/images/headland-mobile-420.avif 420w, /images/headland-mobile-720.avif 720w, /images/headland-mobile-1050.avif 1050w" sizes="(max-width: 740px) 90vw, 1050px" width="1050" height="766" alt="" loading="lazy" decoding="async" />
+    </picture>
+  </div>
   <section class="frame section-pad contact" id="contact" aria-labelledby="contact-title">
     <div>
       <p class="kicker accent">Contact</p>

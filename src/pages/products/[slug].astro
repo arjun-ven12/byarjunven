@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RelatedWork from '../../components/RelatedWork.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import { products, type Product } from '../../lib/products';
 import { site } from '../../lib/site';
@@ -79,6 +80,7 @@ const demo = [
     {!isAthena && (
       <p class="product-note"><strong>Execution availability</strong> The documented setup keeps live trading disabled pending broker acceptance and activation.</p>
     )}
+    {product.related && <RelatedWork references={product.related} label="Related to this product" />}
   </section>
 
   <section class="about-band" aria-labelledby="access-title">
