@@ -1,3 +1,11 @@
+interface Portrait {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export const portraits: { hero?: Portrait; about?: Portrait } = {};
+
 export const site = {
   name: 'Arjun Ven',
   brand: 'By Arjun Ven',
@@ -6,7 +14,6 @@ export const site = {
   github: 'https://github.com/arjun-ven12',
   linkedin: '',
   instagram: '',
-  portrait: '',
   image: '/images/headland-social.jpg',
 };
 

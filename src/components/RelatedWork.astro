@@ -1,0 +1,20 @@
+---
+import { resolveWorkReferences } from '../lib/work-references';
+
+interface Props {
+  references: readonly string[];
+  label: string;
+  exclude?: string;
+}
+const { references, label, exclude } = Astro.props;
+const links = await resolveWorkReferences(references, exclude);
+---
+{links.length > 0 && (
+  <nav class="work-references" aria-label={label}>
+    <ul role="list">
+      {links.map(({ label, href, kind }) => (
+        <li><a class="text-link" href={href}><span class="reference-kind" aria-hidden="true">{kind}</span>{label} <span aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </nav>
+)}

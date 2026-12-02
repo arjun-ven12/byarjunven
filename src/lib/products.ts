@@ -7,12 +7,14 @@ export interface Product {
   labels: string[];
   features: { title: string; text: string }[];
   workflow: { title: string; text: string }[];
+  related?: string[];
   access?: { href: string; label: string };
 }
 
 export const products: Product[] = [
   {
     slug: 'athena',
+    related: ['research:athena-labs'],
     name: 'Athena',
     title: 'Intelligence that builds, operates and evolves',
     category: 'Multi-agent AI operating system',

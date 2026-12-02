@@ -13,6 +13,7 @@ const essays = defineCollection({
     announce: z.boolean().default(false),
     order: z.number().int().default(100),
     tags: z.array(z.string()).default([]),
+    related: z.array(z.string().regex(/^(essay|product|research):[a-z0-9][a-z0-9/-]*$/)).default([]),
   }).refine((entry) => entry.draft || Boolean(entry.published && entry.description), {
     message: 'Published essays require a publication date and a description.',
   }),

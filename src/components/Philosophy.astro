@@ -1,0 +1,20 @@
+---
+const principles = [
+  { title: 'Question', description: 'Challenge what we take for granted.' },
+  { title: 'Understand', description: 'Find the principles beneath the surface.' },
+  { title: 'Build', description: 'Put ideas to work in the real world.' },
+];
+---
+<section class="philosophy-band" aria-labelledby="philosophy-title">
+  <div class="frame section-pad philosophy">
+    <h2 id="philosophy-title">Understanding is only half the work.</h2>
+    <ol role="list">
+      {principles.map(({ title, description }, index) => (
+        <li>
+          <span class="principle-number" aria-hidden="true">0{index + 1}</span>
+          <div><h3>{title}</h3><p>{description}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
