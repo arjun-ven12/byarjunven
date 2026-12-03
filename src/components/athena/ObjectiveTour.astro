@@ -1,0 +1,89 @@
+---
+import { stages } from '../../lib/athena';
+
+const artifacts = [
+  { title: 'Source register', type: 'Evidence', content: 'Documentation versions, source notes, and permitted scope.' },
+  { title: 'Evaluation brief', type: 'Method', content: 'Test queries, criteria, and the proposed comparison.' },
+  { title: 'Decision record', type: 'Review', content: 'Conclusions, limitations, and the reviewer’s decision.' },
+];
+---
+<div class="at-tour" id="execution-tour" data-objective-tour data-athena-inspect>
+  <div class="at-console-top">
+    <strong><span class="at-console-icon" aria-hidden="true">⌘</span> Objective workspace</strong>
+    <span class="at-concept"><span aria-hidden="true"></span> Architecture concept</span>
+  </div>
+  <div class="at-tour-pager">
+    <button type="button" data-inspect-previous aria-label="Previous stage">←</button>
+    <span data-inspect-current aria-live="polite"></span>
+    <button type="button" data-inspect-next aria-label="Next stage">→</button>
+  </div>
+  <div class="at-tour-grid">
+    <aside class="at-stage-sidebar" aria-label="Walkthrough navigation">
+      <p class="at-label">Objective lifecycle</p>
+      <ol class="at-stages" data-inspect-tabs aria-label="Execution stages">
+        {stages.map(({ name }, index) => (
+          <li><a href={`#tour-${name.toLowerCase()}`} id={`tab-${name.toLowerCase()}`} data-label={name}><span>0{index + 1}</span> {name}</a></li>
+        ))}
+      </ol>
+    </aside>
+    <div class="at-console-panels">
+      {stages.map(({ name, title, explanation, work, control, evidence }, index) => (
+        <section class="at-console-panel" id={`tour-${name.toLowerCase()}`} aria-labelledby={`step-${name.toLowerCase()}`}>
+          <header class="at-console-brief">
+            <span class="at-label">Documentation search study</span>
+            <h3 id={`step-${name.toLowerCase()}`}>{title}</h3>
+            <p>{explanation}</p>
+          </header>
+          {index === 0 && (
+            <div class="at-stage-definition">
+              <div><p class="at-label">Objective</p><p>Compare documentation search approaches for a software library.</p></div>
+              <dl><div><dt>Inputs</dt><dd>Public docs · fixed query set</dd></div><div><dt>Acceptance criteria</dt><dd>Traceable comparison · reproducible method</dd></div></dl>
+            </div>
+          )}
+          {index === 1 && (
+            <ol class="at-stage-plan" aria-label="Plan dependencies">
+              <li><span>01</span><strong>Register the sources</strong><small>Input: public documentation</small></li>
+              <li><span>02</span><strong>Freeze the query set</strong><small>Depends on 01</small></li>
+              <li><span>03</span><strong>Design the evaluation</strong><small>Depends on 02</small></li>
+            </ol>
+          )}
+          {index === 2 && (
+            <div class="at-stage-team">
+              <div><strong>Objective lead</strong><span>Assign work and pass the agreed scope</span></div>
+              <ul role="list">{work.map(([role, duty]) => <li><strong>{role}</strong><span>{duty}</span></li>)}</ul>
+            </div>
+          )}
+          {index === 3 && (
+            <div class="at-stage-execution">
+              <p class="at-label">Proposed tool calls</p>
+              <dl>
+                <div><dt>Read public documentation</dt><dd>Read-only source access</dd></div>
+                <div><dt>Prepare comparison</dt><dd>Isolated evaluation workspace</dd></div>
+                <div><dt>Publish findings externally</dt><dd>Outside current scope</dd></div>
+              </dl>
+            </div>
+          )}
+          {index === 4 && (
+            <div class="at-stage-validation">
+              <div><p class="at-label">Acceptance checks</p><ul><li>Sources are traceable</li><li>Criteria were fixed before testing</li><li>Limitations are recorded</li></ul></div>
+              <div><p class="at-label">Approval gate</p><strong>Human review before release</strong><p>Review the proposed deliverable against the original scope.</p></div>
+            </div>
+          )}
+          {index === 5 && (
+            <dl class="at-stage-artifacts">
+              {artifacts.map(({ title, type, content }) => <div><dt><span>{type}</span> {title}</dt><dd>{content}</dd></div>)}
+            </dl>
+          )}
+          <div class="at-console-review">
+            <div><span class="at-label">Human boundary</span><p>{control}</p></div>
+            <div><span class="at-label">Expected artifact</span><p>{evidence}</p></div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+  <p class="at-console-note">Illustrative objective and proposed activity. This walkthrough runs entirely on the page.</p>
+</div>
+<script>
+  import '../../lib/athena-inspect';
+</script>

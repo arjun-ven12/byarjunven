@@ -14,7 +14,7 @@ const sourceNames = new Set(['home', 'newsletter', 'writing', 'article']);
 const productNames = new Set(['athena', 'quants-trade']);
 const referralNames = new Set(['direct', 'internal', 'instagram', 'linkedin', 'github', 'x', 'facebook', 'newsletter', 'search', 'other']);
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
-const pathPattern = /^\/(?:writing\/(?:[a-z0-9-]+\/)*|products\/(?:athena|quants-trade)\/|work\/(?:blacksealed|displayzen)\/|letters\/|privacy\/)?$/;
+const pathPattern = /^\/(?:writing\/(?:[a-z0-9-]+\/)*|products\/(?:athena\/(?:[a-z]+(?:-[a-z]+)*\/)?|quants-trade\/)|work\/(?:blacksealed|displayzen)\/|letters\/|privacy\/)?$/;
 const responseHeaders = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 
 const isPagePath = (page: string) => page.length <= 160 && pathPattern.test(page);
