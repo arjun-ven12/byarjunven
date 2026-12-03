@@ -91,9 +91,13 @@ test('analytics stores coarse events and honors privacy signals', async () => {
   const data = { event: 'product_cta', page: '/products/athena/', referral: 'instagram', product: 'athena' };
   const send = (body, headers) => worker.fetch(makeRequest('/api/analytics', body, headers), settings);
   assert.equal((await send(data)).status, 204);
+  await send({ ...data, page: '/products/athena/pricing/' });
   await send(data, { DNT: '1' });
   await send({ ...data, referral: 'private@example.com' });
   await send({ ...data, page: '/products/athena/?email=person@example.com' });
   await send({ ...data, event: 'unknown' });
-  assert.deepEqual(points, [{ indexes: ['product_cta'], blobs: ['/products/athena/', 'instagram', 'athena'], doubles: [1] }]);
+  assert.deepEqual(points, [
+    { indexes: ['product_cta'], blobs: ['/products/athena/', 'instagram', 'athena'], doubles: [1] },
+    { indexes: ['product_cta'], blobs: ['/products/athena/pricing/', 'instagram', 'athena'], doubles: [1] },
+  ]);
 });

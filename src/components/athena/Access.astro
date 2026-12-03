@@ -1,0 +1,18 @@
+---
+import { athenaAccess, athenaSales } from '../../lib/athena';
+const plans = [
+  { name: 'Free', audience: 'Individuals', status: 'Intended plan', description: 'An entry point for exploring objective-driven work.', href: athenaAccess, action: 'Ask about access' },
+  { name: 'Pro', audience: 'Individuals', status: 'Intended plan', description: 'Expanded capabilities and higher usage allowances. Details are to be confirmed.', href: athenaAccess, action: 'Ask about Pro' },
+  { name: 'Custom deployment', audience: 'Businesses', status: 'Enquiries open', description: 'Discuss tailored integration, deployment, and ongoing support.', href: athenaSales, action: 'Contact Sales' },
+];
+---
+<div class="at-plans">
+  {plans.map(({ name, audience, status, description, href, action }) => (
+    <article>
+      <span class="at-label">{audience} <span>·</span> {status}</span>
+      <h3>{name}</h3>
+      <p>{description}</p>
+      <a class="at-text-link" href={href} data-product-event="athena">{action} <span aria-hidden="true">↗</span></a>
+    </article>
+  ))}
+</div>

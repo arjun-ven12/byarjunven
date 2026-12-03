@@ -1,0 +1,162 @@
+---
+import Athena from '../../../layouts/Athena.astro';
+import ObjectiveTour from '../../../components/athena/ObjectiveTour.astro';
+import ResearchCapture from '../../../components/athena/ResearchCapture.astro';
+import Access from '../../../components/athena/Access.astro';
+import { athenaDescription, athenaRoot, athenaSales } from '../../../lib/athena';
+
+const capabilities = [
+  { title: 'From an idea to a functioning system.', label: 'Autonomous Software Engineering', slug: 'software-engineering', text: 'Plan the work, assign scoped implementation, and bring code and test evidence together for review. Engineering orchestration is locally tested. Release and maintenance are part of the intended lifecycle.', flow: ['Engineering brief', 'Frontend and backend', 'Validation evidence', 'Release review'] },
+  { title: 'An entire operation. One connected intelligence layer.', label: 'Autonomous Business Operations', slug: 'business-operations', text: 'Connect marketing, sales, finance, product, operations, and customer service around shared objectives. Live tools and approvals are evaluated per deployment.', flow: ['Shared launch brief', 'Product and marketing', 'Finance and operations', 'Human approval'] },
+  { title: 'From questions to tested conclusions.', label: 'Research and Decision Intelligence', slug: 'research-analytics', text: 'Frame hypotheses, gather sources, compare alternatives, and record the evidence. Local tests cover bounded comparison and evaluation workflows.', flow: ['Hypothesis', 'Sources and criteria', 'Compare and test', 'Decision record'] },
+];
+const audiences = [
+  { label: 'Individuals and Founders', description: 'Pursue ambitious ideas with organized specialist capabilities.', href: 'pricing/' },
+  { label: 'Engineering Teams', description: 'Coordinate development and technical work across roles.', href: 'software-engineering/' },
+  { label: 'Businesses and Enterprises', description: 'Connect operational work within an agreed deployment boundary.', href: 'business-operations/' },
+  { label: 'Researchers', description: 'Structure evidence, experimentation, and technical analysis.', href: 'research-analytics/' },
+];
+---
+<Athena title="Intelligence, beyond instruction" description={athenaDescription}>
+  <section class="at-hero at-dark" aria-labelledby="athena-hero-title">
+    <div class="at-wrap">
+      <div class="at-hero-grid">
+        <div>
+          <p class="at-label at-hero-label">Athena — Autonomous Intelligence Operating System</p>
+          <h1 id="athena-hero-title">Intelligence,<br /> <em>beyond instruction.</em></h1>
+        </div>
+        <div class="at-hero-intro">
+          <p>{athenaDescription}</p>
+          <div class="at-actions">
+            <a class="at-button at-button-primary" href={athenaRoot + 'os/'} data-product-event="athena">Explore Athena <span aria-hidden="true">↗</span></a>
+            <a class="at-button" href="#execution-tour">See How It Works <span aria-hidden="true">↓</span></a>
+          </div>
+          <a class="at-text-link" href={athenaRoot + 'business-operations/'}>For Enterprises <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="at-tour-intro">
+        <h2 id="workflow-title">From objective to outcome.</h2>
+        <p>Private by principle. Autonomous by design.</p>
+      </div>
+      <ObjectiveTour />
+    </div>
+  </section>
+
+  <section class="at-statement at-section" aria-labelledby="beyond-title">
+    <div class="at-wrap">
+      <p class="at-label">Beyond assistance</p>
+      <h2 id="beyond-title">A prompt asks intelligence to respond. <em>An objective gives intelligence something to accomplish.</em></h2>
+      <div class="at-statement-map">
+        <div><p class="at-label">Question and response</p><p>Prompt <span aria-hidden="true">→</span> Answer</p></div>
+        <div><p class="at-label">Objective-driven work</p><p>Objective <span aria-hidden="true">→</span> Organization <span aria-hidden="true">→</span> Execution <span aria-hidden="true">→</span> Evidence</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="at-capabilities at-section" aria-labelledby="capabilities-title">
+    <div class="at-wrap">
+      <p class="at-label">Capabilities</p>
+      <h2 id="capabilities-title">One environment, different kinds of work.</h2>
+      {capabilities.map(({ title, label, slug, text, flow }, index) => (
+        <article class:list={['at-capability', { 'at-capability-reverse': index === 1 }]}>
+          <div class="at-capability-copy">
+            <p class="at-label">{label}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a class="at-text-link" href={athenaRoot + slug + '/'}>Explore {index === 0 ? 'Software Engineering' : index === 1 ? 'Business Operations' : 'Research & Analytics'} <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class:list={['at-capability-visual', `at-flow-${index + 1}`]}>
+            <figcaption class="at-label">Illustrative workflow</figcaption>
+            <ol>
+              {flow.map((item, phase) => <li><span aria-hidden="true">0{phase + 1}</span> {item}</li>)}
+            </ol>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="at-ecosystem at-section at-dark" aria-labelledby="ecosystem-title">
+    <div class="at-wrap at-split">
+      <div>
+        <p class="at-label">Agent Intelligence</p>
+        <h2 id="ecosystem-title">One system. An ecosystem of intelligence.</h2>
+        <p>The objective determines the organization. Not the other way around.</p>
+        <p>Locally tested workforce components compose roles and coordinate scoped tasks. Resource allocation and governor oversight are part of the longer-term architecture.</p>
+        <a class="at-text-link" href={athenaRoot + 'agent-intelligence/'}>Explore Agent Intelligence <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="at-org">
+        <figcaption class="at-label">Coordination model</figcaption>
+        <div class="at-org-core"><strong>Objective</strong><span>Scope · dependencies · permissions</span></div>
+        <ul role="list">
+          <li><strong>Planner</strong><span>Decompose work</span></li>
+          <li><strong>Specialist</strong><span>Act within scope</span></li>
+          <li><strong>Reviewer</strong><span>Evaluate evidence</span></li>
+        </ul>
+        <p>Shared context and feedback</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="at-continuity at-section" aria-label="Memory and governance">
+    <div class="at-wrap at-split">
+      <article>
+        <p class="at-label">Persistent memory</p>
+        <h2>Keep the context worth keeping.</h2>
+        <p>Owner-scoped memory has local test coverage. The intended system combines working context, task history, semantic knowledge, and reusable workflow records.</p>
+        <p>Persistent execution state and authorized scheduled or event-driven work need production verification.</p>
+        <a class="at-text-link" href={athenaRoot + 'os/'}>Explore Athena OS <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <p class="at-label">Privacy and governance</p>
+        <h2>Autonomy, under your control.</h2>
+        <p>Humans determine what matters. Athena determines how to move towards it.</p>
+        <p>Scoped permissions and approvals guide the documented design. Audit history, resource limits, stop controls, and private deployment options need acceptance in the target environment.</p>
+        <a class="at-text-link" href={athenaRoot + 'security-privacy/'}>Explore Security &amp; Privacy <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="at-research at-section at-dark" aria-labelledby="research-title">
+    <div class="at-wrap at-split">
+      <div>
+        <p class="at-label">Athena Research — Classical ML × Quantum Computing</p>
+        <h2 id="research-title">Advancing the boundaries of computation.</h2>
+        <p>Internal R&amp;D brings mathematics, simulation, and experimental evaluation into one environment. Local evidence covers bounded classical, simulated quantum, and hybrid work. Physical hardware remains a research gate.</p>
+        <a class="at-text-link" href={athenaRoot + 'research/'}>Explore Athena Research <span aria-hidden="true">↗</span></a>
+      </div>
+      <ResearchCapture />
+    </div>
+  </section>
+
+  <section class="at-audiences at-section" aria-labelledby="audiences-title">
+    <div class="at-wrap at-split">
+      <h2 id="audiences-title">Who Athena serves.</h2>
+      <ul role="list">
+        {audiences.map(({ label, description, href }) => (
+          <li><a href={athenaRoot + href}><div><strong>{label}</strong><p>{description}</p></div><span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="at-access at-section" aria-labelledby="access-title">
+    <div class="at-wrap">
+      <p class="at-label">Pricing &amp; Access</p>
+      <h2 id="access-title">A path to Athena.</h2>
+      <p>Public self-serve availability and pricing are unconfirmed.</p>
+      <Access />
+    </div>
+  </section>
+
+  <section class="at-finale at-section at-dark" aria-labelledby="finale-title">
+    <div class="at-wrap">
+      <h2 id="finale-title">The future belongs to those who can turn ambition into reality.</h2>
+      <p>Athena is building the intelligence infrastructure to make that possible.</p>
+      <div class="at-actions">
+        <a class="at-button at-button-primary" href={athenaRoot + 'pricing/'}>See access options <span aria-hidden="true">↗</span></a>
+        <a class="at-button" href={athenaSales} data-product-event="athena">Contact Sales <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Athena>

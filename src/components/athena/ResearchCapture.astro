@@ -1,0 +1,10 @@
+---
+import { researchImages } from '../../lib/athena';
+---
+<figure class="at-research-capture">
+  <picture>
+    <source media="(max-width: 640px)" srcset={researchImages.mobile} width="366" height="284" />
+    <img src={researchImages.desktop} alt="Athena Lab inspecting a simulated quantum operation in a local research fixture" width="1000" height="520" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>ATHENA LAB <span>Actual interface · local research fixture</span></figcaption>
+</figure>
