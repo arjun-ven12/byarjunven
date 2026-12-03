@@ -3,12 +3,11 @@ import Base from '../../layouts/Base.astro';
 import RelatedWork from '../../components/RelatedWork.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import { products, type Product } from '../../lib/products';
-import { showAthenaExperience } from '../../lib/athena-rollout';
 import { site } from '../../lib/site';
 
 export function getStaticPaths() {
   return products
-    .filter((product) => !showAthenaExperience || product.slug !== 'athena')
+    .filter((product) => product.slug !== 'athena')
     .map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 interface Props { product: Product; }

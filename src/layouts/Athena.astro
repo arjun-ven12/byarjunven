@@ -1,17 +1,19 @@
 ---
 import Base from './Base.astro';
 import '../styles/athena.css';
+import { publicAthenaTopics, showAthenaExperience } from '../lib/athena-rollout';
 import { athenaRoot, topics } from '../lib/athena';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
+const availableTopics = topics.filter(({ slug }) => showAthenaExperience || publicAthenaTopics.includes(slug));
 const navigation = [
   { href: athenaRoot + 'os/', label: 'Platform' },
   { href: athenaRoot + 'agent-intelligence/', label: 'Agent Intelligence' },
   { href: athenaRoot + 'research/', label: 'Research' },
   { href: athenaRoot + 'security-privacy/', label: 'Security' },
-];
+].filter(({ href }) => availableTopics.some(({ slug }) => href === athenaRoot + slug + '/'));
 ---
 <Base {title} {description} variant="athena" image="/images/athena/share.jpg">
   <header class="at-header" slot="header">
@@ -36,7 +38,7 @@ const navigation = [
       <div class="at-foot-grid">
         <div><a class="at-brand" href={athenaRoot}><span class="at-mark" aria-hidden="true"></span>ATHENA</a><p>Autonomous intelligence operating system.</p></div>
         <nav aria-label="Athena resources">
-          {topics.map(({ slug, label }) => <a href={athenaRoot + slug + '/'}>{label}</a>)}
+          {availableTopics.map(({ slug, label }) => <a href={athenaRoot + slug + '/'}>{label}</a>)}
         </nav>
       </div>
       <div class="at-foot-base"><a href="/#products">← Arjun Ven</a><a href="/privacy/">Website privacy</a></div>

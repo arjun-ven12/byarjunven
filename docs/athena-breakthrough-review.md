@@ -2,7 +2,7 @@
 
 ## Scope and recommendation
 
-This is a three-section design review. Use `ATHENA_PROTOTYPES=true npm run build` for the two prototypes and the supporting Athena experience. Use `ATHENA_EXPERIENCE=true npm run build` to preview the supporting experience without the prototypes. The default build serves the current public Athena page.
+This is a three-section design review. Use `ATHENA_PROTOTYPES=true npm run build` for the two prototypes and the supporting Athena experience. Use `ATHENA_EXPERIENCE=true npm run build` to preview the supporting experience without the prototypes. The default build serves Operations Room at `/products/athena/`, with its Research and Pricing & Access destinations. Comparison routes remain available only in prototype builds.
 
 | Direction | Composition | What it emphasizes |
 | --- | --- | --- |
