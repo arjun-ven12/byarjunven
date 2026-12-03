@@ -1,10 +1,35 @@
 ---
 import { researchImages } from '../../lib/athena';
+
+const views = [
+  { id: 'graph', label: 'Graph Studio', title: 'Compose a hybrid algorithm', caption: 'An actual local Studio fixture. Typed dependencies connect classical inputs, quantum operations, and feature extraction.', image: '/images/athena/lab-hybrid-graph.webp', width: 624, height: 563, mobile: '/images/athena/lab-hybrid-graph-mobile.webp', alt: 'A local variational quantum classifier graph with connected classical, quantum, and interface nodes' },
+  { id: 'simulation', label: 'Simulation', title: 'Inspect the state', caption: 'An actual Bell simulation fixture. The workspace exposes operation parameters and the state after a selected operation.', image: researchImages.desktop, width: 1000, height: 520, alt: 'Athena Lab simulation settings and the resulting state after a quantum operation' },
+  { id: 'equation', label: 'Equation', title: 'Read an operation equation', caption: 'The local operation inspector shows mathematical source for a selected rotation. This capture shows the equation inspector.', image: researchImages.mobile, width: 366, height: 284, alt: 'Athena Lab operation equation panel showing the source for a quantum rotation' },
+];
 ---
-<figure class="at-research-capture">
-  <picture>
-    <source media="(max-width: 640px)" srcset={researchImages.mobile} width="366" height="284" />
-    <img src={researchImages.desktop} alt="Athena Lab inspecting a simulated quantum operation in a local research fixture" width="1000" height="520" loading="lazy" decoding="async" />
-  </picture>
-  <figcaption>ATHENA LAB <span>Actual interface · local research fixture</span></figcaption>
-</figure>
+<div class="at-lab-gallery" data-athena-inspect>
+  <div class="at-gallery-top">
+    <span class="at-label">From the Athena Lab</span>
+    <ol data-inspect-tabs aria-label="Research interface views">
+      {views.map(({ id, label }) => <li><a href={`#lab-${id}`} id={`lab-tab-${id}`} data-label={label}>{label}</a></li>)}
+    </ol>
+  </div>
+  {views.map(({ id, title, caption, image, width, height, mobile, alt }) => (
+    <figure class:list={['at-lab-view', `at-lab-${id}`]} id={`lab-${id}`}>
+      <a href={image} class="at-lab-image" aria-label={`Open full capture: ${title}`}>
+        <picture>
+          {mobile && <source media="(max-width: 580px)" srcset={mobile} width="450" height="558" />}
+          <img src={image} {alt} {width} {height} loading="lazy" decoding="async" />
+        </picture>
+      </a>
+      <figcaption>
+        <span class="at-label">Actual interface · local fixture</span>
+        <h3>{title}</h3>
+        <p>{caption}</p>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+<script>
+  import '../../lib/athena-inspect';
+</script>

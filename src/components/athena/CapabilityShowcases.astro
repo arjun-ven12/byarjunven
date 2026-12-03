@@ -1,0 +1,60 @@
+---
+import { athenaRoot, athenaSales } from '../../lib/athena';
+const engineering = [
+  { title: 'Scope the build', artifact: 'Engineering brief', text: 'Frame a local documentation search prototype. Agree on the interface, repository access, and acceptance criteria.' },
+  { title: 'Divide implementation', artifact: 'Implementation handoff', text: 'Split work between the interface and the search backend. Use an agreed response contract and separate workspaces.' },
+  { title: 'Validate the deliverable', artifact: 'Review package', text: 'Review the proposed branch and its focused tests. Release remains a separate decision.' },
+];
+---
+<section class="at-experiences at-section" aria-labelledby="capabilities-title">
+  <div class="at-wrap">
+    <p class="at-label">Capabilities</p>
+    <h2 id="capabilities-title">One environment, different kinds of work.</h2>
+
+    <article class="at-engineering">
+      <div class="at-experience-intro">
+        <header><p class="at-label">01 / Autonomous software engineering</p><h3>From an idea to a functioning system.</h3></header>
+        <p>Bounded orchestration and dependency handling are locally tested. This proposed journey follows a prototype through planning, implementation, and review.</p>
+      </div>
+      <ol class="at-engineering-flow">
+        {engineering.map(({title,artifact,text},index) => (
+          <li><span class="at-label">0{index + 1}</span><h4>{title}</h4><p>{text}</p><p><strong>Expected artifact</strong> {artifact}</p></li>
+        ))}
+      </ol>
+      <a class="at-text-link" href={athenaRoot+'software-engineering/'}>Explore Software Engineering <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="at-business">
+      <header>
+        <p class="at-label">02 / Autonomous business operations</p>
+        <h3>An entire operation. One connected intelligence layer.</h3>
+        <p>Coordinate a launch across teams. The workspace’s authority is defined per deployment.</p>
+        <a class="at-text-link" href={athenaRoot+'business-operations/'}>Explore Business Operations <span aria-hidden="true">↗</span></a>
+        <a class="at-text-link" href={athenaSales} data-product-event="athena">Contact Sales <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="at-business-matrix">
+        <p class="at-label">Illustrative launch workflow</p>
+        <dl>
+          <div><dt>Product + marketing</dt><dd>Share the review brief and prepare a publication proposal.</dd></div>
+          <div><dt>Finance + operations</dt><dd>Review cost assumptions, timing, and release dependencies.</dd></div>
+          <div><dt>Publication or spend</dt><dd>Depends on approved tools and a separate human decision.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="at-evidence">
+      <div>
+        <p class="at-label">03 / Research and decision intelligence</p>
+        <h3>From questions to tested conclusions.</h3>
+        <p>Define criteria before comparing alternatives. Keep outcomes and uncertainty together so a reviewer can trace what the evidence supports.</p>
+        <a class="at-text-link" href={athenaRoot+'research-analytics/'}>Explore Research &amp; Analytics <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <a href="/images/athena/lab-comparison.webp" aria-label="Open full comparison capture">
+          <img src="/images/athena/lab-comparison.webp" width="960" height="484" alt="Athena Lab comparison interface showing local classical and hybrid executions, paired differences, and uncertainty" loading="lazy" decoding="async" />
+        </a>
+        <figcaption><strong>Actual Athena Lab interface</strong><span>Classical and hybrid comparison · local test fixture</span></figcaption>
+      </figure>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+const roles = [
+  { id: 'coordinator', name: 'Coordinator', handles: 'Decomposition and delegation', duties: 'Define a dependency order and pass the agreed scope to eligible specialists.', input: 'Objective + constraints', output: 'Role assignments and dependency graph', boundary: 'Assignments carry the objective’s grants.' },
+  { id: 'specialist', name: 'Specialist', handles: 'Scoped execution', duties: 'Work within a registered tool or repository boundary. Pass an artifact to the next task when the dependency is satisfied.', input: 'Assigned task + bounded context', output: 'A source note, proposal, code change, or evidence artifact', boundary: 'Tool permissions are evaluated independently of the role.' },
+  { id: 'reviewer', name: 'Reviewer', handles: 'Evaluation and feedback', duties: 'Check the proposed result against the acceptance criteria. Return gaps to the coordinator for refinement.', input: 'Artifact and original acceptance criteria', output: 'Evidence assessment and requests for refinement', boundary: 'A technical review can inform a human approval decision.' },
+  { id: 'governor', name: 'Governor', handles: 'Allocation and policy', duties: 'The architecture envisions weighing evaluation, workload, and available budget while keeping approval boundaries explicit.', input: 'Policy, evidence, and resource constraints', output: 'An allocation or escalation decision in the intended model', boundary: 'Roadmap. Autonomous resource governance requires verification.' },
+];
+---
+<div class="at-architecture" data-athena-inspect>
+  <div class="at-arch-map">
+    <div class="at-arch-origin"><span>INPUT</span><strong>Objective</strong></div>
+    <ol class="at-arch-roles" data-inspect-tabs aria-label="Inspect an agent role">
+      {roles.map(({ id, name, handles }, index) => (
+        <li><a href={`#role-${id}`} id={`role-tab-${id}`} data-label={name}>
+          <span class="at-label">0{index + 1}</span><strong>{name}</strong><span>{handles}</span>
+        </a></li>
+      ))}
+    </ol>
+    <div class="at-arch-origin at-arch-output"><span>OUTPUT</span><strong>Evidence</strong></div>
+  </div>
+  <div class="at-arch-context"><span class="at-label">Shared context</span> <span>Scope travels forward. Evaluation informs the next assignment.</span></div>
+  {roles.map(({ id, name, duties, input, output, boundary }) => (
+    <section class="at-role-panel" id={`role-${id}`} aria-labelledby={`role-label-${id}`}>
+      <div><h3 id={`role-label-${id}`}>{name}</h3><p>{duties}</p></div>
+      <dl>
+        <div><dt>Receives</dt><dd>{input}</dd></div>
+        <div><dt>Produces</dt><dd>{output}</dd></div>
+        <div><dt>Boundary</dt><dd>{boundary}</dd></div>
+      </dl>
+    </section>
+  ))}
+</div>
+<script>
+  import '../../lib/athena-inspect';
+</script>
