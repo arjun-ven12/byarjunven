@@ -1,20 +1,23 @@
 ---
 import Athena from '../../../layouts/Athena.astro';
 import ProductExperience from '../../../components/athena/ProductExperience.astro';
-import { showAthenaExperience } from '../../../lib/athena-rollout';
+import Breakthrough from '../../../components/athena/prototype/Breakthrough.astro';
+import { directions } from '../../../lib/athena-breakthrough';
+import { publicAthenaTopics, showAthenaExperience, useExpandedAthenaLanding } from '../../../lib/athena-rollout';
 import ResearchCapture from '../../../components/athena/ResearchCapture.astro';
 import Access from '../../../components/athena/Access.astro';
 import { athenaAccess, athenaRoot, athenaSales, topics } from '../../../lib/athena';
 
 export function getStaticPaths() {
-  if (!showAthenaExperience) return [];
+  const availableTopics = topics.filter(({ slug }) => showAthenaExperience || publicAthenaTopics.includes(slug));
   return [
     { params: { topic: undefined }, props: { topic: null } },
-    ...topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } })),
+    ...availableTopics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } })),
   ];
 }
 const { topic } = Astro.props;
-const related = topic ? topics.filter(({ slug }) => topic.related.includes(slug)) : [];
+const related = topic ? topics.filter(({ slug }) =>
+  topic.related.includes(slug) && (showAthenaExperience || publicAthenaTopics.includes(slug))) : [];
 const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'security-privacy';
 ---
 {topic ? (
@@ -47,9 +50,10 @@ const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'sec
         </div>
       </div>
       <ul class="at-related-topics" role="list">
+        {!related.length && <li><a href={athenaRoot}><strong>Athena overview <span aria-hidden="true">↗</span></strong><p>Explore the objective replay and captured Lab interfaces.</p></a></li>}
         {related.map(({ slug, label, summary }) => <li><a href={athenaRoot + slug + '/'}><strong>{label} <span aria-hidden="true">↗</span></strong><p>{summary}</p></a></li>)}
       </ul>
     </div>
   </section>
 </Athena>
-) : <ProductExperience />}
+) : useExpandedAthenaLanding ? <ProductExperience /> : <Breakthrough direction={directions[1]} publicPage />}

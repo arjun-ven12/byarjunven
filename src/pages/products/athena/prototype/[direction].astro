@@ -1,93 +1,11 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import Replay from '../../../../components/athena/prototype/Replay.astro';
-import Research from '../../../../components/athena/prototype/Research.astro';
-import { athenaDescription, athenaRoot } from '../../../../lib/athena';
-import { directions, objective } from '../../../../lib/athena-breakthrough';
-import '../../../../styles/athena-breakthrough.css';
+import Breakthrough from '../../../../components/athena/prototype/Breakthrough.astro';
+import { directions } from '../../../../lib/athena-breakthrough';
 
 export function getStaticPaths() {
   if (import.meta.env.ATHENA_PROTOTYPES !== 'true') return [];
   return directions.map((direction) => ({ params: { direction: direction.id }, props: { direction } }));
 }
 const { direction } = Astro.props;
-const folio = direction.id === 'folio';
-const alternate = athenaRoot + 'prototype/' + direction.alternate + '/';
 ---
-<Base variant="athena" title={direction.name + ' · Design prototype'} description={athenaDescription} noindex>
-  <header class:list={['bp-header', `bp-${direction.id}`]} slot="header">
-    <div class="bp-wrap bp-header-row">
-      <a class="bp-brand" href={athenaRoot} aria-label="Athena overview"><span aria-hidden="true"></span> ATHENA</a>
-      <nav aria-label="Prototype">
-        <a href="#objective-replay">Objective</a>
-        <a href="#research">Research</a>
-      </nav>
-      <a class="bp-switch" href={alternate}>View {direction.alternateName} <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-
-  <div class:list={['bp', `bp-${direction.id}`]}>
-    {folio ? (
-      <>
-        <section class="bp-hero bp-folio-hero" aria-labelledby="breakthrough-title">
-          <div class="bp-wrap">
-            <div class="bp-folio-masthead">
-              <div>
-                <p class="bp-kicker">Autonomous intelligence operating system</p>
-                <h1 id="breakthrough-title">Intelligence,<br /> <em>beyond instruction.</em></h1>
-              </div>
-              <div class="bp-intro">
-                <p>{athenaDescription}</p>
-                <a class="bp-link" href="#objective-replay">Follow a verified objective <span aria-hidden="true">↓</span></a>
-              </div>
-            </div>
-            <figure class="bp-folio-capture">
-              <a href="/images/athena/prototype/plan-wide.webp" aria-label="View full Athena Lab discovery workspace capture">
-                <picture>
-                  <source media="(max-width: 640px)" srcset="/images/athena/prototype/plan-mobile.webp" width="750" height="474" />
-                  <img src="/images/athena/prototype/plan-wide.webp" width="1127" height="820" alt="Athena Lab workspace showing the local rotation objective, scoped literature references, and a human approval gate" fetchpriority="high" decoding="async" />
-                </picture>
-              </a>
-              <figcaption><strong>From the Athena Lab</strong><span>Actual interface · local campaign awaiting approval</span></figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="objective-replay" class="bp-folio-execution" aria-labelledby="breakthrough-objective-title">
-          <div class="bp-wrap">
-            <div class="bp-replay-intro">
-              <div><p class="bp-kicker">A verified local run</p><h2 id="breakthrough-objective-title">An objective becomes an organization.</h2></div>
-              <p>Follow one recorded Athena Lab campaign. The public replay reconstructs the stages from verified evidence and includes crops of the actual interface.</p>
-            </div>
-            <Replay direction="folio" />
-          </div>
-        </section>
-      </>
-    ) : (
-      <section class="bp-hero bp-console-hero" aria-labelledby="breakthrough-title">
-        <div class="bp-wrap bp-console-grid">
-          <header class="bp-console-masthead">
-            <p class="bp-kicker">Autonomous intelligence operating system</p>
-            <h1 id="breakthrough-title">Intelligence,<br /> <em>beyond instruction.</em></h1>
-            <p>{athenaDescription}</p>
-            <a class="bp-link" href="#objective-replay">Enter the objective replay <span aria-hidden="true">↓</span></a>
-          </header>
-          <div id="objective-replay" aria-labelledby="breakthrough-objective-title">
-            <div class="bp-console-brief">
-              <p class="bp-kicker">A verified local run</p>
-              <h2 id="breakthrough-objective-title">An objective becomes an organization.</h2>
-              <p>{objective}</p>
-            </div>
-            <Replay direction="console" />
-            <p class="bp-console-disclosure">Recorded Lab evidence, presented as a replay. All computation shown here took place during the local test.</p>
-          </div>
-        </div>
-      </section>
-    )}
-    <Research direction={direction.id} />
-  </div>
-
-  <footer class:list={['bp-footer', `bp-${direction.id}`]} slot="footer">
-    <div class="bp-wrap"><a href={athenaRoot}>← Athena overview</a><p>{direction.name} · Design prototype</p><a href={alternate}>{direction.alternateName} ↗</a></div>
-  </footer>
-</Base>
+<Breakthrough {direction} />
