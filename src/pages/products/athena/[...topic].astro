@@ -1,16 +1,23 @@
 ---
 import Athena from '../../../layouts/Athena.astro';
+import ProductExperience from '../../../components/athena/ProductExperience.astro';
+import { showAthenaExperience } from '../../../lib/athena-rollout';
 import ResearchCapture from '../../../components/athena/ResearchCapture.astro';
 import Access from '../../../components/athena/Access.astro';
 import { athenaAccess, athenaRoot, athenaSales, topics } from '../../../lib/athena';
 
 export function getStaticPaths() {
-  return topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+  if (!showAthenaExperience) return [];
+  return [
+    { params: { topic: undefined }, props: { topic: null } },
+    ...topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } })),
+  ];
 }
 const { topic } = Astro.props;
-const related = topics.filter(({ slug }) => topic.related.includes(slug));
-const isBusiness = topic.slug === 'business-operations' || topic.slug === 'security-privacy';
+const related = topic ? topics.filter(({ slug }) => topic.related.includes(slug)) : [];
+const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'security-privacy';
 ---
+{topic ? (
 <Athena title={topic.label} description={topic.summary}>
   <section class="at-topic-hero at-dark">
     <div class="at-wrap">
@@ -45,3 +52,4 @@ const isBusiness = topic.slug === 'business-operations' || topic.slug === 'secur
     </div>
   </section>
 </Athena>
+) : <ProductExperience />}

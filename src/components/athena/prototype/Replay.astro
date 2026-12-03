@@ -1,0 +1,36 @@
+---
+import { phases, type Direction } from '../../../lib/athena-breakthrough';
+import ReplayStage from './ReplayStage.astro';
+interface Props { direction: Direction['id'] }
+const { direction } = Astro.props;
+const rail = direction === 'folio';
+---
+<div class:list={['bp-replay', { 'bp-replay-rail': rail }]} data-athena-inspect>
+  <div class="bp-replay-top">
+    <strong>Discovery replay</strong>
+    <span><i aria-hidden="true"></i> Verified local Lab run</span>
+  </div>
+  {!rail && (
+    <ol class="bp-phases bp-track" aria-label="Execution stages" data-inspect-tabs>
+      {phases.map(({ id, label }, index) => <li><a href={`#phase-${id}`} id={`phase-tab-${id}`} data-label={label}><span>0{index + 1}</span> {label}</a></li>)}
+    </ol>
+  )}
+  <div class="bp-replay-inner">
+    {rail && (
+      <ol class="bp-phases" aria-label="Execution stages" data-inspect-tabs>
+        {phases.map(({ id, label }, index) => <li><a href={`#phase-${id}`} id={`phase-tab-${id}`} data-label={label}><span>0{index + 1}</span> {label}</a></li>)}
+      </ol>
+    )}
+    <div class="bp-replay-panels">
+      {phases.map((phase) => <ReplayStage {phase} />)}
+    </div>
+  </div>
+  <div class="bp-replay-pager">
+    <button type="button" data-inspect-previous aria-label="Previous stage">←</button>
+    <span data-inspect-current aria-live="polite"></span>
+    <button type="button" data-inspect-next aria-label="Next stage">→</button>
+  </div>
+</div>
+<script>
+  import '../../../lib/athena-inspect';
+</script>

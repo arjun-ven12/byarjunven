@@ -1,0 +1,47 @@
+---
+import { athenaRoot } from '../../../lib/athena';
+import { researchPlates, type Direction } from '../../../lib/athena-breakthrough';
+interface Props { direction: Direction['id'] }
+const { direction } = Astro.props;
+const folio = direction === 'folio';
+---
+<section class="bp-research" id="research" aria-labelledby="breakthrough-research-title">
+  <div class="bp-wrap">
+    <div class="bp-research-intro">
+      <div>
+        <p class="bp-kicker">Athena Research / Internal ML × Quantum Lab</p>
+        <h2 id="breakthrough-research-title">{folio ? 'Inside the experiment.' : 'The anatomy of an experiment.'}</h2>
+      </div>
+      <p>Inspect a hybrid algorithm, trace a quantum state, and see how a comparison is recorded. These captures come from local Lab fixtures. Physical hardware and independent research validation remain open.</p>
+    </div>
+
+    <div class:list={['bp-research-views', { 'bp-research-microscope': !folio }]} data-athena-inspect={folio ? undefined : ''}>
+      {!folio && (
+        <ol class="bp-plates-selector" data-inspect-tabs aria-label="Inspect research views">
+          {researchPlates.map(({ id, label }) => <li><a id={`plate-tab-${id}`} href={`#plate-${id}`} data-label={label}>{label}</a></li>)}
+        </ol>
+      )}
+      <div class="bp-plates">
+        {researchPlates.map(({ id, label, title, image, mobile, width, height, alt, description }) => (
+          <figure class:list={['bp-plate', `bp-plate-${id}`]} id={`plate-${id}`}>
+            <a href={image} aria-label={`Open full capture: ${label}`}>
+              <picture>
+                {mobile && <source media="(max-width: 580px)" srcset={mobile} width="450" height="558" />}
+                <img src={image} {alt} {width} {height} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <figcaption>
+              <p class="bp-kicker">{label} / Actual Lab capture</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <a class="bp-link" href={athenaRoot+'research/'}>Explore Athena Research <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<script>
+  import '../../../lib/athena-inspect';
+</script>

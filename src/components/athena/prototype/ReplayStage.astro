@@ -1,0 +1,87 @@
+---
+import { evidence, objective, phases, roles } from '../../../lib/athena-breakthrough';
+type Phase = (typeof phases)[number];
+interface Props { phase: Phase }
+const { phase } = Astro.props;
+---
+<section class="bp-replay-stage" id={`phase-${phase.id}`} aria-labelledby={`heading-${phase.id}`}>
+  <header class="bp-stage-header">
+    <p class="bp-kicker">{phase.record}</p>
+    <h3 id={`heading-${phase.id}`}>{phase.title}</h3>
+    <p>{phase.detail}</p>
+  </header>
+
+  {phase.id === 'objective' && (
+    <div class="bp-objective-record">
+      <figure class="bp-actual">
+        <a href="/images/athena/prototype/discovery.webp" aria-label="View full Athena Lab campaign screenshot">
+          <img src="/images/athena/prototype/discovery.webp" width="1128" height="819" alt="Athena Lab Algorithm Discovery showing the saved local rotation campaign" decoding="async" />
+        </a>
+        <figcaption>Actual Athena Lab · completed local campaign</figcaption>
+      </figure>
+      <dl>
+        <div><dt>Research question</dt><dd>{objective}</dd></div>
+        <div><dt>Measure</dt><dd>Expectation of Z on the prepared state</dd></div>
+        <div><dt>Run boundary</dt><dd>Local simulation, fixed source revision</dd></div>
+      </dl>
+    </div>
+  )}
+
+  {phase.id === 'planning' && (
+    <div class="bp-planning-record">
+      <ol class="bp-chain">
+        <li><span>01</span><strong>Inspect the source</strong><small>Fixed revision · {evidence.sourceCount} bibliography records</small></li>
+        <li><span>02</span><strong>Validate one candidate</strong><small>Compiler-checked rotation change</small></li>
+        <li><span>03</span><strong>Approve the protocol</strong><small>Founder decision before local work</small></li>
+      </ol>
+      <figure class="bp-actual">
+        <a href="/images/athena/prototype/approval.webp" aria-label="View full capture of the approval control">
+          <img src="/images/athena/prototype/approval.webp" width="876" height="193" alt="Athena Lab approval checkbox and approve local experiments button before submission" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Actual Athena Lab · approval control before submission</figcaption>
+      </figure>
+    </div>
+  )}
+
+  {phase.id === 'teams' && (
+    <div class="bp-team-record">
+      <dl>{roles.map(({ name, tool, output }) => (
+        <div><dt>{name}</dt><dd><code>{tool}</code><span>{output}</span></dd></div>
+      ))}</dl>
+    </div>
+  )}
+
+  {phase.id === 'execution' && (
+    <div class="bp-execution-record">
+      <p class="bp-kicker">Registered dispatch · local Aer simulator</p>
+      <table>
+        <thead><tr><th scope="col">Arm</th><th scope="col">Rotation</th>{evidence.seeds.map(seed => <th scope="col">Seed {seed}</th>)}</tr></thead>
+        <tbody>{evidence.trials.map(({ arm, rotation }) => <tr><th scope="row">{arm}</th><td>{rotation}</td>{evidence.seeds.map(() => <td>Linked</td>)}</tr>)}</tbody>
+      </table>
+      <p>The Verification protocol links each trial to its arm and seed. Access to final analysis required a separate recorded decision.</p>
+    </div>
+  )}
+
+  {phase.id === 'validation' && (
+    <div class="bp-validation-record">
+      <dl>
+        {evidence.trials.map(({ arm, rotation, expectedZ }) => <div><dt>{arm} · {rotation}</dt><dd>{expectedZ}</dd></div>)}
+        <div><dt>Paired difference</dt><dd>{evidence.difference}</dd></div>
+      </dl>
+      <div class="bp-evidence-note">
+        <strong>Descriptive only</strong>
+        <p>Two matched pairs on a fixed circuit. The expected value follows ⟨Z⟩ = cos θ for RY(θ) applied to the zero state. Larger observed Z is specific to this objective.</p>
+        <a href="/images/athena/prototype/measured.webp">View the actual measured comparison ↗</a>
+      </div>
+    </div>
+  )}
+
+  {phase.id === 'deliverables' && (
+    <dl class="bp-artifact-record">
+      <div><dt>Experiment plan</dt><dd>Source revision, validated candidate, approved scope, and seed assignment.</dd></div>
+      <div><dt>Trial evidence</dt><dd>Four local execution records linked to the frozen protocol.</dd></div>
+      <div><dt>Measured comparison</dt><dd>Released means, paired difference, and interpretation limits.</dd></div>
+      <div><dt>Retained campaign</dt><dd>The authenticated test reopened the completed record after reload.</dd></div>
+    </dl>
+  )}
+</section>

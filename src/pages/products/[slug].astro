@@ -3,13 +3,18 @@ import Base from '../../layouts/Base.astro';
 import RelatedWork from '../../components/RelatedWork.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import { products, type Product } from '../../lib/products';
+import { showAthenaExperience } from '../../lib/athena-rollout';
 import { site } from '../../lib/site';
 
 export function getStaticPaths() {
-  return products.filter(({ slug }) => slug !== 'athena').map((product) => ({ params: { slug: product.slug }, props: { product } }));
+  return products
+    .filter((product) => !showAthenaExperience || product.slug !== 'athena')
+    .map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 interface Props { product: Product; }
 const { product } = Astro.props;
+const isAthena = product.slug === 'athena';
+const sales = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' business inquiry')}`;
 const askAccess = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' access inquiry')}`;
 const access = product.access ?? { href: askAccess, label: 'Ask about access' };
 const demo = [
@@ -18,7 +23,7 @@ const demo = [
   { src: '/images/quant-approval.webp', height: 790, alt: 'Paper execution preview showing an approval queue and a position-size check.', title: 'Paper execution preview' },
 ];
 ---
-<Base title={product.name} description={product.description[0]} image="/images/quant-portfolio.webp">
+<Base title={product.name} description={product.description[0]} image={isAthena ? undefined : '/images/quant-portfolio.webp'}>
   <section class:list={['frame product-heading', `product-${product.slug}`]} aria-labelledby="product-name">
     <header class="product-masthead">
       <a href="/#products" class="text-link"><span aria-hidden="true">←</span> All products</a>
@@ -30,6 +35,7 @@ const demo = [
     <div class="product-hero-actions">
       <div class="actions">
         <a class="button button-dark" href={access.href} data-product-event={product.slug}>{access.label} <span aria-hidden="true">↗</span></a>
+        {isAthena && <a class="button button-outline" href={sales} data-product-event={product.slug}>Contact Sales <span aria-hidden="true">↗</span></a>}
       </div>
       <a href="#workflow-title" class="text-link">Explore the workflow <span aria-hidden="true">↓</span></a>
     </div>
@@ -45,21 +51,23 @@ const demo = [
     <div class="frame section-pad workbench">
       <div class="section-intro">
         <p class="kicker accent">Workflow walkthrough</p>
-        <h2 id="workflow-title">From strategy to paper trade</h2>
-        <p>A walkthrough of the documented research and paper-trading workflow.</p>
+        <h2 id="workflow-title">{isAthena ? 'How agents work together' : 'From strategy to paper trade'}</h2>
+        <p>{isAthena ? 'An illustrative research workflow.' : 'A walkthrough of the documented research and paper-trading workflow.'}</p>
       </div>
       <div class="workflow">
         {product.workflow.map((step, index) => (
           <details name={`${product.slug}-steps`} open={index === 0}>
             <summary>{step.title}</summary>
-            <div class="workflow-detail workflow-with-media">
+            <div class:list={['workflow-detail', { 'workflow-with-media': !isAthena }]}>
               <p>{step.text}</p>
-              <figure>
-                <a href={demo[index].src} aria-label={`View full-size ${demo[index].title} screenshot`}>
-                  <img src={demo[index].src} alt={demo[index].alt} width="1040" height={demo[index].height} loading="lazy" decoding="async" />
-                </a>
-                <figcaption>{demo[index].title} · Quant’s Trade demo data</figcaption>
-              </figure>
+              {!isAthena && (
+                <figure>
+                  <a href={demo[index].src} aria-label={`View full-size ${demo[index].title} screenshot`}>
+                    <img src={demo[index].src} alt={demo[index].alt} width="1040" height={demo[index].height} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{demo[index].title} · Quant’s Trade demo data</figcaption>
+                </figure>
+              )}
             </div>
           </details>
         ))}
@@ -68,21 +76,31 @@ const demo = [
   </section>
 
   <section class="frame section-pad" aria-labelledby="features-title">
-    <div class="section-intro"><h2 id="features-title">Tools for each stage of trading</h2></div>
+    <div class="section-intro"><h2 id="features-title">{isAthena ? 'Built around the objective' : 'Tools for each stage of trading'}</h2></div>
     <div class="product-feature-grid">
       {product.features.map((feature) => <article><h3>{feature.title}</h3><p>{feature.text}</p></article>)}
     </div>
-    <p class="product-note"><strong>Execution availability</strong> The documented setup keeps live trading disabled pending broker acceptance and activation.</p>
+    {!isAthena && (
+      <p class="product-note"><strong>Execution availability</strong> The documented setup keeps live trading disabled pending broker acceptance and activation.</p>
+    )}
     {product.related && <RelatedWork references={product.related} label="Related to this product" />}
   </section>
 
   <section class="about-band" aria-labelledby="access-title">
     <div class="frame section-pad">
-      <div class="section-intro"><h2 id="access-title">Access to Quant’s Trade</h2></div>
-      <div class="workflow">
-        <p>Contact Arjun for current access and plan availability.</p>
-        <a class="button button-dark" href={access.href} data-product-event={product.slug}>{access.label} <span aria-hidden="true">↗</span></a>
-      </div>
+      <div class="section-intro"><h2 id="access-title">{isAthena ? 'Plans and deployments' : 'Access to Quant’s Trade'}</h2></div>
+      {isAthena ? (
+        <div class="plan-grid">
+          <article><p class="kicker">Individuals</p><h3>Free</h3><p>Individual plan. Enquire about availability.</p><a class="text-link" href={access.href} data-product-event={product.slug}>{access.label} <span aria-hidden="true">↗</span></a></article>
+          <article><p class="kicker">Individuals</p><h3>Pro</h3><p>Individual plan. Enquire about pricing and availability.</p><a class="text-link" href={askAccess + '%20%28Pro%29'} data-product-event={product.slug}>Ask about Pro <span aria-hidden="true">↗</span></a></article>
+          <article class="plan-business"><p class="kicker">Custom deployment</p><h3>Business</h3><p>Custom deployments for businesses. Discuss your workflow, deployment, and privacy requirements.</p><a class="text-link" href={sales} data-product-event={product.slug}>Contact Sales <span aria-hidden="true">↗</span></a></article>
+        </div>
+      ) : (
+        <div class="workflow">
+          <p>Contact Arjun for current access and plan availability.</p>
+          <a class="button button-dark" href={access.href} data-product-event={product.slug}>{access.label} <span aria-hidden="true">↗</span></a>
+        </div>
+      )}
     </div>
   </section>
 </Base>
