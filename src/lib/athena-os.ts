@@ -7,20 +7,19 @@ export const osCopy = {
   hero: {
     category: 'The Autonomous AI Operating System',
     title: 'Intelligence, beyond instruction.',
-    description: 'Your own adaptive AI operating system for building software, creating brands, preparing campaigns, researching questions, and automating work. Specialized agents work within the permissions you set.',
+    description: 'A private, adaptive AI operating system that coordinates agents, tools, and project context within your permissions.',
     primary: 'Explore Athena',
     secondary: 'See How It Works',
   },
   capabilities: {
-    eyebrow: 'Possibilities / Athena OS',
     title: 'One operating system. Countless possibilities.',
     description: 'Build software. Create brands. Run campaigns. Conduct research. Automate work.',
   },
   memory: {
     eyebrow: 'Persistent intelligence',
     title: 'An intelligence that grows with your work.',
-    description: 'Carry approved decisions into the next objective and spend less time repeating context.',
-    mechanism: 'Retention and access rules still apply. Model weights stay unchanged.',
+    description: 'Reuse approved context in later work.',
+    mechanism: 'Memory uses scoped access. Model weights stay unchanged.',
   },
   workflow: {
     eyebrow: 'How Athena works',
@@ -32,12 +31,13 @@ export const osCopy = {
   agents: {
     eyebrow: 'Multi-agent intelligence',
     title: 'An entire team of intelligence. Working as one.',
-    description: 'A shared brief keeps handoffs connected. Sensitive actions remain subject to approval.',
+    description: 'One launch brief connects every handoff.',
   },
   founder: {
     eyebrow: 'Behind Athena',
     title: 'Built by experience. Driven by ambition.',
-    background: 'Arjun Ven founded DisplayZen and built and commercialized its digital products. He’s now building Athena to help people and businesses accomplish more with AI.',
+    background: 'Athena was created by Arjun Ven, founder of DisplayZen, with a track record of building and commercializing digital products.',
+    outlook: 'Now, he’s developing an autonomous AI operating system designed to expand what individuals and businesses can accomplish.',
     name: 'Arjun Ven',
     role: 'Founder & Creator, Athena',
   },
@@ -56,6 +56,7 @@ export type OsView = {
   id: string;
   label: string;
   title: string;
+  objective: string;
   copy: string;
   media: OsMediaKey;
   status: string;
@@ -65,34 +66,34 @@ export type OsView = {
 
 export const capabilities: OsView[] = [
   { id: 'software', label: 'Software engineering', title: 'Build software from an idea.',
-    copy: 'Plan, build, and test with specialist engineering agents.',
+    objective: 'Build a client portal with account settings.', copy: 'Scope repository work, assign engineering roles, and validate changes.',
     media: 'engineering', status: 'Implemented workspace · conditional execution',
     output: 'Proposed code, tests, and documentation.',
-    boundary: 'Requires an approved repository and trusted runner. Deployment depends on available tools and policy.' },
+    boundary: 'Requires an approved repository and trusted runner. Deployment is conditional.' },
   { id: 'marketing', label: 'Marketing & advertising', title: 'From an audience to an entire campaign.',
-    copy: 'Research audiences, develop creative, and plan distribution.',
+    objective: 'Prepare a launch campaign for a software product.', copy: 'Coordinate audience research, creative drafts, and distribution planning.',
     media: 'workflows', status: 'Illustrative use case · bounded templates in development',
     output: 'Audience segments, draft ads, and a measurement plan.',
-    boundary: 'Publishing, outreach, and ad spend require separate authorization and approved integrations.' },
-  { id: 'brand', label: 'Brand development', title: 'Give an idea its identity.',
-    copy: 'Bring positioning, messaging, and visual direction into one brief.',
+    boundary: 'Publishing, outreach, and ad spend need separate approval and configured integrations.' },
+  { id: 'brand', label: 'Branding & creative work', title: 'Give an idea its identity.',
+    objective: 'Give a new product a clear identity.', copy: 'Connect positioning, messaging, and visual direction in one brief.',
     media: 'objectives', status: 'Illustrative use case',
     output: 'Positioning, identity direction, website copy, and a launch plan.' },
   { id: 'investigate', label: 'Research & analytics', title: 'Turn evidence into a decision.',
-    copy: 'Investigate questions, compare scenarios, and keep sources attached to findings.',
+    objective: 'Find where new users abandon onboarding.', copy: 'Review evidence and compare explanations with authorized sources.',
     media: 'conversation', status: 'Implemented workspace · illustrative research workflow',
     output: 'A source register, scenario comparison, and reviewable recommendations.',
-    boundary: 'Research and computation depend on authorized sources and tools. Findings need review.' },
+    boundary: 'Research needs authorized sources and tools. Findings need review.' },
   { id: 'operations', label: 'Business operations', title: 'Keep operational work moving.',
-    copy: 'Coordinate sales, reporting, and customer workflows within approved company scopes.',
-    media: 'workflows', status: 'Implemented workspace · integrations conditional',
+    objective: 'Prepare the weekly operating review.', copy: 'Coordinate sales, reporting, and customer work in company scope.',
+    media: 'companies', status: 'Implemented workspace · integrations conditional',
     output: 'Reports, drafted communications, and a review queue.',
-    boundary: 'Integrations need configured access and scoped permissions.' },
+    boundary: 'Integrations need configured permissions.' },
   { id: 'automation', label: 'Computer & workflow automation', title: 'Put routine work on a schedule.',
-    copy: 'Work with supported applications, files, and scheduled workflows.',
+    objective: 'Prepare a recurring report from approved files.', copy: 'Schedule supported work across registered applications and devices.',
     media: 'automation', status: 'Implemented workspace · connected actions conditional',
     output: 'Organized files, reviewable reports, and run history.',
-    boundary: 'Actions depend on registered devices, compatible tools, and approval rules.' },
+    boundary: 'Requires registered devices, supported tools, and approval.' },
 ];
 
 type DemoStep = {
@@ -106,10 +107,10 @@ type DemoStep = {
 export const workflowViews: readonly DemoStep[] = [
   { id: 'define', label: 'Objective', detail: 'Set the outcome and constraints.', context: 'Scope and acceptance criteria', media: 'journey-define' },
   { id: 'plan', label: 'Planning', detail: 'Map requirements and dependencies.', context: 'Research brief and execution plan', media: 'journey-plan' },
-  { id: 'assemble', label: 'Intelligence', detail: 'Assign specialists to the brief.', context: 'Research, engineering, design, marketing', media: 'journey-assemble' },
+  { id: 'assemble', label: 'Specialization', detail: 'Assign responsibilities to the right specialists.', context: 'Research, engineering, design, marketing', media: 'journey-assemble' },
   { id: 'build', label: 'Execution', detail: 'Develop drafts with approved tools.', context: 'Proposed code, brand work, campaign drafts', media: 'journey-build' },
   { id: 'validate', label: 'Validation', detail: 'Test, refine, and seek approval.', context: 'Review evidence and approval checkpoints', media: 'journey-validate' },
-  { id: 'deliver', label: 'Delivery', detail: 'Hand over work and retain permitted context.', context: 'Reviewable package and retained decisions', media: 'journey-deliver' },
+  { id: 'deliver', label: 'Delivery', detail: 'Present proposed outputs for review.', context: 'Reviewable package and retained decisions', media: 'journey-deliver' },
 ];
 
 export const plans = [
@@ -119,7 +120,7 @@ export const plans = [
 ];
 
 export const faq = [
-  { question: 'What is Athena OS?', answer: 'An AI operating system that coordinates specialists, tools, and project context around an objective.' },
+  { question: 'What is Athena OS?', answer: 'An AI operating system for coordinating specialists and tools around a shared objective.' },
   { question: 'How is Athena different from conventional AI assistants?', answer: 'Athena works toward an objective across several steps, with scoped tools and approval points.' },
   { question: 'What kinds of work can Athena perform?', answer: 'Governed engineering and workflow coordination are implemented. Other examples depend on configured tools and permissions.' },
   { question: 'Does Athena use specialized AI agents?', answer: 'Yes. Roles work within their assigned scope and permissions.' },
@@ -127,6 +128,6 @@ export const faq = [
   { question: 'Is my data private?', answer: 'External providers may receive authorized inputs. Processing and storage depend on the deployment.' },
   { question: 'Can Athena work with my existing applications and tools?', answer: 'Supported integrations need configuration and authorization in your environment. Availability varies with the application, device, and workspace.' },
   { question: 'What’s the difference between Free, Pro, and Business Essentials?', answer: 'Free and Pro are planned individual tiers. Business Essentials is a custom implementation with organization-specific deployment and support.' },
-  { question: 'Does Athena require constant supervision?', answer: 'Permitted steps can proceed. Sensitive actions may require approval, and important outputs need review.' },
+  { question: 'Does Athena require constant supervision?', answer: 'Permitted steps can proceed. Sensitive actions can require human approval.' },
   { question: 'How can I access Athena?', answer: 'Request individual access or contact sales for a business deployment.' },
 ] as const;

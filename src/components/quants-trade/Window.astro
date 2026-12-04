@@ -1,0 +1,8 @@
+---
+interface Props { title: string; class?: string; }
+const { title, class: classes } = Astro.props;
+---
+<div class:list={['qt-window', classes]}>
+  <div class="qt-window-bar"><span aria-hidden="true"><i></i><i></i><i></i></span><strong>{title}</strong></div>
+  <slot />
+</div>

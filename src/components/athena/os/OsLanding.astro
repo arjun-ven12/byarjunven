@@ -45,7 +45,7 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
           <div class="ao-hero-secondary">
             <OsMedia mediaKey="objectives" showCaption={false} />
           </div>
-          <figcaption class="ao-hero-caption"><strong>Athena Command Center</strong><span>Actual Athena OS interface · disconnected local capture</span></figcaption>
+          <figcaption class="ao-hero-caption"><strong>Athena Command Center</strong><span>Disconnected local capture</span></figcaption>
         </figure>
       </div>
     </section>
@@ -55,7 +55,6 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
     <section id="capabilities" class="ao-section ao-capabilities" aria-labelledby="ao-capabilities-title">
       <div class="ao-wrap">
         <header class="ao-heading">
-          <p class="ao-label">{possibilities.eyebrow}</p>
           <h2 id="ao-capabilities-title">{possibilities.title}</h2>
           <p>{possibilities.description}</p>
         </header>
@@ -74,9 +73,9 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
         </header>
         <div class="ao-memory-layout">
           <ol class="ao-memory-flow" aria-label="Illustrative project memory sequence" role="list">
-            <li><strong>First project</strong><p>Build a client portal.</p></li>
+            <li><strong>First project</strong><p>Build a portal.</p></li>
             <li><strong>Knowledge retained</strong><p>Keep approved components and tests.</p></li>
-            <li><strong>Future work informed</strong><p>Use them when adding account settings.</p></li>
+            <li><strong>Future work informed</strong><p>Reuse them for account settings.</p></li>
           </ol>
           <OsMedia mediaKey="memory" linkToImage={false} />
         </div>
@@ -95,8 +94,9 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
           <p>{agents.description}</p>
         </header>
         <div class="ao-team-layout">
+          <div class="ao-team-map"><p class="ao-label">Illustrative launch team</p>
           <ol class="ao-team-flow" aria-label="Illustrative launch team and handoffs" role="list">
-            <li><strong>Research</strong><p>Gives the team requirements and evidence.</p></li>
+            <li><strong>Research</strong><p>Supplies requirements.</p></li>
             <li class="ao-team-parallel">
               <ul role="list">
                 <li><strong>Engineering</strong><p>Builds the app.</p></li>
@@ -104,8 +104,8 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
                 <li><strong>Marketing</strong><p>Prepares launch materials.</p></li>
               </ul>
             </li>
-            <li><strong>Validation</strong><p>Reviews the proposed outputs together.</p></li>
-          </ol>
+            <li><strong>Validation and approval</strong><p>Review proposed outputs before sensitive actions.</p></li>
+          </ol></div>
           <OsMedia mediaKey="agents" linkToImage={false} />
         </div>
       </div>

@@ -1,0 +1,70 @@
+---
+import { equitySeries, fixtureReturns, referenceReturns, drawdownBins, costAssumptions } from '../../lib/quants-trade';
+interface Props { kind: 'backtest' | 'monte-carlo' | 'walk-forward' | 'sensitivity'; }
+const { kind } = Astro.props;
+const equity = equitySeries(fixtureReturns);
+const benchmark = equitySeries(referenceReturns);
+const costs = costAssumptions.map(cost => equitySeries(fixtureReturns, cost).at(-1)!);
+const lower = 94;
+const upper = 106;
+const chartY = (value: number) => 188 - (value - lower) * 157 / (upper - lower);
+const chartX = (index: number) => 55 + index * 36;
+const series = (values: number[]) => values.map((value, index) => `${chartX(index)},${chartY(value).toFixed(1)}`).join(' ');
+const bins = ['0–2%', '2–4%', '4–6%', '6–8%', '8–10%', '10%+'];
+---
+{kind === 'backtest' && (
+  <figure class="qt-chart">
+    <svg viewBox="0 0 530 222" role="img" aria-labelledby="qt-equity-title qt-equity-desc">
+      <title id="qt-equity-title">Synthetic equity and reference, starting at 100</title>
+      <desc id="qt-equity-desc">Over twelve observations, the synthetic trade series ends at {equity.at(-1)!.toFixed(1)} and the reference at {benchmark.at(-1)!.toFixed(1)}.</desc>
+      {[94, 98, 102, 106].map(value => <g><line x1="52" x2="492" y1={chartY(value)} y2={chartY(value)} class="qt-gridline"/><text x="44" y={chartY(value) + 4} text-anchor="end">{value}</text></g>)}
+      <polyline points={series(benchmark)} class="qt-benchmark" />
+      <polyline points={series(equity)} class="qt-series" />
+      {[0, 3, 6, 9, 12].map(i => <text x={chartX(i)} y="210" text-anchor="middle">{i}</text>)}
+    </svg>
+    <figcaption class="qt-legend"><span>Synthetic equity</span><span>Synthetic reference</span><span>Observation</span></figcaption>
+  </figure>
+)}
+{kind === 'monte-carlo' && (
+  <figure class="qt-chart">
+    <svg viewBox="0 0 530 222" role="img" aria-labelledby="qt-monte-title qt-monte-desc">
+      <title id="qt-monte-title">Maximum drawdown distribution across 500 synthetic stress paths</title>
+      <desc id="qt-monte-desc">{bins.map((label, index) => `${label}: ${drawdownBins[index]} paths`).join('; ')}.</desc>
+      {[0,100,200,300].map(value => <g><line x1="52" x2="514" y1={185 - value * .48} y2={185 - value * .48} class="qt-gridline"/><text x="44" y={189 - value * .48} text-anchor="end">{value}</text></g>)}
+      {drawdownBins.map((count, index) => <g><rect x={63 + index * 74} y={185 - count * .48} width="52" height={count * .48} rx="3" class="qt-bar" /><text x={89 + index * 74} y={177 - count * .48} text-anchor="middle">{count}</text><text x={89 + index * 74} y="207" text-anchor="middle">{bins[index]}</text></g>)}
+    </svg>
+    <figcaption>Paths by maximum drawdown band · seed 42 · up to 15 bps slippage · 10% partial-fill probability</figcaption>
+  </figure>
+)}
+{kind === 'walk-forward' && (
+  <figure class="qt-chart">
+    <svg viewBox="0 0 530 222" role="img" aria-labelledby="qt-walk-title qt-walk-desc">
+      <title id="qt-walk-title">Three walk-forward windows ordered left to right</title>
+      <desc id="qt-walk-desc">Each window has a training, validation, and test block. Test periods do not overlap.</desc>
+      {[0,1,2].map((row) => <g>
+        <text x="10" y={66 + row * 50}>Window {row + 1}</text>
+        <rect x={93 + row * 130} y={43 + row * 50} width="80" height="32" rx="4" class="qt-phase-train"/>
+        <rect x={177 + row * 130} y={43 + row * 50} width="39" height="32" rx="4" class="qt-phase-check"/>
+        <rect x={220 + row * 130} y={43 + row * 50} width="43" height="32" rx="4" class="qt-phase-test"/>
+      </g>)}
+      <text x="93" y="215">Earlier</text><text x="520" y="215" text-anchor="end">Later</text>
+      <line x1="93" x2="518" y1="192" y2="192" class="qt-gridline"/>
+    </svg>
+    <figcaption class="qt-legend qt-phase-legend"><span>Train</span><span>Validate</span><span>Out of sample</span></figcaption>
+  </figure>
+)}
+{kind === 'sensitivity' && (
+  <figure class="qt-chart">
+    <svg viewBox="0 0 530 222" role="img" aria-labelledby="qt-cost-title qt-cost-desc">
+      <title id="qt-cost-title">Ending synthetic index as assumed trading costs increase</title>
+      <desc id="qt-cost-desc">{costAssumptions.map((cost, index) => `${cost} basis points per trade: index ${costs[index].toFixed(1)}`).join('; ')}.</desc>
+      {[94,98,102,106].map(value => <g><line x1="52" x2="514" y1={chartY(value)} y2={chartY(value)} class="qt-gridline"/><text x="44" y={chartY(value)+4} text-anchor="end">{value}</text></g>)}
+      {costs.map((value, index) => <g>
+        <rect x={75+index*109} y={chartY(value)} width="74" height={188-chartY(value)} rx="3" class="qt-bar"/>
+        <text x={112+index*109} y={chartY(value)-8} text-anchor="middle">{value.toFixed(1)}</text>
+        <text x={112+index*109} y="210" text-anchor="middle">{costAssumptions[index]} bps</text>
+      </g>)}
+    </svg>
+    <figcaption>Ending index · starting value 100 · displayed axis starts at 94</figcaption>
+  </figure>
+)}

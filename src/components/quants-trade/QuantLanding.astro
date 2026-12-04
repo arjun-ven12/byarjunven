@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import Capture from './Capture.astro';
+import ResearchDemo from './ResearchDemo.astro';
+import { qtRoot, qtAccess, qtHero, journey, matrix, faq, qtMedia } from '../../lib/quants-trade';
+import { achievements, portraits } from '../../lib/site';
+import '../../styles/quants-trade.css';
+
+const portrait = portraits.about ?? portraits.hero;
+const plans = [
+  { title: 'Free', description: 'An introductory path for market exploration, research, and supported strategy experiments.' },
+  { title: 'Pro', description: 'A planned tier for deeper analysis, expanded compute or usage, and supported automation.' },
+] as const;
+---
+<Base title="Quant’s Trade" description={qtHero.description} image={qtMedia.hero.src} variant="quants-trade">
+  <header class="qt-header" slot="header">
+    <div class="qt-wrap qt-nav">
+      <a class="qt-brand" href={qtRoot}><span class="qt-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quant’s Trade</a>
+      <nav aria-label="Quant’s Trade"><a href="#platform">Platform</a><a href="#validation">Validation</a></nav>
+      <a class="qt-nav-cta" href="#access">Access <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="qt">
+    <section class="qt-hero" aria-labelledby="qt-title">
+      <div class="qt-wrap">
+        <div class="qt-hero-copy">
+          <p class="qt-label">AI-first quantitative trading platform</p>
+          <h1 id="qt-title">{qtHero.title}</h1>
+          <div class="qt-hero-aside">
+            <p>{qtHero.description}</p>
+            <div class="qt-actions">
+              <a class="qt-button" href={qtAccess()} data-product-event="quants-trade">Request Access <span aria-hidden="true">↗</span></a>
+              <a class="qt-link" href="#platform">Explore the Platform <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="qt-hero-visual">
+          <div class="qt-hero-primary"><Capture name="hero" priority /></div>
+          <div class="qt-hero-secondary"><Capture name="scan" /></div>
+        </div>
+        <p class="qt-hero-caption"><span>{qtHero.tagline}</span><span>Actual product interface · simulated demo data</span></p>
+      </div>
+    </section>
+
+    <section class="qt-section qt-overview" id="platform" aria-labelledby="qt-platform-title">
+      <div class="qt-wrap">
+        <header class="qt-section-head qt-split-head">
+          <div><p class="qt-label">The investment workflow</p><h2 id="qt-platform-title">One platform.<br /> The entire quantitative process.</h2></div>
+          <p>From identifying an opportunity to reviewing the decision that follows, each stage gives the next one better evidence.</p>
+        </header>
+        <div class="qt-overview-layout">
+          <ol class="qt-journey" role="list">
+            {journey.map(({ title, text, href }, index) => (
+              <li><a href={href}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong>{title}</strong><p>{text}</p></a></li>
+            ))}
+          </ol>
+          <div class="qt-scan-window"><Capture name="scan" /><p class="qt-caption">Actual market scanner · simulated demo opportunities</p></div>
+        </div>
+      </div>
+    </section>
+
+    <ResearchDemo />
+
+    <section class="qt-section qt-matrix-section" id="matrix" aria-labelledby="qt-matrix-title">
+      <div class="qt-wrap qt-matrix-layout">
+        <header class="qt-section-head">
+          <p class="qt-label">Strategy Matrix</p>
+          <h2 id="qt-matrix-title">One portfolio. Multiple strategies. A coordinated system.</h2>
+          <p>Test strategies against shared capital, sector exposure and market regimes. Matrix replay evaluates how rules interact across positions.</p>
+          <p class="qt-scope">Historical replay is implemented. Dynamic live routing and allocation remain unverified.</p>
+        </header>
+        <div class="qt-matrix">
+          <table>
+            <caption>Illustrative routing plan</caption>
+            <thead><tr><th scope="col">Exposure</th><th scope="col">Trending</th><th scope="col">Range-bound</th><th scope="col">Stressed</th></tr></thead>
+            <tbody>{matrix.map(({ scope, trend, range, stress }) => (
+              <tr><th scope="row">{scope}</th>{[trend, range, stress].map(value => <td><span class:list={['qt-matrix-value', { 'qt-matrix-active': value !== 'Review' && value !== 'Hold cash' }]}>{value}</span></td>)}</tr>
+            ))}</tbody>
+          </table>
+          <p>Eligibility for review, with cash available when conditions or limits rule out a route.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-risk-section" id="risk" aria-labelledby="qt-risk-title">
+      <div class="qt-wrap qt-risk-layout">
+        <div>
+          <header class="qt-section-head">
+            <p class="qt-label">Portfolio Risk Engine</p>
+            <h2 id="qt-risk-title">Risk belongs in every decision.</h2>
+            <p>Review sizing, exposure, concentration and loss limits before a proposed order moves forward.</p>
+          </header>
+          <div class="qt-risk-review">
+            <p class="qt-label">Built-in demo · paper only</p>
+            <dl>
+              <div><dt>Proposed size</dt><dd>22 shares</dd></div>
+              <div><dt>Reviewed size</dt><dd>18 shares</dd></div>
+              <div><dt>Reason</dt><dd>Keep sector exposure under its configured limit.</dd></div>
+            </dl>
+            <p>Pending approval · no order sent</p>
+            <p class="qt-risk-block">A separate demo proposal is blocked when sector exposure and risk budget are too high and news sensitivity is elevated.</p>
+          </div>
+        </div>
+        <div class="qt-risk-media"><Capture name="risk" /><p class="qt-caption">Actual approval preview · simulated demo data</p></div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-execution" id="execution" aria-labelledby="qt-execution-title">
+      <div class="qt-wrap">
+        <header class="qt-section-head qt-split-head">
+          <div><p class="qt-label">Broker connectivity</p><h2 id="qt-execution-title">From validated strategy to controlled execution.</h2></div>
+          <p>Moomoo account and position sync depend on a configured broker environment. Supported workflows keep paper and real accounts separate.</p>
+        </header>
+        <dl class="qt-execution-list">
+          <div><dt>Paper trading</dt><dd>Implemented. Practice internally or through a supported paper connection. Deployed real-feed automation acceptance is pending.</dd></div>
+          <div><dt>Supervised live</dt><dd>Disabled. Real-account order, protection, and recovery acceptance plus explicit activation are required.</dd></div>
+          <div><dt>Automated live</dt><dd>Disabled. Requires the same broker acceptance, separate permissions, and verified safeguards.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="qt-section qt-memory" id="memory" aria-labelledby="qt-memory-title">
+      <div class="qt-wrap qt-memory-layout">
+        <header class="qt-section-head">
+          <p class="qt-label">Copilots and decision memory</p>
+          <h2 id="qt-memory-title">Keep the reasoning with the decision.</h2>
+          <p>Copilots support research, strategy design, and portfolio review. The playbook connects a hypothesis, rule version, test, and approval so you can examine what informed the decision.</p>
+          <p class="qt-scope">Saved evidence can inform a later review. It does not retrain the underlying model.</p>
+        </header>
+        <div><Capture name="playbook" /><p class="qt-caption">Actual decision playbook · simulated demo data</p></div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-founder" aria-labelledby="qt-founder-title">
+      <div class="qt-wrap qt-founder-layout">
+        <div class="qt-founder-identity" data-portrait-slot="quants-trade-founder">
+          {portrait && <img src={portrait.src} alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />}
+          <strong>Arjun Ven</strong><span>Founder &amp; Creator, Quant’s Trade</span>
+          <a class="qt-link" href="/#about">About Arjun Ven <span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <p class="qt-label">Behind Quant’s Trade</p>
+          <h2 id="qt-founder-title">Built by a product founder.</h2>
+          <p>Arjun Ven founded DisplayZen before building Quant’s Trade. These are historical DisplayZen results.</p>
+          <dl class="qt-founder-metrics">
+            {achievements.map(({ value, detail, context }) => <div><dt>{value}</dt><dd>{detail}{context === 'Historical Google Play ranking' && ' on Google Play'}</dd></div>)}
+          </dl>
+          <a class="qt-link" href="/work/displayzen/">DisplayZen case study <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-access" id="access" aria-labelledby="qt-access-title">
+      <div class="qt-wrap">
+        <header class="qt-section-head">
+          <p class="qt-label">Access</p>
+          <h2 id="qt-access-title">Start where you are.</h2>
+          <p>Free and Pro are intended plans. Public registration, pricing, and limits remain unconfirmed.</p>
+        </header>
+        <div class="qt-plans">
+          {plans.map(({ title, description }) => (
+            <article><h3>{title}</h3><p>{description}</p><a class="qt-button" href={qtAccess(title)} data-product-event="quants-trade" aria-label={`Request Access · ${title}`}>Request Access <span aria-hidden="true">↗</span></a></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-faq" id="faq" aria-labelledby="qt-faq-title">
+      <div class="qt-wrap qt-faq-layout">
+        <h2 id="qt-faq-title">Common questions.</h2>
+        <div>{faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      </div>
+    </section>
+
+    <section class="qt-section qt-final" aria-labelledby="qt-final-title">
+      <div class="qt-wrap">
+        <h2 id="qt-final-title">Markets are complex. Your trading system shouldn’t be.</h2>
+        <p>Research with greater depth. Build with greater freedom. Test with greater rigor. Execute with greater control.</p>
+        <div class="qt-actions"><a class="qt-button" href={qtAccess()} data-product-event="quants-trade">Request Access <span aria-hidden="true">↗</span></a><a class="qt-link" href="#strategy">Explore Quant’s Trade <span aria-hidden="true">↑</span></a></div>
+        <p class="qt-disclosure">Trading involves risk, including loss of capital. Simulated results do not predict future performance. This page provides product information and does not provide investment advice.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="qt-footer" slot="footer">
+    <div class="qt-wrap">
+      <a class="qt-brand" href={qtRoot}><span class="qt-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quant’s Trade</a>
+      <nav aria-label="Quant’s Trade resources"><a href="/#products">By Arjun Ven</a><a href="/privacy/">Website privacy</a></nav>
+    </div>
+  </footer>
+</Base>

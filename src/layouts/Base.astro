@@ -14,11 +14,12 @@ interface Props {
   image?: string;
   article?: { published: string };
   noindex?: boolean;
-  variant?: 'athena';
+  variant?: 'athena' | 'quants-trade';
 }
 const { title, description = site.description, image = site.image, article, noindex, variant } = Astro.props;
 const isAthena = variant === 'athena';
-const brand = isAthena ? 'Athena' : site.brand;
+const isQuant = variant === 'quants-trade';
+const brand = isAthena ? 'Athena' : isQuant ? 'Quant’s Trade' : site.brand;
 const pageTitle = title ? `${title} | ${isAthena ? brand : 'Arjun Ven'}` : 'Arjun Ven | Writer & Founder';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
@@ -33,7 +34,7 @@ const structured = article ? {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={isAthena ? '#0d141b' : '#faf9f6'} />
+    <meta name="theme-color" content={isAthena ? '#0d141b' : isQuant ? '#0b1623' : '#faf9f6'} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
@@ -68,9 +69,9 @@ const structured = article ? {
   </head>
   <body class={isAthena ? 'athena' : undefined}>
     <a href="#main" class="skip-link">Skip to content</a>
-    {isAthena ? <slot name="header" /> : <Header />}
+    {variant ? <slot name="header" /> : <Header />}
     <main id="main" tabindex="-1"><slot /></main>
-    {isAthena ? <slot name="footer" /> : <Footer />}
+    {variant ? <slot name="footer" /> : <Footer />}
     <script>
       import '../lib/browser';
     </script>
