@@ -1,0 +1,17 @@
+---
+import Window from './Window.astro';
+import { qtMedia } from '../../lib/quants-trade';
+interface Props { name: keyof typeof qtMedia; priority?: boolean; }
+const { name, priority = false } = Astro.props;
+const media = qtMedia[name];
+---
+<figure class="qt-capture">
+  <Window title={media.title}>
+    <a class="qt-capture-link" href={media.src} aria-label={`Open full ${media.title} capture`}>
+      <picture>
+        {'mobile' in media && <source media="(max-width: 640px)" srcset={media.mobile.src} width={media.mobile.width} height={media.mobile.height} />}
+        <img src={media.src} width={media.width} height={media.height} alt={media.alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+      </picture>
+    </a>
+  </Window>
+</figure>

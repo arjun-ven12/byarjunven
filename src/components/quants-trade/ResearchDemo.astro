@@ -1,0 +1,53 @@
+---
+import Capture from './Capture.astro';
+import Window from './Window.astro';
+import ValidationChart from './ValidationChart.astro';
+import { examples, validationViews } from '../../lib/quants-trade';
+---
+<section class="qt-section qt-research" id="strategy" aria-labelledby="qt-strategy-title">
+  <div class="qt-wrap">
+    <header class="qt-section-head qt-split-head">
+      <div><p class="qt-label">Strategy Lab</p><h2 id="qt-strategy-title">Describe an idea.<br /> Build an algorithm.</h2></div>
+      <p>AI can draft and explain a strategy. Review its rules before the deterministic engine evaluates them.</p>
+    </header>
+    <div class="qt-strategy-layout">
+      <div data-athena-inspect>
+        <ol class="qt-tabs" data-inspect-tabs aria-label="Strategy examples">
+          {examples.map(({ id, label }) => <li><a id={`qt-tab-${id}`} href={`#qt-${id}`}>{label}</a></li>)}
+        </ol>
+        {examples.map(({ id, prompt, rules }) => (
+          <section class="qt-tab-panel qt-rule-panel" id={`qt-${id}`}>
+            <p class="qt-label">Illustrative prompt and rules</p>
+            <blockquote>“{prompt}”</blockquote>
+            <dl>{rules.map(([label, condition]) => <div><dt>{label}</dt><dd>{condition}</dd></div>)}</dl>
+          </section>
+        ))}
+      </div>
+      <div><Capture name="strategy" /><p class="qt-caption">Actual Strategy Lab demo · attribution and version history</p></div>
+    </div>
+  </div>
+</section>
+<section class="qt-section qt-validation" id="validation" aria-labelledby="qt-validation-title">
+  <div class="qt-wrap">
+    <header class="qt-section-head qt-split-head">
+      <div><p class="qt-label">Quantitative validation</p><h2 id="qt-validation-title">A promising backtest isn’t enough.</h2></div>
+      <p>Examine uncertainty, drawdown, and execution assumptions before treating a result as evidence.</p>
+    </header>
+    <div data-athena-inspect>
+      <ol class="qt-tabs" data-inspect-tabs aria-label="Validation views">
+        {validationViews.map(({ id, label }) => <li><a id={`qt-tab-${id}`} href={`#qt-${id}`}>{label}</a></li>)}
+      </ol>
+      <Window title="Quantitative validation · synthetic inputs" class="qt-validation-window">
+        {validationViews.map(({ id, title, detail }) => (
+          <section id={`qt-${id}`} class="qt-tab-panel qt-validation-panel">
+            <ValidationChart kind={id} />
+            <div class="qt-validation-note"><p class="qt-label">Method example</p><h3>{title}</h3><p>{detail}</p></div>
+          </section>
+        ))}
+      </Window>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../lib/athena-inspect';
+</script>

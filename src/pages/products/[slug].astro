@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import QuantLanding from '../../components/quants-trade/QuantLanding.astro';
 import RelatedWork from '../../components/RelatedWork.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import { products, type Product } from '../../lib/products';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 interface Props { product: Product; }
 const { product } = Astro.props;
+const showQuantLanding = product.slug === 'quants-trade' && import.meta.env.QUANTS_TRADE_REDESIGN === 'true';
 const isAthena = product.slug === 'athena';
 const sales = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' business inquiry')}`;
 const askAccess = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' access inquiry')}`;
@@ -22,6 +24,7 @@ const demo = [
   { src: '/images/quant-approval.webp', height: 790, alt: 'Paper execution preview showing an approval queue and a position-size check.', title: 'Paper execution preview' },
 ];
 ---
+{showQuantLanding ? <QuantLanding /> : (
 <Base title={product.name} description={product.description[0]} image={isAthena ? undefined : '/images/quant-portfolio.webp'}>
   <section class:list={['frame product-heading', `product-${product.slug}`]} aria-labelledby="product-name">
     <header class="product-masthead">
@@ -103,3 +106,4 @@ const demo = [
     </div>
   </section>
 </Base>
+)}
