@@ -1,8 +1,8 @@
 ---
 import { evidence, objective, phases, roles } from '../../../lib/athena-breakthrough';
 type Phase = (typeof phases)[number];
-interface Props { phase: Phase }
-const { phase } = Astro.props;
+interface Props { phase: Phase; showCaptures?: boolean }
+const { phase, showCaptures = false } = Astro.props;
 ---
 <section class="bp-replay-stage" id={`phase-${phase.id}`} aria-labelledby={`heading-${phase.id}`}>
   <header class="bp-stage-header">
@@ -35,10 +35,16 @@ const { phase } = Astro.props;
         <li><span>03</span><strong>Approve the protocol</strong><small>Founder decision before local work</small></li>
       </ol>
       <figure class="bp-actual">
-        <a href="/images/athena/prototype/approval.webp" aria-label="View full capture of the approval control">
-          <img src="/images/athena/prototype/approval.webp" width="876" height="193" alt="Athena Lab approval checkbox and approve local experiments button before submission" loading="lazy" decoding="async" />
-        </a>
-        <figcaption>Actual Athena Lab · approval control before submission</figcaption>
+        {showCaptures ? (
+          <a href="/images/athena/prototype/plan-wide.webp" aria-label="View full capture of the proposed research plan">
+            <img src="/images/athena/prototype/plan-mobile.webp" width="750" height="474" alt="Proposed protocol and founder review checkpoint in Athena Lab" loading="lazy" decoding="async" />
+          </a>
+        ) : (
+          <a href="/images/athena/prototype/approval.webp" aria-label="View full capture of the approval control">
+            <img src="/images/athena/prototype/approval.webp" width="876" height="193" alt="Athena Lab approval checkbox and approve local experiments button before submission" loading="lazy" decoding="async" />
+          </a>
+        )}
+        <figcaption>Actual Athena Lab · {showCaptures ? 'before approval submission' : 'approval control before submission'}</figcaption>
       </figure>
     </div>
   )}
@@ -63,7 +69,15 @@ const { phase } = Astro.props;
   )}
 
   {phase.id === 'validation' && (
-    <div class="bp-validation-record">
+    <div class:list={['bp-validation-record', { 'bp-validation-with-capture': showCaptures }]}>
+      {showCaptures && (
+        <figure class="bp-actual">
+          <a href="/images/athena/prototype/measured.webp" aria-label="Open full measured comparison capture">
+            <img src="/images/athena/prototype/measured.webp" width="328" height="394" alt="Athena Lab released means and paired comparison in the saved campaign" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Actual Athena Lab · released comparison</figcaption>
+        </figure>
+      )}
       <dl>
         {evidence.trials.map(({ arm, rotation, expectedZ }) => <div><dt>{arm} · {rotation}</dt><dd>{expectedZ}</dd></div>)}
         <div><dt>Paired difference</dt><dd>{evidence.difference}</dd></div>

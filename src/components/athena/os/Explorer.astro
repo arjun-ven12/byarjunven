@@ -1,0 +1,37 @@
+---
+import OsMedia from './OsMedia.astro';
+import type { OsView } from '../../../lib/athena-os';
+
+interface Props {
+  id: string;
+  label: string;
+  views: readonly OsView[];
+}
+const { id, label, views } = Astro.props;
+---
+<div class="ao-explorer ao-explorer--capabilities" data-athena-inspect>
+  <ol class="ao-options" data-inspect-tabs data-inspect-vertical aria-label={label}>
+    {views.map((view) => (
+      <li><a id={`${id}-tab-${view.id}`} href={`#${id}-${view.id}`} data-label={view.label}>{view.label}</a></li>
+    ))}
+  </ol>
+  <div class="ao-panels">
+    {views.map((view) => (
+      <section id={`${id}-${view.id}`} class="ao-panel" aria-labelledby={`${id}-title-${view.id}`}>
+        <div class="ao-panel-title">
+          <p class="ao-caption">{view.status}</p>
+          <h3 id={`${id}-title-${view.id}`}>{view.title}</h3>
+          <p>{view.copy}</p>
+        </div>
+        <div class="ao-panel-window"><OsMedia mediaKey={view.media} /></div>
+        <div class="ao-panel-content">
+          <p class="ao-output"><strong>Possible output</strong> {view.output}</p>
+          {view.boundary && <p class="ao-boundary">{view.boundary}</p>}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  import '../../../lib/athena-inspect';
+</script>

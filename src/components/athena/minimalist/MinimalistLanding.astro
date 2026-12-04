@@ -1,0 +1,203 @@
+---
+import Base from '../../../layouts/Base.astro';
+import MacWindow from './MacWindow.astro';
+import ObjectiveExperience from './ObjectiveExperience.astro';
+import ProductCapture from './ProductCapture.astro';
+import { athenaRoot, athenaAccess, athenaSales } from '../../../lib/athena';
+import { researchPlates, roles } from '../../../lib/athena-breakthrough';
+import '../../../styles/athena-minimalist.css';
+
+const assets = '/images/athena';
+const captures = assets + '/minimalist';
+const [graph, state, , comparison] = researchPlates;
+const description = 'An autonomous AI operating system that builds, researches, operates and evolves. Powered by an adaptive ecosystem of specialized agents, Athena transforms ambitious objectives into real-world outcomes.';
+const plans = [
+  { title: 'Free', type: 'Individuals', detail: 'A starting point for exploring Athena with limited usage and a smaller set of agents.', features: ['Entry-level personal workflows', 'Usage and agent limits to be finalized'], cta: 'Ask about Free', href: athenaAccess },
+  { title: 'Pro', type: 'Power users', detail: 'For individuals who want to run more substantial personal workflows with Athena.', features: ['Higher intended usage and agent limits', 'Broader access to advanced capabilities', 'Pricing and allowances to be finalized'], cta: 'Ask about Pro', href: athenaAccess },
+  { title: 'Business Essentials', type: 'Organizations', detail: 'A tailored Athena deployment scoped around your workflows, systems, and operating requirements.', features: ['Custom agents and configurable workflows', 'Implementation and integrations', 'Deployment and ongoing support as agreed'], cta: 'Contact Sales', href: athenaSales },
+];
+---
+<Base title="Intelligence, beyond instruction" {description} variant="athena" image={captures + '/command.webp'} noindex>
+  <header class="am-header" slot="header">
+    <div class="am-wrap am-nav">
+      <a class="am-brand" href={athenaRoot}><span class="am-mark" aria-hidden="true"></span>Athena</a>
+      <nav aria-label="Athena"><a href="#experience">Experience</a><a href="#research">Research</a></nav>
+      <a class="am-nav-access" href="#access">Access <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="am">
+    <section class="am-hero" aria-labelledby="am-title">
+      <div class="am-wrap">
+        <div class="am-hero-copy">
+          <p class="am-label">The autonomous intelligence operating system</p>
+          <h1 id="am-title">Intelligence, beyond instruction.</h1>
+          <p class="am-lead">{description}</p>
+          <div class="am-actions">
+            <a class="am-button" href="#experience">See Athena in action <span aria-hidden="true">↓</span></a>
+            <a class="am-link" href="#access">Explore access <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="am-hero-preview">
+          <div class="am-hero-main">
+            <MacWindow title="Athena Command Center" tone="dark">
+              <a class="am-capture-link" href={captures + '/command.webp'} aria-label="Open full Athena Command Center capture">
+                <picture>
+                  <source media="(max-width: 640px)" srcset={captures + '/command-mobile.webp'} width="850" height="635" />
+                  <img src={captures + '/command.webp'} width="2160" height="1230" alt="Athena Command Center with its workspace navigation, cognitive visualization, and system overview" fetchpriority="high" decoding="async" />
+                </picture>
+              </a>
+            </MacWindow>
+          </div>
+          <div class="am-hero-support">
+            <ProductCapture title="Athena Lab / Review & approval" image={assets + '/prototype/approval.webp'} alt="Athena Lab approval checkpoint before admitting local experiments" width={876} height={193} />
+          </div>
+          <figcaption class="am-caption"><span>Athena Command Center</span><span>Actual interface · disconnected local capture</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="am-statement am-wrap" aria-label="Objective-driven AI">
+      <p>A prompt asks intelligence to respond. <em>An objective gives intelligence something to accomplish.</em></p>
+      <p class="am-supporting">Start with the result you want and the boundaries you set. Athena is designed to organize specialized agents and permitted tools around that objective.</p>
+    </section>
+
+    <section id="experience" class="am-section am-surface">
+      <div class="am-wrap">
+        <header class="am-section-head">
+          <p class="am-label">Product walkthrough</p>
+          <h2>From objective to outcome.</h2>
+          <p>Follow one completed Athena Lab objective through its approved plan, scoped roles, local trials, and retained findings. The walkthrough replays recorded evidence.</p>
+        </header>
+        <ObjectiveExperience />
+      </div>
+    </section>
+
+    <section class="am-section am-wrap am-capabilities" aria-labelledby="am-capabilities">
+      <header class="am-section-head">
+        <p class="am-label">The operating environment</p>
+        <h2 id="am-capabilities">Different work.<br />One workspace.</h2>
+      </header>
+      <div class="am-engineering">
+        <div>
+          <h3>Autonomous software engineering</h3>
+          <p>Designed to connect repository context, proposed changes, and validation before work is accepted.</p>
+          <span class="am-note">Engineering workspace · disconnected local capture</span>
+        </div>
+        <ProductCapture title="Athena / Engineering" image={captures + '/engineering.webp'} alt="Actual Athena Engineering workspace in a disconnected local environment" width={1600} height={815} />
+      </div>
+      <div class="am-capability-pair">
+        <article class="am-business">
+          <h3>Business operations</h3>
+          <p>Bring recurring work into defined workflows, with integrations and approval boundaries scoped to the organization.</p>
+          <ProductCapture title="Athena / Workflows" image={captures + '/workflows.webp'} alt="Actual Athena Workflows interface with no connected workflow data" width={1600} height={815} />
+          <span class="am-note">Workflow workspace · disconnected local capture</span>
+        </article>
+        <article class="am-analytics">
+          <h3>Research and analytics</h3>
+          <p>Keep the question, protocol, and measured result together so a finding can be inspected in context.</p>
+          <ProductCapture title="Athena Lab / Measured comparison" image={assets + '/prototype/measured.webp'} alt="Actual Athena Lab comparison of the baseline and candidate rotation" width={328} height={394} />
+          <span class="am-note">Measured comparison · verified local experiment</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="am-section am-surface" aria-labelledby="am-coordination">
+      <div class="am-wrap am-coordination">
+        <header class="am-section-head">
+          <p class="am-label">Multi-agent intelligence</p>
+          <h2 id="am-coordination">An objective becomes an organization.</h2>
+          <p>The objective determines the organization. Not the other way around. In the verified Lab workflow, each role owns a specific handoff.</p>
+          <a class="am-link" href="#phase-teams" data-am-stage-link>Inspect the role evidence <span aria-hidden="true">↗</span></a>
+        </header>
+        <MacWindow title="Role handoffs / Verified Lab campaign">
+          <ol class="am-role-map">
+            {roles.map(({ name, output }, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{name}</strong><p>{output}</p></div></li>)}
+          </ol>
+        </MacWindow>
+      </div>
+    </section>
+
+    <section class="am-section am-wrap am-boundaries" aria-labelledby="am-control">
+      <header class="am-section-head">
+        <p class="am-label">Memory and governance</p>
+        <h2 id="am-control">Private by principle.<br />Autonomous by design.</h2>
+      </header>
+      <div class="am-boundary-grid">
+        <article>
+          <h3>Keep the context.</h3>
+          <p>The verified Lab campaign preserved its plan, trials, findings, and limitations. The completed record reopened in an authenticated session after a reload.</p>
+          <a class="am-link" href="#phase-deliverables" data-am-stage-link>Inspect the retained record <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>Decide what can run.</h3>
+          <p>The local trials required approval before dispatch. A separate recorded decision released the measured comparison.</p>
+          <ProductCapture title="Athena Lab / Approval checkpoint" image={assets + '/prototype/approval.webp'} alt="Actual approval checkbox and approve local experiments button before submission" width={876} height={193} />
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="am-section am-research" aria-labelledby="am-research">
+      <div class="am-wrap">
+        <header class="am-section-head">
+          <p class="am-label">Internal R&amp;D · Machine learning × quantum computing</p>
+          <h2 id="am-research">Athena Research.</h2>
+          <p>A workspace for inspecting algorithms, composing classical and quantum operations, and comparing results under defined experimental conditions.</p>
+          <a class="am-link" href={athenaRoot + 'research/'}>Explore the research program <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="am-research-windows">
+          <div class="am-research-main"><ProductCapture title="Lab Studio / Hybrid algorithm graph" image={graph.image} alt={graph.alt} width={graph.width} height={graph.height} /></div>
+          <div class="am-research-side"><ProductCapture title="Quantum workbench / Bell simulation" image={state.image} alt={state.alt} width={state.width} height={state.height} /></div>
+          <div class="am-research-result"><ProductCapture title="Lab / Experiment comparison" image={comparison.image} alt={comparison.alt} width={comparison.width} height={comparison.height} /></div>
+        </div>
+        <p class="am-caption"><span>Actual Athena Lab captures</span><span>Separate local fixtures · internal research program</span></p>
+      </div>
+    </section>
+
+    <section class="am-section am-wrap am-audience" aria-labelledby="am-audience">
+      <header class="am-section-head">
+        <h2 id="am-audience">Who Athena is for.</h2>
+      </header>
+      <dl>
+        <div><dt>Individuals and founders</dt><dd>Explore how Athena could support more substantial personal work.</dd><dd><a href="#access" aria-label="Explore individual access">Access ↗</a></dd></div>
+        <div><dt>Engineering teams</dt><dd>Inspect how an objective can tie together work, validation, and artifacts.</dd><dd><a href="#am-capabilities" aria-label="Explore engineering capabilities">Capabilities ↗</a></dd></div>
+        <div><dt>Businesses</dt><dd>Discuss agents, integrations, and execution boundaries for your organization.</dd><dd><a href={athenaSales} data-product-event="athena">Contact Sales ↗</a></dd></div>
+        <div><dt>Researchers</dt><dd>Review the methodology and evidence behind a completed local experiment.</dd><dd><a href="#research" aria-label="Explore Athena Research">Research ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <section id="access" class="am-section am-surface" aria-labelledby="am-access">
+      <div class="am-wrap">
+        <header class="am-section-head">
+          <p class="am-label">Pricing and access</p>
+          <h2 id="am-access">Room to take on more.</h2>
+          <p>Free and Pro are planned individual offerings. Business Essentials is scoped directly with each organization.</p>
+        </header>
+        <div class="am-plans">
+          {plans.map(({ title, type, detail, features, cta, href }) => (
+            <article class:list={['am-plan', { 'am-plan-pro': title === 'Pro' }]}>
+              <p class="am-label">{type}</p>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
+              <a class:list={['am-button', { 'am-button-secondary': title !== 'Pro' }]} {href} data-product-event="athena">{cta} <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="am-closing">
+      <div class="am-wrap">
+        <h2>Give intelligence something to accomplish.</h2>
+        <div class="am-actions"><a class="am-button" href={athenaAccess} data-product-event="athena">Ask about access <span aria-hidden="true">↗</span></a><a class="am-link" href={athenaSales} data-product-event="athena">Contact Sales <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </div>
+  <footer class="am-footer" slot="footer">
+    <div class="am-wrap">
+      <a class="am-brand" href={athenaRoot}><span class="am-mark" aria-hidden="true"></span>Athena</a>
+      <nav aria-label="Athena resources"><a href="/#products">By Arjun Ven</a><a href="/privacy/">Website privacy</a></nav>
+    </div>
+  </footer>
+</Base>

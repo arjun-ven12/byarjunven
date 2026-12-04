@@ -1,0 +1,35 @@
+---
+import { achievements, portraits } from '../../../lib/site';
+import { osCopy } from '../../../lib/athena-os';
+
+const { founder } = osCopy;
+const portrait = portraits.about ?? portraits.hero;
+const displayZenMetrics = [
+  { ...achievements[0], detail: 'Paid Android downloads' },
+  { ...achievements[1], detail: 'Average across 300+ reviews' },
+  { ...achievements[2], detail: 'Peak Google Play Paid Customization ranking' },
+];
+---
+<section id="founder" class="ao-section ao-founder" aria-labelledby="ao-founder-title">
+  <div class="ao-wrap ao-founder-grid">
+    <div class="ao-founder-intro">
+      <p class="ao-label">{founder.eyebrow}</p>
+      <h2 id="ao-founder-title">{founder.title}</h2>
+      <p>{founder.background}</p>
+      <div class="ao-founder-results">
+        <a class="ao-link" href="/work/displayzen/">DisplayZen’s historical results <span aria-hidden="true">↗</span></a>
+        <dl aria-label="Historical DisplayZen achievements">
+          {displayZenMetrics.map(({ value, detail }) => <div><dt>{value}</dt><dd>{detail}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+    <div class="ao-founder-profile">
+      <div data-portrait-slot="athena-founder">
+        {portrait && <img src={portrait.src} alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />}
+      </div>
+      <h3>{founder.name}</h3>
+      <p>{founder.role}</p>
+      <a class="ao-link" href="/#about">About Arjun Ven <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

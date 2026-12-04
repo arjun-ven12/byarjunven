@@ -1,0 +1,13 @@
+---
+import { plans } from '../../../lib/athena-os';
+---
+<div class="ao-pricing">
+  {plans.map(({ id, title, type, description, cta, href, primary }) => (
+    <article {id} class:list={['ao-plan', { 'ao-plan-pro': primary }]}>
+      <p class="ao-caption">{type}</p>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <a class:list={['ao-button', { 'ao-button-outline': !primary }]} {href} aria-label={`${cta} · ${title}`} data-product-event="athena">{cta} <span aria-hidden="true">↗</span></a>
+    </article>
+  ))}
+</div>

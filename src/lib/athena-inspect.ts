@@ -9,6 +9,13 @@ for (const widget of document.querySelectorAll<HTMLElement>('[data-athena-inspec
   const indicator = widget.querySelector<HTMLElement>('[data-inspect-current]');
   let current = 0;
   list.setAttribute('role', 'tablist');
+  const vertical = list.hasAttribute('data-inspect-vertical');
+  if (vertical) {
+    const desktop = window.matchMedia('(min-width: 741px)');
+    const setOrientation = () => list.setAttribute('aria-orientation', desktop.matches ? 'vertical' : 'horizontal');
+    setOrientation();
+    desktop.addEventListener('change', setOrientation);
+  }
   for (const item of list.children) item.setAttribute('role', 'presentation');
 
   function activate(index: number, focus = false) {
@@ -40,6 +47,8 @@ for (const widget of document.querySelectorAll<HTMLElement>('[data-athena-inspec
       const target = {
         ArrowRight: (index + 1) % tabs.length,
         ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowDown: vertical ? (index + 1) % tabs.length : undefined,
+        ArrowUp: vertical ? (index + tabs.length - 1) % tabs.length : undefined,
         Home: 0,
         End: tabs.length - 1,
       }[event.key];

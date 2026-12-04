@@ -1,0 +1,19 @@
+---
+import { faq } from '../../../lib/athena-os';
+---
+<section id="faq" class="ao-section ao-faq" aria-labelledby="ao-faq-title">
+  <div class="ao-wrap ao-faq-grid">
+    <header class="ao-heading">
+      <h2 id="ao-faq-title">Frequently asked questions.</h2>
+      <a class="ao-link" href="#access">Explore access options <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="ao-faq-list">
+      {faq.map(({ question, answer }) => (
+        <details>
+          <summary>{question}<span aria-hidden="true"></span></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
