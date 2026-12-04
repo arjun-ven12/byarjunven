@@ -1,0 +1,145 @@
+---
+import Base from '../../../layouts/Base.astro';
+import OsMedia from './OsMedia.astro';
+import Explorer from './Explorer.astro';
+import OsAccess from './OsAccess.astro';
+import OsFaq from './OsFaq.astro';
+import OsPrivacy from './OsPrivacy.astro';
+import OsFounder from './OsFounder.astro';
+import OsDemo from './OsDemo.astro';
+import { athenaRoot } from '../../../lib/athena';
+import { capabilities, osCopy, osArchitecture } from '../../../lib/athena-os';
+import '../../../styles/athena-os.css';
+
+const { hero, capabilities: possibilities, memory, agents, access, closing } = osCopy;
+const [heroOpening, heroClosing] = hero.title.split(', ');
+---
+<Base title={hero.title.slice(0, -1)} description={hero.description} variant="athena" image="/images/athena/os/command.webp">
+  <header class="ao-header" slot="header">
+    <div class="ao-wrap ao-nav">
+      <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
+      <nav aria-label="Athena OS"><a href="#capabilities">Capabilities</a><a href="#privacy">Privacy</a></nav>
+      <a class="ao-nav-cta" href="#access" aria-label="Request access">Access <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="ao">
+    <section class="ao-hero" aria-labelledby="ao-title">
+      <div class="ao-wrap">
+        <div class="ao-hero-copy">
+          <p class="ao-label ao-hero-kicker">{hero.category}</p>
+          <h1 id="ao-title">{heroOpening},<br /> {heroClosing}</h1>
+          <div class="ao-hero-aside">
+            <p>{hero.description}</p>
+            <div class="ao-actions">
+              <a class="ao-button" href="#capabilities">{hero.primary} <span aria-hidden="true">↓</span></a>
+              <a class="ao-link" href="#workflow">{hero.secondary} <span aria-hidden="true">↓</span></a>
+            </div>
+            <a class="ao-hero-credit" href="#founder">Created by Arjun Ven · Founder of DisplayZen</a>
+          </div>
+        </div>
+        <figure class="ao-hero-visual">
+          <div class="ao-hero-main">
+            <OsMedia mediaKey="command" priority showCaption={false} />
+          </div>
+          <div class="ao-hero-secondary">
+            <OsMedia mediaKey="objectives" showCaption={false} />
+          </div>
+          <figcaption class="ao-hero-caption"><strong>Athena Command Center</strong><span>Actual Athena OS interface · disconnected local capture</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <OsDemo />
+
+    <section id="capabilities" class="ao-section ao-capabilities" aria-labelledby="ao-capabilities-title">
+      <div class="ao-wrap">
+        <header class="ao-heading">
+          <p class="ao-label">{possibilities.eyebrow}</p>
+          <h2 id="ao-capabilities-title">{possibilities.title}</h2>
+          <p>{possibilities.description}</p>
+        </header>
+        <Explorer id="cap" label="Capability examples" views={capabilities} />
+      </div>
+    </section>
+
+    <OsPrivacy />
+
+    <section id="memory" class="ao-section ao-memory" aria-labelledby="ao-memory-title">
+      <div class="ao-wrap">
+        <header class="ao-heading">
+          <p class="ao-label">{memory.eyebrow}</p>
+          <h2 id="ao-memory-title">{memory.title}</h2>
+          <p>{memory.description}</p>
+        </header>
+        <div class="ao-memory-layout">
+          <ol class="ao-memory-flow" aria-label="Illustrative project memory sequence" role="list">
+            <li><strong>First project</strong><p>Build a client portal.</p></li>
+            <li><strong>Knowledge retained</strong><p>Keep approved components and tests.</p></li>
+            <li><strong>Future work informed</strong><p>Use them when adding account settings.</p></li>
+          </ol>
+          <OsMedia mediaKey="memory" linkToImage={false} />
+        </div>
+        <div class="ao-note-line">
+          <p>{memory.mechanism}</p>
+          <a class="ao-link" href={osArchitecture + '#memory-and-training'}>How memory works <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" class="ao-section ao-agents" aria-labelledby="ao-agents-title">
+      <div class="ao-wrap">
+        <header class="ao-heading">
+          <p class="ao-label">{agents.eyebrow}</p>
+          <h2 id="ao-agents-title">{agents.title}</h2>
+          <p>{agents.description}</p>
+        </header>
+        <div class="ao-team-layout">
+          <ol class="ao-team-flow" aria-label="Illustrative launch team and handoffs" role="list">
+            <li><strong>Research</strong><p>Gives the team requirements and evidence.</p></li>
+            <li class="ao-team-parallel">
+              <ul role="list">
+                <li><strong>Engineering</strong><p>Builds the app.</p></li>
+                <li><strong>Design</strong><p>Shapes the interface.</p></li>
+                <li><strong>Marketing</strong><p>Prepares launch materials.</p></li>
+              </ul>
+            </li>
+            <li><strong>Validation</strong><p>Reviews the proposed outputs together.</p></li>
+          </ol>
+          <OsMedia mediaKey="agents" linkToImage={false} />
+        </div>
+      </div>
+    </section>
+
+    <OsFounder />
+
+    <section id="access" class="ao-section ao-access" aria-labelledby="ao-access-title">
+      <div class="ao-wrap">
+        <header class="ao-heading">
+          <p class="ao-label">{access.eyebrow}</p>
+          <h2 id="ao-access-title">{access.title}</h2>
+        </header>
+        <OsAccess />
+      </div>
+    </section>
+
+    <OsFaq />
+
+    <section class="ao-closing">
+      <div class="ao-wrap">
+        <h2>{closing.title}</h2>
+        <div class="ao-actions">
+          <a class="ao-button" href="#capabilities" data-product-event="athena">{closing.primary} <span aria-hidden="true">↑</span></a>
+          <a class="ao-link" href="#business-essentials">{closing.secondary} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="ao-footer" slot="footer">
+    <div class="ao-wrap">
+      <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
+      <nav aria-label="Athena OS resources"><a href="#faq">FAQ</a><a href="/#products">By Arjun Ven</a><a href="/privacy/">Website privacy</a></nav>
+    </div>
+  </footer>
+</Base>

@@ -1,0 +1,37 @@
+---
+import MacWindow from '../minimalist/MacWindow.astro';
+import { osMedia, type OsMediaKey, type CaptureSlot } from '../../../lib/athena-os-media';
+
+interface Props {
+  mediaKey: OsMediaKey;
+  priority?: boolean;
+  showCaption?: boolean;
+  linkToImage?: boolean;
+}
+const { mediaKey, priority = false, showCaption = true, linkToImage = true } = Astro.props;
+const ImageFrame = linkToImage ? 'a' : 'div';
+const slot: CaptureSlot = osMedia[mediaKey];
+const { title, alt, asset, ratio } = slot;
+const caption = slot.caption ?? 'Actual Athena OS interface · disconnected local capture';
+---
+<figure class="ao-media" data-media-key={mediaKey}>
+  <MacWindow {title} tone="dark">
+    {asset?.kind === 'image' ? (
+      <ImageFrame class="am-capture-link" href={linkToImage ? asset.src : undefined} aria-label={linkToImage ? `Open full capture of ${title}` : undefined}>
+        <picture>
+          {asset.mobile && <source media="(max-width: 640px)" srcset={asset.mobile.src} width={asset.mobile.width} height={asset.mobile.height} />}
+          <img src={asset.src} {alt} width={asset.width} height={asset.height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+        </picture>
+      </ImageFrame>
+    ) : asset?.kind === 'video' ? (
+      <video src={asset.src} poster={asset.poster} width={asset.width} height={asset.height} aria-label={alt} controls preload="none" playsinline>
+        <track kind="captions" src={asset.captions} srclang="en" label="English" default />
+      </video>
+    ) : (
+      <div class="ao-media-placeholder" style={`aspect-ratio:${ratio ?? '16/10'}`}>
+        <span>Product capture pending</span><p>{alt}.</p>
+      </div>
+    )}
+  </MacWindow>
+  {showCaption && <figcaption class="ao-capture-caption">{caption}</figcaption>}
+</figure>

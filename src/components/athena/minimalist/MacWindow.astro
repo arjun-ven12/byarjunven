@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { title, tone = 'light', class: classes } = Astro.props;
+---
+<div class:list={['am-window', classes]} data-tone={tone}>
+  <div class="am-window-bar">
+    <span class="am-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>{title}</span>
+  </div>
+  <div class="am-window-body"><slot /></div>
+</div>

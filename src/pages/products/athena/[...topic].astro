@@ -1,9 +1,12 @@
 ---
 import Athena from '../../../layouts/Athena.astro';
+import OsLanding from '../../../components/athena/os/OsLanding.astro';
+import OsArchitecture from '../../../components/athena/os/OsArchitecture.astro';
+import MinimalistLanding from '../../../components/athena/minimalist/MinimalistLanding.astro';
 import ProductExperience from '../../../components/athena/ProductExperience.astro';
 import Breakthrough from '../../../components/athena/prototype/Breakthrough.astro';
 import { directions } from '../../../lib/athena-breakthrough';
-import { publicAthenaTopics, showAthenaExperience, useExpandedAthenaLanding } from '../../../lib/athena-rollout';
+import { publicAthenaTopics, showAthenaExperience, useExpandedAthenaLanding, useMinimalistAthenaLanding, useAthenaOsLanding } from '../../../lib/athena-rollout';
 import ResearchCapture from '../../../components/athena/ResearchCapture.astro';
 import Access from '../../../components/athena/Access.astro';
 import { athenaAccess, athenaRoot, athenaSales, topics } from '../../../lib/athena';
@@ -12,6 +15,7 @@ export function getStaticPaths() {
   const availableTopics = topics.filter(({ slug }) => showAthenaExperience || publicAthenaTopics.includes(slug));
   return [
     { params: { topic: undefined }, props: { topic: null } },
+    ...(useAthenaOsLanding ? [{ params: { topic: 'architecture' }, props: { topic: null } }] : []),
     ...availableTopics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } })),
   ];
 }
@@ -20,7 +24,7 @@ const related = topic ? topics.filter(({ slug }) =>
   topic.related.includes(slug) && (showAthenaExperience || publicAthenaTopics.includes(slug))) : [];
 const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'security-privacy';
 ---
-{topic ? (
+{Astro.params.topic === 'architecture' ? <OsArchitecture /> : topic ? (
 <Athena title={topic.label} description={topic.summary}>
   <section class="at-topic-hero at-dark">
     <div class="at-wrap">
@@ -50,10 +54,10 @@ const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'sec
         </div>
       </div>
       <ul class="at-related-topics" role="list">
-        {!related.length && <li><a href={athenaRoot}><strong>Athena overview <span aria-hidden="true">↗</span></strong><p>Explore the objective replay and captured Lab interfaces.</p></a></li>}
+        {!related.length && <li><a href={athenaRoot}><strong>Athena overview <span aria-hidden="true">↗</span></strong><p>{useAthenaOsLanding ? 'Explore Athena OS capabilities and the objective walkthrough.' : 'Explore the objective replay and captured Lab interfaces.'}</p></a></li>}
         {related.map(({ slug, label, summary }) => <li><a href={athenaRoot + slug + '/'}><strong>{label} <span aria-hidden="true">↗</span></strong><p>{summary}</p></a></li>)}
       </ul>
     </div>
   </section>
 </Athena>
-) : useExpandedAthenaLanding ? <ProductExperience /> : <Breakthrough direction={directions[1]} publicPage />}
+) : useAthenaOsLanding ? <OsLanding /> : useMinimalistAthenaLanding ? <MinimalistLanding /> : useExpandedAthenaLanding ? <ProductExperience /> : <Breakthrough direction={directions[1]} publicPage />}

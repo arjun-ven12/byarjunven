@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { athenaRoot } from '../../../lib/athena';
+import '../../../styles/athena-os.css';
+
+const title = 'Privacy & Security';
+const description = 'How Athena OS routes models, governs work, and separates project memory from model training.';
+const topics = [
+  {
+    id: 'routing', title: 'Model routing and private inference',
+    paragraphs: [
+      'The server selects a model based on the request, permitted providers, model capabilities, and health. Configured Ollama deployments can run supported open-weight models such as Gemma. A local-only rule excludes remote models on covered routing paths. The request returns unavailable when no eligible model remains.',
+      'When external routing is enabled and authorized, the provider may receive relevant task context. Each provider’s terms apply. Private or hybrid deployments, infrastructure isolation, and model availability are scoped per organization.',
+    ],
+  },
+  {
+    id: 'memory-and-training', title: 'Memory, feedback, and training',
+    paragraphs: [
+      'Athena separates the inputs needed to complete a task from context saved for later work. Memory Studio exposes provenance, access scope, and retention. Prior decisions, validation evidence, and workflow feedback can inform later objectives within those boundaries.',
+      'Governed engineering flows support bounded retries, escalation, and reassignment. Proposed changes to agents and workflows require owner review. These adaptations leave model weights unchanged.',
+      'Evaluation measures performance. Training updates model weights and is a separate use of data. AthenaCoder is in the design stage and its planned model-training pipeline is unverified. No customer-data training process was verified for this release. Using private code, documents, or business information for training would require separate documented authorization and applicable commitments.',
+    ],
+  },
+  {
+    id: 'governed-execution', title: 'Agent coordination and execution',
+    paragraphs: [
+      'A scoped objective gives specialists an outcome, dependencies, and acceptance criteria. The coordinator can reuse registered roles or propose temporary specialists from templates. A role assignment carries no additional permissions.',
+      'Engineering work uses registered repositories, a trusted runner, and approved validation profiles. Approval and execution checks still apply to scheduled work and connected tools. Publishing, deployment, and spend can require separate authorization. Workflow history, readiness checks, and stop controls depend on the configured runtime.',
+    ],
+  },
+  {
+    id: 'protected-information', title: 'Information handling',
+    paragraphs: [
+      'The hosted connection uses HTTPS. Reviewed integration credentials are resolved server-side. The Mac client uses operating-system-backed storage for encrypted device keys and pending execution receipts. Storage and backup protections for memories and documents depend on deployment.',
+      'An authorized inference environment still needs access to relevant inputs. Permission to perform a task does not grant further access to its data.',
+    ],
+  },
+] as const;
+---
+<Base {title} {description} variant="athena">
+  <header class="ao-header" slot="header">
+    <div class="ao-wrap ao-nav">
+      <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
+      <nav aria-label="Athena OS"><a href={athenaRoot + '#privacy'}>Privacy overview</a></nav>
+      <a class="ao-nav-cta" href={athenaRoot + '#access'}>Access <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <article class="ao ao-architecture">
+    <div class="ao-wrap">
+      <header class="ao-heading">
+        <p class="ao-label">Athena OS architecture</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      <div class="ao-architecture-grid">
+        <nav aria-label="On this page">
+          {topics.map(({ id, title }) => <a class="ao-link" href={`#${id}`}>{title}</a>)}
+        </nav>
+        <div>
+          {topics.map(({ id, title, paragraphs }) => (
+            <section {id}>
+              <h2>{title}</h2>
+              {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </article>
+  <footer class="ao-footer" slot="footer">
+    <div class="ao-wrap"><a class="ao-link" href={athenaRoot}>← Athena OS overview</a></div>
+  </footer>
+</Base>

@@ -1,0 +1,17 @@
+---
+import MacWindow from './MacWindow.astro';
+interface Props {
+  title: string;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  tone?: 'light' | 'dark';
+}
+const { title, image, alt, width, height, tone = 'dark' } = Astro.props;
+---
+<MacWindow {title} {tone}>
+  <a class="am-capture-link" href={image} aria-label={`Open full capture of ${title}`}>
+    <img src={image} {alt} {width} {height} loading="lazy" decoding="async" />
+  </a>
+</MacWindow>

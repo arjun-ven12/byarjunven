@@ -1,0 +1,53 @@
+---
+import OsMedia from './OsMedia.astro';
+import { osArchitecture } from '../../../lib/athena-os';
+import { osPrivacy } from '../../../lib/athena-os-privacy';
+
+const { eyebrow, title, description, route, pillars } = osPrivacy;
+const icons = {
+  coding: 'm8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14',
+  inference: 'M4 5h16v6H4zM4 13h16v6H4zM7 8h.01M7 16h.01',
+  information: 'M6 10h12v10H6zm2 0V7a4 4 0 0 1 8 0v3m-4 4v2',
+  governance: 'M5 6h14M5 12h14M5 18h14M9 4v4m6 2v4m-5 2v4',
+};
+---
+<section id="privacy" class="ao-section ao-privacy" aria-labelledby="ao-privacy-title">
+  <div class="ao-wrap">
+    <header class="ao-heading">
+      <p class="ao-label">{eyebrow}</p>
+      <h2 id="ao-privacy-title">{title}</h2>
+      <p>{description}</p>
+    </header>
+
+    <ol class="ao-private-pillars" role="list">
+      {pillars.map(({ icon, title, description }, index) => (
+        <li>
+          <div class="ao-private-marker" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={icons[icon]} /></svg>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ao-private-system">
+      <OsMedia mediaKey="ai" linkToImage={false} />
+      <div class="ao-route">
+        <h3>{route.title}</h3>
+        <ol class="ao-route-steps" role="list">
+          <li>{route.entry}</li>
+          <li>
+            {route.selection}
+            <ul class="ao-route-paths" role="list">
+              {route.paths.map((path) => <li>{path}</li>)}
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <a class="ao-link ao-private-link" href={osArchitecture}>Privacy &amp; Security <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
