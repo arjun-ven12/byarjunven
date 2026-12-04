@@ -3,6 +3,8 @@ const stageDuration = 5_000;
 for (const replay of document.querySelectorAll<HTMLElement>('[data-ao-demo]')) {
   const button = replay.querySelector<HTMLButtonElement>('[data-ao-play]');
   const controls = replay.querySelector<HTMLElement>('.ao-demo-controls');
+  const progress = replay.querySelector<HTMLProgressElement>('[data-ao-progress]');
+  const windowTitle = replay.querySelector<HTMLElement>('.ao-demo-viewport .am-window-bar > span:last-child');
   const position = replay.querySelector<HTMLElement>('[data-ao-position]');
   const announcement = replay.querySelector<HTMLElement>('[data-ao-announcement]');
   const stages = [...replay.querySelectorAll<HTMLElement>('[data-ao-step]')];
@@ -23,6 +25,8 @@ for (const replay of document.querySelectorAll<HTMLElement>('[data-ao-demo]')) {
       shots[i].hidden = i !== index;
       contexts[i].hidden = i !== index;
     });
+    if (progress) progress.value = index + 1;
+    if (windowTitle) windowTitle.textContent = shots[index].dataset.windowTitle ?? '';
     position!.textContent = `${formatStage(index + 1)} / ${formatStage(stages.length)}`;
   }
 

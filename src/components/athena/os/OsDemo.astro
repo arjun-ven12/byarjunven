@@ -1,10 +1,11 @@
 ---
 import MacWindow from '../minimalist/MacWindow.astro';
 import OsMedia from './OsMedia.astro';
-import { osCopy, workflowViews } from '../../../lib/athena-os';
+import { osArchitecture, osCopy, workflowViews } from '../../../lib/athena-os';
 import { osMedia, type CaptureSlot } from '../../../lib/athena-os-media';
 
 const { workflow } = osCopy;
+const firstStage = osMedia[workflowViews[0].media].title;
 const recording: CaptureSlot = osMedia['flagship-recording'];
 ---
 <section id="workflow" class="ao-section ao-workflow" aria-labelledby="ao-workflow-title">
@@ -23,15 +24,18 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
       ) : (
         <div class="ao-demo-layout">
           <div class="ao-demo-viewport">
-            <MacWindow title="Athena OS · Workflow walkthrough" tone="dark">
+            <MacWindow title={firstStage} tone="dark">
               <div class="ao-demo-shots">
                 {workflowViews.map(({ id, media }, index) => {
                   const capture: CaptureSlot = osMedia[media];
                   const image = capture.asset?.kind === 'image' ? capture.asset : undefined;
                   return (
-                    <div class="ao-demo-shot" id={`journey-${id}`} data-ao-shot hidden={index !== 0}>
+                    <div class="ao-demo-shot" id={`journey-${id}`} data-ao-shot data-window-title={capture.title} hidden={index !== 0}>
                       {image ? (
-                        <img src={image.src} alt={capture.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                        <picture>
+                          {image.mobile && <source media="(max-width: 640px)" srcset={image.mobile.src} width={image.mobile.width} height={image.mobile.height} />}
+                          <img src={image.src} alt={capture.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                        </picture>
                       ) : (
                         <p class="ao-media-placeholder">{capture.alt}</p>
                       )}
@@ -47,7 +51,8 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
             </div>
             <div class="ao-demo-controls" hidden>
               <button type="button" data-ao-play>Play walkthrough</button>
-              <span data-ao-position>01 / 06</span>
+              <span data-ao-position aria-hidden="true">01 / 06</span>
+              <progress max={workflowViews.length} value="1" data-ao-progress aria-label="Walkthrough stage">1 of 6</progress>
               <span class="sr-only" data-ao-announcement role="status"></span>
             </div>
           </div>
@@ -62,6 +67,7 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
 
       )}
     </div>
+    <a class="ao-link ao-demo-details" href={osArchitecture + '#governed-execution'}>Explore the workflow <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <script>

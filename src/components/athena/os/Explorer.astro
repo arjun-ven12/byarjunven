@@ -10,7 +10,7 @@ interface Props {
 const { id, label, views } = Astro.props;
 ---
 <div class="ao-explorer ao-explorer--capabilities" data-athena-inspect>
-  <ol class="ao-options" data-inspect-tabs data-inspect-vertical aria-label={label}>
+  <ol class="ao-options" data-inspect-tabs aria-label={label}>
     {views.map((view) => (
       <li><a id={`${id}-tab-${view.id}`} href={`#${id}-${view.id}`} data-label={view.label}>{view.label}</a></li>
     ))}
@@ -21,16 +21,16 @@ const { id, label, views } = Astro.props;
         <div class="ao-panel-title">
           <p class="ao-caption">{view.status}</p>
           <h3 id={`${id}-title-${view.id}`}>{view.title}</h3>
+          <p class="ao-example"><strong>Example objective</strong> {view.objective}</p>
           <p>{view.copy}</p>
-        </div>
-        <div class="ao-panel-window"><OsMedia mediaKey={view.media} /></div>
-        <div class="ao-panel-content">
           <p class="ao-output"><strong>Possible output</strong> {view.output}</p>
           {view.boundary && <p class="ao-boundary">{view.boundary}</p>}
         </div>
+        <div class="ao-panel-window"><OsMedia mediaKey={view.media} showCaption={false} /></div>
       </section>
     ))}
   </div>
+  <p class="ao-cap-evidence">Actual Athena OS interfaces · disconnected local captures</p>
 </div>
 <script>
   import '../../../lib/athena-inspect';
