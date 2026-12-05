@@ -14,6 +14,7 @@
       "/api/*"
     ]
   },
+
   "ratelimits": [
     {
       "name": "SIGNUP_LIMIT",
@@ -31,7 +32,16 @@
     "preview": {
       "workers_dev": true,
       "preview_urls": false,
+      "ai": { "binding": "PLANNER_AI" },
+      "d1_databases": [
+        { "binding": "PLANNER_BUDGET", "database_name": "byarjunven-athena-planner-preview", "migrations_dir": "migrations/athena-planner" }
+      ],
       "ratelimits": [
+        {
+          "name": "PLANNER_LIMIT",
+          "namespace_id": "21005",
+          "simple": { "limit": 3, "period": 60 }
+        },
         {
           "name": "SIGNUP_LIMIT",
           "namespace_id": "21002",
@@ -42,6 +52,7 @@
         }
       ],
       "vars": {
+        "PLANNER_ENABLED": "true",
         "MAILERLITE_SOURCE_FIELD": "signup_source",
         "PREVIEW_SITE": "true"
       },

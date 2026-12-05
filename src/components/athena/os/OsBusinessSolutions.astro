@@ -1,0 +1,51 @@
+---
+const examples = [
+  {
+    sector: 'Engineering & Construction',
+    title: 'Engineering systems, built around your work.',
+    detail: 'AI-powered CAD integrations, 2D/3D design workflows, engineering calculations, and technical software.',
+  },
+  {
+    sector: 'Finance & Investment',
+    title: 'Intelligence for complex decisions.',
+    detail: 'Private analytical environments, financial modeling, risk analysis, and specialized quantitative workflows.',
+  },
+  {
+    sector: 'Business Operations',
+    title: 'Connect the business. Coordinate the work.',
+    detail: 'Integrated sales, marketing, CRM, administration, and operational automation.',
+  },
+  {
+    sector: 'Your Industry',
+    title: 'Built for what your business needs.',
+    detail: 'Custom applications, specialized AI capabilities, and intelligent systems tailored to your existing operations.',
+  },
+];
+---
+<section id="business-solutions" class="ao-section ao-business" aria-labelledby="ao-business-title">
+  <div class="ao-wrap">
+    <header class="ao-heading ao-business-heading" data-ao-reveal>
+      <p class="ao-label">Athena / Business Solutions</p>
+      <h2 id="ao-business-title">Your business wasn’t built from a template. Your intelligence shouldn’t be either.</h2>
+      <p>Custom AI systems, software, and autonomous workflows engineered around your operations. Powered by Athena’s intelligence infrastructure.</p>
+    </header>
+
+    <div class="ao-business-examples" data-ao-reveal>
+      <ul role="list" aria-label="Custom solution examples" aria-describedby="ao-business-scope">
+        {examples.map(({ sector, title, detail }) => (
+          <li>
+            <p class="ao-business-sector">{sector}</p>
+            <h3>{title}</h3>
+            <p class="ao-business-detail">{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="ao-business-scope" id="ao-business-scope">Examples are subject to technical feasibility and project scope.</p>
+    </div>
+
+    <div class="ao-business-close" data-ao-reveal>
+      <h3>Built around your business. Not the other way around.</h3>
+      <a class="ao-button ao-business-cta" href="#contact-sales">Discuss a Custom Solution <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>

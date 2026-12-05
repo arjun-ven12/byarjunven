@@ -5,24 +5,24 @@ import { osArchitecture, osCopy, workflowViews } from '../../../lib/athena-os';
 import { osMedia, type CaptureSlot } from '../../../lib/athena-os-media';
 
 const { workflow } = osCopy;
-const firstStage = osMedia[workflowViews[0].media].title;
 const recording: CaptureSlot = osMedia['flagship-recording'];
+const firstStage = osMedia[workflowViews[0].media].title;
 ---
 <section id="workflow" class="ao-section ao-workflow" aria-labelledby="ao-workflow-title">
   <div class="ao-wrap">
-    <header class="ao-heading">
+    <header class="ao-heading" data-ao-reveal>
       <h2 id="ao-workflow-title">{workflow.title}</h2>
-      <p>{workflow.description}</p>
     </header>
-    <div class="ao-demo" data-ao-demo>
+    <div class="ao-demo" data-ao-demo data-ao-reveal>
       <div class="ao-demo-brief">
-        <p class="ao-demo-disclosure">{recording.asset ? recording.caption : workflow.disclosure}</p>
+        <p class="ao-demo-disclosure">{recording.asset?.kind === 'video' ? recording.caption ?? 'Recorded Athena OS demo' : workflow.disclosure}</p>
         <blockquote>“{workflow.objective}”</blockquote>
+        <p>Follow how specialists would coordinate, carry out approved work, and bring it back for review.</p>
       </div>
-      {recording.asset?.kind === 'video' ? (
-        <div class="ao-demo-recording"><OsMedia mediaKey="flagship-recording" showCaption={false} /></div>
-      ) : (
-        <div class="ao-demo-layout">
+      <div class="ao-demo-layout">
+        {recording.asset?.kind === 'video' ? (
+          <div class="ao-demo-recording"><OsMedia mediaKey="flagship-recording" showCaption={false} /></div>
+        ) : (
           <div class="ao-demo-viewport">
             <MacWindow title={firstStage} tone="dark">
               <div class="ao-demo-shots">
@@ -44,18 +44,19 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
                 })}
               </div>
             </MacWindow>
-            <div class="ao-demo-context" aria-label="Example outputs by stage">
-              {workflowViews.map(({ context }, index) => (
-                <div data-ao-context hidden={index !== 0}><span>Expected at this stage</span><strong>{context}</strong></div>
+            <div class="ao-demo-context">
+              {workflowViews.map(({ context, label }, index) => (
+                <p data-ao-context hidden={index !== 0}><strong>{label}</strong> {context}</p>
               ))}
             </div>
             <div class="ao-demo-controls" hidden>
-              <button type="button" data-ao-play>Play walkthrough</button>
+              <button type="button" data-ao-play>Play walkthrough <span aria-hidden="true">· 30s</span></button>
               <span data-ao-position aria-hidden="true">01 / 06</span>
               <progress max={workflowViews.length} value="1" data-ao-progress aria-label="Walkthrough stage">1 of 6</progress>
               <span class="sr-only" data-ao-announcement role="status"></span>
             </div>
           </div>
+        )}
           <ol class="ao-demo-steps" aria-label="Workflow sequence" role="list">
             {workflowViews.map(({ label, detail }, index) => (
               <li data-ao-step aria-current={index === 0 ? 'step' : undefined}>
@@ -63,9 +64,7 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
               </li>
             ))}
           </ol>
-        </div>
-
-      )}
+      </div>
     </div>
     <a class="ao-link ao-demo-details" href={osArchitecture + '#governed-execution'}>Explore the workflow <span aria-hidden="true">↗</span></a>
   </div>

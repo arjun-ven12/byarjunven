@@ -5,33 +5,32 @@ import { osFounderPortrait } from '../../../lib/athena-os-media';
 
 const { founder } = osCopy;
 const portrait = portraits.about ?? portraits.hero ?? osFounderPortrait;
-const displayZenMetrics = [
+const founderMetrics = [
+  { value: '16+', detail: 'Digital products built' },
   { ...achievements[0], detail: 'Paid Android downloads' },
-  { ...achievements[1], detail: 'Average app rating across 300+ reviews' },
-  { ...achievements[2], detail: 'Peak Google Play Paid Customization ranking' },
+  { ...achievements[1], detail: 'Average rating across 300+ reviews' },
 ];
 ---
 <section id="founder" class="ao-section ao-founder" aria-labelledby="ao-founder-title">
   <div class="ao-wrap ao-founder-grid">
-    <div class="ao-founder-intro">
-      <p class="ao-label">{founder.eyebrow}</p>
-      <h2 id="ao-founder-title">{founder.title}</h2>
-      <p>{founder.background}</p>
-      <p>{founder.outlook}</p>
-      <div class="ao-founder-results">
-        <a class="ao-link" href="/work/displayzen/">DisplayZen’s historical results <span aria-hidden="true">↗</span></a>
-        <dl aria-label="Historical DisplayZen achievements">
-          {displayZenMetrics.map(({ value, detail }) => <div><dt>{value}</dt><dd>{detail}</dd></div>)}
-        </dl>
-      </div>
-    </div>
-    <div class="ao-founder-profile">
+    <figure class="ao-founder-profile" data-ao-reveal>
       <img src={portrait.src} alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
-      <div class="ao-founder-byline">
-        <h3>{founder.name}</h3>
-        <p>{founder.role}</p>
-        <a class="ao-link" href="/#about">About Arjun Ven <span aria-hidden="true">↗</span></a>
+      <figcaption class="ao-founder-byline">
+        <strong>{founder.name}</strong>
+        <span>{founder.role}</span>
+      </figcaption>
+    </figure>
+    <div class="ao-founder-intro" data-ao-reveal>
+      <p class="ao-label">{founder.eyebrow}</p>
+      <h2 id="ao-founder-title">{founder.title[0]} <span>{founder.title[1]}</span></h2>
+      <p class="ao-founder-description">{founder.background}</p>
+      <div class="ao-founder-results">
+        <dl aria-describedby="ao-founder-evidence">
+          {founderMetrics.map(({ value, detail }) => <div><dt>{detail}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <p id="ao-founder-evidence">From Arjun’s previous work. Downloads and reviews are from DisplayZen.</p>
       </div>
+      <a class="ao-link ao-founder-link" href="/#about">Meet the founder <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>

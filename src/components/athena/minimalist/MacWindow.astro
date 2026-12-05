@@ -3,13 +3,14 @@ interface Props {
   title: string;
   tone?: 'light' | 'dark';
   class?: string;
+  chrome?: boolean;
 }
-const { title, tone = 'light', class: classes } = Astro.props;
+const { title, tone = 'light', class: classes, chrome = true } = Astro.props;
 ---
-<div class:list={['am-window', classes]} data-tone={tone}>
-  <div class="am-window-bar">
+<div class:list={[chrome && 'am-window', classes]} data-tone={tone}>
+  {chrome && <div class="am-window-bar">
     <span class="am-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
     <span>{title}</span>
-  </div>
+  </div>}
   <div class="am-window-body"><slot /></div>
 </div>

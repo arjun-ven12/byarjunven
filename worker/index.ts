@@ -1,6 +1,8 @@
 import type { SubscriptionStatus } from '../src/lib/subscription';
+import { plannerPath } from '../src/lib/athena-planner.ts';
+import { planObjective, plannerAvailable, plannerResponse, type PlannerEnv } from './athena-planner.ts';
 
-interface Env {
+interface Env extends PlannerEnv {
   ASSETS: { fetch: typeof fetch };
   SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   ANALYTICS?: { writeDataPoint(point: { indexes: string[]; blobs: string[]; doubles: number[] }): void };
@@ -43,9 +45,9 @@ function result(request: Request, status: SubscriptionStatus, httpStatus: number
   });
 }
 
-async function parseForm(request: Request): Promise<URLSearchParams | undefined> {
-  if (!request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')) return;
-  if (Number(request.headers.get('Content-Length')) > 4096 || !request.body) return;
+async function parseForm(request: Request, maxBytes = 4096): Promise<URLSearchParams | undefined> {
+  if (request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/x-www-form-urlencoded') return;
+  if (Number(request.headers.get('Content-Length')) > maxBytes || !request.body) return;
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
   let bytes = 0;
@@ -55,7 +57,7 @@ async function parseForm(request: Request): Promise<URLSearchParams | undefined>
       const { done, value } = await reader.read();
       if (done) break;
       bytes += value.byteLength;
-      if (bytes > 4096) {
+      if (bytes > maxBytes) {
         await reader.cancel();
         return;
       }
@@ -120,7 +122,11 @@ async function subscribe(request: Request, env: Env, form: URLSearchParams) {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname !== '/api/subscribe' && url.pathname !== '/api/analytics') {
+    const isPlanner = url.pathname === plannerPath;
+    if (isPlanner && request.method === 'GET') {
+      return Response.json({ available: plannerAvailable(env) }, { headers: responseHeaders });
+    }
+    if (!isPlanner && url.pathname !== '/api/subscribe' && url.pathname !== '/api/analytics') {
       if (url.pathname.startsWith('/api/')) return new Response(null, { status: 404, headers: responseHeaders });
       const asset = await env.ASSETS.fetch(request);
       if (env.PREVIEW_SITE !== 'true' || !asset.headers.get('Content-Type')?.includes('text/html')) return asset;
@@ -129,7 +135,7 @@ export default {
       return preview;
     }
     if (request.method !== 'POST') {
-      return new Response(null, { status: 405, headers: { ...responseHeaders, Allow: 'POST' } });
+      return new Response(null, { status: 405, headers: { ...responseHeaders, Allow: isPlanner ? 'GET, POST' : 'POST' } });
     }
     const origin = request.headers.get('Origin');
     if (origin !== url.origin || request.headers.get('Sec-Fetch-Site') === 'cross-site') {
@@ -139,7 +145,8 @@ export default {
     if (isAnalytics && (!env.ANALYTICS || !analyticsAllowed(request))) {
       return new Response(null, { status: 204, headers: responseHeaders });
     }
-    const form = await parseForm(request).catch(() => undefined);
+    const form = await parseForm(request, isPlanner ? 8192 : 4096).catch(() => undefined);
+    if (isPlanner) return form ? planObjective(request, env, form) : plannerResponse({ status: 'invalid' }, 400);
     if (!form) return isAnalytics ? new Response(null, { status: 400, headers: responseHeaders }) : result(request, 'invalid', 400);
     if (!isAnalytics) return subscribe(request, env, form);
     const event = form.get('event') ?? '';
