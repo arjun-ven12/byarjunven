@@ -44,9 +44,9 @@ const recording: CaptureSlot = osMedia['flagship-recording'];
                 })}
               </div>
             </MacWindow>
-            <div class="ao-demo-context" aria-hidden="true">
+            <div class="ao-demo-context" aria-label="Example outputs by stage">
               {workflowViews.map(({ context }, index) => (
-                <div data-ao-context hidden={index !== 0}><span>Illustrative handoff</span><strong>{context}</strong></div>
+                <div data-ao-context hidden={index !== 0}><span>Expected at this stage</span><strong>{context}</strong></div>
               ))}
             </div>
             <div class="ao-demo-controls" hidden>

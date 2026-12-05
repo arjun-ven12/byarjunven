@@ -1,0 +1,117 @@
+---
+import AndroidFrame from './AndroidFrame.astro';
+import OsMedia from './OsMedia.astro';
+import { osAndroid } from '../../../lib/athena-os-media';
+
+const steps = [
+  { title: 'Begin', description: 'Open an objective in your web workspace.' },
+  { title: 'Continue', description: 'Pick it up from a paired Android device.' },
+  { title: 'Stay involved', description: 'Check agents and workflows. Review eligible approvals.' },
+  { title: 'Return', description: 'Reopen the same workspace on the web.' },
+];
+---
+<section id="across-devices" class="ao-section across" aria-labelledby="ao-devices-title">
+  <div class="ao-wrap">
+    <header class="ao-heading">
+      <p class="ao-label">ATHENA ACROSS DEVICES</p>
+      <h2 id="ao-devices-title">Your intelligence doesn't stay at your desk.</h2>
+      <p>Start an objective on the web. Use the paired Android app to review shared work, inspect agents, and respond to eligible approvals in the same authorized workspace.</p>
+    </header>
+
+    <div class="devices">
+      <div class="desktop">
+        <OsMedia mediaKey="objectives" />
+      </div>
+      <div class="phone">
+        <AndroidFrame capture={osAndroid.primary} />
+      </div>
+    </div>
+
+    <ol class="continuity" aria-label="Example of working across devices" role="list">
+      {steps.map(({ title, description }, index) => (
+        <li>
+          <span aria-hidden="true">0{index + 1}</span>
+          <div><strong>{title}</strong><p>{description}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .across { background: var(--ao-off); }
+  .ao-heading { max-width: 860px; }
+  .devices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(155px, 17vw, 230px);
+    align-items: end;
+    padding-inline-end: clamp(0px, 3vw, 38px);
+    perspective: 1700px;
+  }
+  .desktop { min-width: 0; transform: rotateY(2deg); transform-origin: left center; }
+  .phone {
+    position: relative;
+    z-index: 1;
+    margin-left: clamp(-32px, -2.7vw, -21px);
+    margin-bottom: -10px;
+    max-width: 246px;
+    transform: translateY(3%) rotate(2deg);
+  }
+  .continuity {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 26px;
+    margin: clamp(45px, 6vw, 78px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .continuity li {
+    display: flex;
+    gap: 11px;
+    padding-top: 15px;
+    border-top: 1px solid var(--ao-line);
+  }
+  .continuity span {
+    color: var(--ao-dark-teal);
+    font-size: .82rem;
+    font-weight: 750;
+    line-height: 1.8;
+    font-variant-numeric: tabular-nums;
+  }
+  .continuity strong { font-size: .97rem; }
+  .continuity p { margin-top: 3px; color: var(--ao-muted); font-size: .89rem; line-height: 1.5; }
+
+  @media (max-width: 780px) {
+    .devices { grid-template-columns: minmax(0, 1fr) 155px; padding: 0; }
+    .continuity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+  }
+  @media (max-width: 580px) {
+    .devices { grid-template-columns: minmax(0, 1fr); gap: 27px; perspective: none; }
+    .desktop { transform: none; }
+    .phone { grid-row: 1; width: min(72%, 247px); margin: 0; justify-self: center; transform: none; }
+    .continuity { margin-top: 32px; }
+    .continuity li { gap: 7px; }
+  }
+  @media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .desktop {
+        animation: desktop-settle 1s ease-out both;
+        animation-timeline: var(--device-timeline, view());
+        animation-range: entry 0% entry 75%;
+      }
+      .phone {
+        animation: device-rise 1s linear both;
+        animation-timeline: var(--device-timeline, view());
+        animation-range: entry 0% entry 75%;
+      }
+      @keyframes device-rise {
+        from { transform: translateY(8%) rotate(3deg); }
+        to { transform: translateY(3%) rotate(2deg); }
+      }
+      @keyframes desktop-settle {
+        from { transform: translateY(3%) rotateY(3deg); }
+        to { transform: rotateY(2deg); }
+      }
+    }
+  }
+</style>
