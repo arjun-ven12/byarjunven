@@ -106,11 +106,11 @@ type DemoStep = {
 
 export const workflowViews: readonly DemoStep[] = [
   { id: 'define', label: 'Objective', detail: 'Set the outcome and constraints.', context: 'Scope and acceptance criteria', media: 'journey-define' },
-  { id: 'plan', label: 'Planning', detail: 'Map requirements and dependencies.', context: 'Research brief and execution plan', media: 'journey-plan' },
-  { id: 'assemble', label: 'Specialization', detail: 'Assign responsibilities to the right specialists.', context: 'Research, engineering, design, marketing', media: 'journey-assemble' },
-  { id: 'build', label: 'Execution', detail: 'Develop drafts with approved tools.', context: 'Proposed code, brand work, campaign drafts', media: 'journey-build' },
-  { id: 'validate', label: 'Validation', detail: 'Test, refine, and seek approval.', context: 'Review evidence and approval checkpoints', media: 'journey-validate' },
-  { id: 'deliver', label: 'Delivery', detail: 'Present proposed outputs for review.', context: 'Reviewable package and retained decisions', media: 'journey-deliver' },
+  { id: 'plan', label: 'Plan', detail: 'Map the application, brand, and launch requirements.', context: 'Research brief and execution plan', media: 'journey-plan' },
+  { id: 'assemble', label: 'Assemble', detail: 'Assign each part of the launch to specialists.', context: 'Research, engineering, design, and marketing roles', media: 'journey-assemble' },
+  { id: 'build', label: 'Execute', detail: 'Build and draft with approved tools.', context: 'Application code, brand direction, and campaign drafts', media: 'journey-build' },
+  { id: 'validate', label: 'Validate', detail: 'Review tests and require approval before release.', context: 'Test evidence and approval checkpoints', media: 'journey-validate' },
+  { id: 'deliver', label: 'Deliver', detail: 'Bring the work together for review.', context: 'Launch package and decisions approved for retention', media: 'journey-deliver' },
 ];
 
 export const plans = [

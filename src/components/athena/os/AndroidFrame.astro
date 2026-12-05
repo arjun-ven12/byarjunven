@@ -1,0 +1,77 @@
+---
+import type { AndroidMedia } from '../../../lib/athena-os-media';
+
+interface Props {
+  capture?: AndroidMedia;
+}
+const { capture } = Astro.props;
+---
+<figure class="android-device">
+  <div class="android-frame">
+    <div class="android-display">
+      {capture?.kind === 'image' ? (
+        <a href={capture.src} aria-label="Open full Android capture">
+          <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
+        </a>
+      ) : capture?.kind === 'video' ? (
+        <video src={capture.src} poster={capture.poster} aria-label={capture.alt} width={capture.width} height={capture.height} controls playsinline preload="none">
+          <track kind="captions" src={capture.captions} srclang="en" label="English" default />
+        </video>
+      ) : (
+        <div class="android-slot">
+          <strong>Athena for Android</strong>
+          <span>Native app capture pending</span>
+        </div>
+      )}
+    </div>
+  </div>
+  <figcaption>{capture?.caption ?? 'Android app · Screenshot or recording pending'}</figcaption>
+</figure>
+
+<style>
+  .android-frame {
+    position: relative;
+    padding: 5px;
+    border: 1px solid var(--ao-dark-line);
+    border-radius: 29px;
+    background: var(--ao-window);
+    box-shadow: inset 0 0 0 1px var(--ao-dark-line), 0 3px 6px #0b17222c, 0 25px 48px -16px #0b172258;
+  }
+  .android-frame::after {
+    content: "";
+    position: absolute;
+    inset: 20% -3px auto auto;
+    width: 3px;
+    height: 15%;
+    border-radius: 0 3px 3px 0;
+    background: var(--ao-dark-line);
+  }
+  .android-display {
+    display: grid;
+    aspect-ratio: 9 / 19.5;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--ao-navy);
+  }
+  .android-display :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
+  .android-display a { display: block; min-height: 0; }
+  .android-display a:focus-visible { outline: 2px solid var(--ao-mint); outline-offset: -5px; }
+  .android-slot {
+    display: grid;
+    place-content: center;
+    gap: .45rem;
+    padding-inline: 12px;
+    text-align: center;
+    color: var(--ao-dim);
+    font-size: .82rem;
+    line-height: 1.4;
+  }
+  .android-slot strong { color: var(--ao-paper); font-size: 1rem; }
+  figcaption {
+    margin-top: .8rem;
+    text-align: center;
+    color: var(--ao-muted);
+    font-size: .78rem;
+    line-height: 1.45;
+  }
+</style>

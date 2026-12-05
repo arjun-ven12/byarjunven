@@ -7,6 +7,7 @@ import OsFaq from './OsFaq.astro';
 import OsPrivacy from './OsPrivacy.astro';
 import OsFounder from './OsFounder.astro';
 import OsDemo from './OsDemo.astro';
+import OsAcrossDevices from './OsAcrossDevices.astro';
 import { athenaRoot } from '../../../lib/athena';
 import { capabilities, osCopy, osArchitecture } from '../../../lib/athena-os';
 import '../../../styles/athena-os.css';
@@ -43,7 +44,7 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
             <OsMedia mediaKey="command" priority showCaption={false} />
           </div>
           <div class="ao-hero-secondary">
-            <OsMedia mediaKey="objectives" showCaption={false} />
+            <OsMedia mediaKey="objective-intake" showCaption={false} linkToImage={false} />
           </div>
           <figcaption class="ao-hero-caption"><strong>Athena Command Center</strong><span>Disconnected local capture</span></figcaption>
         </figure>
@@ -61,6 +62,8 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
         <Explorer id="cap" label="Capability examples" views={capabilities} />
       </div>
     </section>
+
+    <OsAcrossDevices />
 
     <OsPrivacy />
 
