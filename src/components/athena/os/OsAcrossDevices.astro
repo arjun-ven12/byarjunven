@@ -4,30 +4,30 @@ import OsMedia from './OsMedia.astro';
 import { osAndroid } from '../../../lib/athena-os-media';
 
 const steps = [
-  { title: 'Begin', description: 'Open an objective in your web workspace.' },
-  { title: 'Continue', description: 'Pick it up from a paired Android device.' },
-  { title: 'Stay involved', description: 'Check agents and workflows. Review eligible approvals.' },
-  { title: 'Return', description: 'Reopen the same workspace on the web.' },
+  { title: 'Start work', description: 'Create or update objectives from a paired Android device.' },
+  { title: 'Talk to Athena', description: 'Continue shared conversations. Voice depends on your setup.' },
+  { title: 'Stay involved', description: 'Inspect agents and workflows, and review eligible approvals.' },
+  { title: 'Work beyond the phone', description: 'Supported work can run in authorized environments when configured.' },
 ];
 ---
 <section id="across-devices" class="ao-section across" aria-labelledby="ao-devices-title">
   <div class="ao-wrap">
-    <header class="ao-heading">
+    <header class="ao-heading" data-ao-reveal>
       <p class="ao-label">ATHENA ACROSS DEVICES</p>
       <h2 id="ao-devices-title">Your intelligence doesn't stay at your desk.</h2>
-      <p>Start an objective on the web. Use the paired Android app to review shared work, inspect agents, and respond to eligible approvals in the same authorized workspace.</p>
+      <p>Start objectives, talk to Athena, and review work from your phone in the same authorized workspace you use on the web.</p>
     </header>
 
-    <div class="devices">
+    <div class="devices" data-ao-reveal="devices">
       <div class="desktop">
         <OsMedia mediaKey="objectives" />
       </div>
-      <div class="phone">
+      <div class="phone" data-pending={osAndroid.primary ? undefined : ''}>
         <AndroidFrame capture={osAndroid.primary} />
       </div>
     </div>
 
-    <ol class="continuity" aria-label="Example of working across devices" role="list">
+    <ol class="continuity" data-ao-reveal aria-label="Example of working across devices" role="list">
       {steps.map(({ title, description }, index) => (
         <li>
           <span aria-hidden="true">0{index + 1}</span>
@@ -52,7 +52,7 @@ const steps = [
   .phone {
     position: relative;
     z-index: 1;
-    margin-left: clamp(-32px, -2.7vw, -21px);
+    margin-left: clamp(-38px, -3vw, -22px);
     margin-bottom: -10px;
     max-width: 246px;
     transform: translateY(3%) rotate(2deg);
@@ -89,29 +89,20 @@ const steps = [
     .devices { grid-template-columns: minmax(0, 1fr); gap: 27px; perspective: none; }
     .desktop { transform: none; }
     .phone { grid-row: 1; width: min(72%, 247px); margin: 0; justify-self: center; transform: none; }
+    .phone[data-pending] { grid-row: auto; width: min(50%, 162px); }
     .continuity { margin-top: 32px; }
     .continuity li { gap: 7px; }
   }
-  @media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .desktop {
-        animation: desktop-settle 1s ease-out both;
-        animation-timeline: var(--device-timeline, view());
-        animation-range: entry 0% entry 75%;
-      }
-      .phone {
-        animation: device-rise 1s linear both;
-        animation-timeline: var(--device-timeline, view());
-        animation-range: entry 0% entry 75%;
-      }
-      @keyframes device-rise {
-        from { transform: translateY(8%) rotate(3deg); }
-        to { transform: translateY(3%) rotate(2deg); }
-      }
-      @keyframes desktop-settle {
-        from { transform: translateY(3%) rotateY(3deg); }
-        to { transform: rotateY(2deg); }
-      }
+  @media (prefers-reduced-motion: no-preference) {
+    .devices[data-ao-entered] .desktop { animation: desktop-settle .76s var(--ao-ease-out) backwards; }
+    .devices[data-ao-entered] .phone { animation: device-rise .82s .09s var(--ao-ease-out) backwards; }
+    @keyframes desktop-settle {
+      from { opacity: .76; translate: 0 10px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes device-rise {
+      from { opacity: .74; translate: 0 16px; }
+      to { opacity: 1; translate: 0 0; }
     }
   }
 </style>

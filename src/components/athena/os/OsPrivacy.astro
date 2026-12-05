@@ -13,13 +13,13 @@ const icons = {
 ---
 <section id="privacy" class="ao-section ao-privacy" aria-labelledby="ao-privacy-title">
   <div class="ao-wrap">
-    <header class="ao-heading">
+    <header class="ao-heading" data-ao-reveal>
       <p class="ao-label">{eyebrow}</p>
       <h2 id="ao-privacy-title">{title}</h2>
       <p>{description}</p>
     </header>
 
-    <ol class="ao-private-pillars" role="list">
+    <ol class="ao-private-pillars" data-ao-reveal role="list">
       {pillars.map(({ icon, title, description }, index) => (
         <li>
           <div class="ao-private-marker" aria-hidden="true">
@@ -32,8 +32,8 @@ const icons = {
       ))}
     </ol>
 
-    <div class="ao-private-system">
-      <OsMedia mediaKey="ai" linkToImage={false} />
+    <div class="ao-private-system" data-ao-reveal>
+      <OsMedia mediaKey="ai" />
       <div class="ao-route">
         <h3>{route.title}</h3>
         <ol class="ao-route-steps" role="list">

@@ -7,15 +7,16 @@ interface Props {
   priority?: boolean;
   showCaption?: boolean;
   linkToImage?: boolean;
+  presentation?: 'window' | 'detail';
 }
-const { mediaKey, priority = false, showCaption = true, linkToImage = true } = Astro.props;
+const { mediaKey, priority = false, showCaption = true, linkToImage = true, presentation = 'window' } = Astro.props;
 const ImageFrame = linkToImage ? 'a' : 'div';
 const slot: CaptureSlot = osMedia[mediaKey];
 const { title, alt, asset, ratio } = slot;
 const caption = slot.caption ?? 'Actual Athena OS interface · disconnected local capture';
 ---
 <figure class="ao-media" data-media-key={mediaKey}>
-  <MacWindow {title} tone="dark">
+  <MacWindow {title} tone="dark" chrome={presentation === 'window'} class={presentation === 'detail' ? 'ao-media-detail' : undefined}>
     {asset?.kind === 'image' ? (
       <ImageFrame class="am-capture-link" href={linkToImage ? asset.src : undefined} aria-label={linkToImage ? `Open full capture of ${title}` : undefined}>
         <picture>
@@ -33,5 +34,5 @@ const caption = slot.caption ?? 'Actual Athena OS interface · disconnected loca
       </div>
     )}
   </MacWindow>
-  {showCaption && <figcaption class="ao-capture-caption">{caption}</figcaption>}
+  {showCaption && <figcaption class="ao-capture-caption">{presentation === 'detail' && <strong>{title} · </strong>}{caption}</figcaption>}
 </figure>

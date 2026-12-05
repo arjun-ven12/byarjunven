@@ -19,13 +19,12 @@ const { capture } = Astro.props;
         </video>
       ) : (
         <div class="android-slot">
-          <strong>Athena for Android</strong>
-          <span>Native app capture pending</span>
+          <strong>Android companion</strong>
         </div>
       )}
     </div>
   </div>
-  <figcaption>{capture?.caption ?? 'Android app · Screenshot or recording pending'}</figcaption>
+  <figcaption>{capture?.caption ?? 'Android device frame'}</figcaption>
 </figure>
 
 <style>

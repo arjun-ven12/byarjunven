@@ -1,0 +1,208 @@
+---
+import MacWindow from '../minimalist/MacWindow.astro';
+import { objectiveMax, objectiveMin, plannerPath } from '../../../lib/athena-planner';
+
+const sections = [
+  ['research', 'Research & discovery'],
+  ['contributions', 'Specialist responsibilities'],
+  ['tools', 'Tools & systems'],
+  ['assumptions', 'Assumptions & open questions'],
+  ['approvals', 'Human approvals'],
+];
+---
+<div class="ao-planner" id="objective-planner" aria-labelledby="ao-planner-title">
+  <MacWindow title="Athena OS · Objective Planner" tone="dark">
+    <div class="ao-planner-workspace" data-planner-editor>
+      <div class="ao-planner-brief">
+        <p class="ao-planner-kicker">Athena Objective Planner</p>
+        <h2 id="ao-planner-title">Give Athena an objective.</h2>
+        <p>Describe the outcome you want. Get a proposed plan for the work.</p>
+        <form action={plannerPath} method="post" data-ao-planner>
+          <label for="athena-planner-objective">Your objective</label>
+          <textarea id="athena-planner-objective" name="objective" rows="3" minlength={objectiveMin} maxlength={objectiveMax} aria-describedby="ao-planner-privacy" required placeholder="Create a software company, then plan its first application, brand, and launch."></textarea>
+          <div class="ao-planner-actions">
+            <button type="submit" class="ao-button" disabled>Generate Plan</button>
+            <p data-planner-status role="status"></p>
+            <button type="button" class="ao-planner-back" data-planner-back hidden>Back to previous plan</button>
+          </div>
+          <p id="ao-planner-privacy">Cloudflare Workers AI processes your text. Athena’s site doesn’t save it. Leave out confidential details. <a href="/privacy/#athena-planner-privacy">Privacy details</a></p>
+          <noscript><p>Enable JavaScript to generate a plan, or <a href="#workflow">view the walkthrough</a>.</p></noscript>
+        </form>
+      </div>
+      <aside class="ao-planner-outline" aria-label="What a plan includes">
+        <p class="ao-planner-kicker">Planning preview</p>
+        <ol role="list">
+          <li><span>01</span> Understand the objective</li>
+          <li><span>02</span> Identify the work and specialists</li>
+          <li><span>03</span> Set dependencies and review points</li>
+        </ol>
+        <p>Planning only. Execution stays outside this demo.</p>
+      </aside>
+    </div>
+    <div class="ao-planner-results" data-planner-results hidden>
+      <header>
+        <div class="ao-planner-result-top">
+          <p class="ao-planner-kicker">Proposed objective</p>
+          <a href="#athena-planner-objective" data-planner-edit>Change objective</a>
+        </div>
+        <h3 data-plan-objective tabindex="-1"></h3>
+        <p data-plan-strategy></p>
+      </header>
+      <div class="ao-planner-result-grid">
+        <section>
+          <h4>Proposed stages</h4>
+          <ol data-plan-stages></ol>
+        </section>
+        <div class="ao-planner-summary">
+          <section><h4>Specialist teams</h4><ul data-plan-list="specialists"></ul></section>
+          <section><h4>Expected outputs</h4><ul data-plan-list="deliverables"></ul></section>
+        </div>
+      </div>
+      <details class="ao-planner-disclosure">
+        <summary>Inspect tasks, tools &amp; approvals</summary>
+        <div class="ao-planner-details">
+          <section class="ao-planner-task-detail">
+            <h4>Tasks &amp; dependencies</h4>
+            <ol data-plan-tasks></ol>
+          </section>
+          {sections.map(([key, label]) => (
+            <section>
+              <h4>{label}</h4>
+              <ul data-plan-list={key}></ul>
+              {key === 'approvals' && <p class="ao-planner-boundary">Get authorization before publishing, deploying, spending, contacting people, or using private data.</p>}
+            </section>
+          ))}
+        </div>
+      </details>
+      <p class="ao-planner-boundary">Planning preview only. Nothing here has been executed.</p>
+    </div>
+  </MacWindow>
+</div>
+
+<script>
+  import type { ObjectivePlan, PlannerResult } from '../../../lib/athena-planner';
+
+  const workspace = document.querySelector<HTMLElement>('#objective-planner');
+  const editor = workspace?.querySelector<HTMLElement>('[data-planner-editor]');
+  const form = editor?.querySelector<HTMLFormElement>('[data-ao-planner]');
+  const input = form?.querySelector<HTMLTextAreaElement>('textarea');
+  const button = form?.querySelector<HTMLButtonElement>('button');
+  const status = workspace?.querySelector<HTMLElement>('[data-planner-status]');
+  const result = workspace?.querySelector<HTMLElement>('[data-planner-results]');
+  const heading = result?.querySelector<HTMLElement>('[data-plan-objective]');
+  const strategy = result?.querySelector<HTMLElement>('[data-plan-strategy]');
+  const stages = result?.querySelector<HTMLOListElement>('[data-plan-stages]');
+  const back = form?.querySelector<HTMLButtonElement>('[data-planner-back]');
+  const details = result?.querySelector<HTMLDetailsElement>('details');
+  const tasks = result?.querySelector<HTMLOListElement>('[data-plan-tasks]');
+
+  if (editor && form && input && button && status && result && heading && strategy && stages && tasks && back && details) {
+    const openResult = () => {
+      editor.hidden = true;
+      result.hidden = false;
+      heading.focus();
+    };
+    back.addEventListener('click', openResult);
+    result.querySelector('[data-planner-edit]')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      result.hidden = true;
+      editor.hidden = false;
+      back.hidden = false;
+      status.textContent = '';
+      input.focus();
+    });
+    status.textContent = 'Connecting to the planner…';
+    fetch(form.action, { signal: AbortSignal.timeout(6000) })
+      .then(async (response) => response.ok && (await response.json()).available === true)
+      .then((available) => {
+        button.disabled = !available;
+        status.textContent = available ? '' : 'Live planning is unavailable on this deployment.';
+      })
+      .catch(() => { status.textContent = 'Planner connection unavailable. Reload to try again.'; });
+
+    function fillList(key: string, values: string[]) {
+      const list = result!.querySelector(`[data-plan-list="${key}"]`);
+      list?.replaceChildren(...values.map((value) => {
+        const item = document.createElement('li');
+        item.textContent = value;
+        return item;
+      }));
+    }
+
+    function showPlan(plan: ObjectivePlan) {
+      heading!.textContent = plan.objective;
+      strategy!.textContent = plan.strategy;
+      stages!.replaceChildren(...plan.tasks.map(({ title }) => {
+        const item = document.createElement('li');
+        item.textContent = title;
+        return item;
+      }));
+      tasks!.replaceChildren(...plan.tasks.map(({ title, task, dependsOn }) => {
+        const item = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = title;
+        const description = document.createElement('p');
+        description.textContent = task;
+        item.append(label, description);
+        if (dependsOn.length > 0) {
+          const dependencies = document.createElement('small');
+          dependencies.textContent = 'Depends on ' + dependsOn.map((step) => plan.tasks[step - 1].title).join(', ');
+          item.append(dependencies);
+        }
+        return item;
+      }));
+      fillList('research', plan.research);
+      fillList('specialists', plan.specialists.map(({ role }) => role));
+      fillList('contributions', plan.specialists.map(({ role, contribution }) => role + ' · ' + contribution));
+      fillList('tools', plan.tools);
+      fillList('deliverables', plan.deliverables);
+      fillList('approvals', plan.approvals.length ? plan.approvals : ['Review the plan before any execution.']);
+      fillList('assumptions', plan.assumptions.length ? plan.assumptions : ['No additional assumptions listed.']);
+      details!.open = false;
+      openResult();
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      back.disabled = true;
+      button.textContent = 'Planning…';
+      input.readOnly = true;
+      status.textContent = 'Preparing a proposed plan.';
+      result.hidden = true;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new URLSearchParams({ objective: input.value }),
+          signal: AbortSignal.timeout(29000),
+        });
+        const data = await response.json() as PlannerResult;
+        if (response.ok && data.status === 'plan') {
+          showPlan(data.plan);
+          status.textContent = 'Proposed plan ready.';
+        } else if (response.ok && data.status === 'clarify') {
+          status.textContent = data.message;
+          input.focus();
+        } else if (data.status === 'unsupported') {
+          status.textContent = 'This preview can’t help plan that objective. Try a benign project, research, or operations goal.';
+        } else if (data.status === 'limited') {
+          status.textContent = 'The planner has reached its request limit. Try again later.';
+        } else if (data.status === 'invalid') {
+          status.textContent = 'Enter a clear objective between 12 and 650 characters.';
+          input.focus();
+        } else {
+          status.textContent = 'The planner couldn’t complete the request. Your objective is ready to retry.';
+        }
+      } catch {
+        status.textContent = 'The planner couldn’t complete the request. Your objective is ready to retry.';
+      } finally {
+        button.disabled = false;
+        back.disabled = false;
+        button.textContent = 'Generate Plan';
+        input.readOnly = false;
+      }
+    });
+  }
+</script>
