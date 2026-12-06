@@ -27,7 +27,7 @@ export const osCopy = {
     eyebrow: 'How Athena works',
     title: 'See what Athena can accomplish.',
     objective: 'Build an application, develop its brand identity, and prepare a launch campaign.',
-    disclosure: 'Illustrative walkthrough · genuine Athena OS captures',
+    disclosure: 'Illustrative walkthrough · separate Athena OS captures',
   },
   agents: {
     eyebrow: 'Multi-agent intelligence',
@@ -69,21 +69,21 @@ export const capabilities: OsView[] = [
     boundary: 'Execution requires an approved repository and trusted runner. Deployment depends on your setup.' },
   { id: 'marketing', label: 'Marketing & advertising', title: 'From an audience to an entire campaign.',
     objective: 'Prepare a launch campaign for a software product.', copy: 'Research your audience, plan a campaign, and draft advertising assets.',
-    media: 'workflows', status: 'Illustrative example · templates in development',
+    media: 'marketing', status: 'Illustrative example · templates in development',
     output: 'Audience segments, draft ads, and a measurement plan.',
     boundary: 'Publishing, outreach, and ad spend need separate approval and configured integrations.' },
   { id: 'brand', label: 'Branding & creative work', title: 'Give an idea its identity.',
     objective: 'Create a brand for a new product.', copy: 'Define what makes the brand distinct and how it should speak, look, and launch.',
-    media: 'objectives', status: 'Illustrative example',
+    media: 'branding', status: 'Illustrative example',
     output: 'A brand brief, website copy, and launch plan.' },
   { id: 'investigate', label: 'Research & analytics', title: 'Turn evidence into a decision.',
     objective: 'Find where new users abandon onboarding.', copy: 'Compare evidence, test explanations, and turn findings into recommendations.',
-    media: 'conversation', status: 'Conversation workspace available · illustrative example',
+    media: 'research', status: 'Research workflow example',
     output: 'A research brief with sources, findings, and next steps.',
     boundary: 'Requires authorized sources and tools. Findings need review.' },
   { id: 'operations', label: 'Business operations', title: 'Keep operational work moving.',
     objective: 'Prepare the weekly operating review.', copy: 'Bring sales figures, customer updates, and open tasks together using approved tools.',
-    media: 'companies', status: 'Company workspace available',
+    media: 'operations', status: 'Tasks and schedules workspace available',
     output: 'Reports, drafted communications, and a review queue.',
     boundary: 'Integrations need configured permissions.' },
   { id: 'automation', label: 'Computer & workflow automation', title: 'Put routine work on a schedule.',
@@ -102,12 +102,12 @@ type DemoStep = {
 };
 
 export const workflowViews: readonly DemoStep[] = [
-  { id: 'define', label: 'Define', detail: 'Set the goal, scope, and acceptance criteria.', context: 'The objective brings the app, brand, and launch into one brief.', media: 'journey-define' },
-  { id: 'plan', label: 'Plan', detail: 'Identify dependencies and plan the work.', context: 'The engineering plan gives the launch team a timeline to work from.', media: 'journey-plan' },
-  { id: 'assemble', label: 'Coordinate', detail: 'Assign research, engineering, design, and marketing.', context: 'Each specialist owns a part of the same objective.', media: 'journey-assemble' },
-  { id: 'build', label: 'Execute', detail: 'Build the app and draft brand and campaign assets.', context: 'Specialists work with the tools and environments you’ve approved.', media: 'journey-build' },
-  { id: 'validate', label: 'Validate', detail: 'Review test evidence and approve release.', context: 'Approval gates keep sensitive actions under human oversight.', media: 'journey-validate' },
-  { id: 'deliver', label: 'Deliver', detail: 'Review the launch package and retain key decisions.', context: 'Approved context can carry forward into the next objective.', media: 'journey-deliver' },
+  { id: 'define', label: 'Define', detail: 'Set the goal, scope, and acceptance criteria.', context: 'The intake form records the outcome, success metric, deadline, and budget.', media: 'journey-define' },
+  { id: 'plan', label: 'Plan', detail: 'Identify dependencies and plan the work.', context: 'The strategy view lists proposed work and its current execution state.', media: 'journey-plan' },
+  { id: 'assemble', label: 'Coordinate', detail: 'Assign research, engineering, design, and marketing.', context: 'The Workforce view shows the task queue and specialist matches.', media: 'journey-assemble' },
+  { id: 'build', label: 'Execute', detail: 'Build the app and draft brand and campaign assets.', context: 'The engineering view shows delivery state and preview status from a separate test run.', media: 'journey-build' },
+  { id: 'validate', label: 'Validate', detail: 'Review test evidence and approve release.', context: 'This verification task is awaiting assignment. Review and approval are separate steps.', media: 'journey-validate' },
+  { id: 'deliver', label: 'Deliver', detail: 'Review the launch package and retain key decisions.', context: 'The artifact browser shows a launch package draft ready to inspect.', media: 'journey-deliver' },
 ];
 
 export const plans = [

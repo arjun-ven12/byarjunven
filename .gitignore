@@ -6,3 +6,4 @@ dist/
 .dev.vars*
 !.env.example
 !.dev.vars.example
+/assets/athena-os/originals/

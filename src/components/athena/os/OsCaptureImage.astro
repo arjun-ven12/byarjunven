@@ -1,0 +1,14 @@
+---
+import type { ImageCapture } from '../../../lib/athena-os-media';
+
+interface Props {
+  asset: ImageCapture;
+  alt: string;
+  sizes: string;
+}
+const { asset, alt, sizes } = Astro.props;
+---
+<picture>
+  {asset.mobile && <source media="(max-width: 640px)" srcset={asset.mobile.srcset ?? asset.mobile.src} {sizes} width={asset.mobile.width} height={asset.mobile.height} />}
+  <img src={asset.src} srcset={asset.srcset} {sizes} {alt} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
+</picture>

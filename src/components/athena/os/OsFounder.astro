@@ -1,10 +1,10 @@
 ---
-import { achievements, portraits } from '../../../lib/site';
+import { achievements } from '../../../lib/site';
 import { osCopy } from '../../../lib/athena-os';
 import { osFounderPortrait } from '../../../lib/athena-os-media';
 
 const { founder } = osCopy;
-const portrait = portraits.about ?? portraits.hero ?? osFounderPortrait;
+const portrait = osFounderPortrait;
 const founderMetrics = [
   { value: '16+', detail: 'Digital products built' },
   { ...achievements[0], detail: 'Paid Android downloads' },
@@ -14,7 +14,7 @@ const founderMetrics = [
 <section id="founder" class="ao-section ao-founder" aria-labelledby="ao-founder-title">
   <div class="ao-wrap ao-founder-grid">
     <figure class="ao-founder-profile" data-ao-reveal>
-      <img src={portrait.src} alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
+      <img src={portrait.src} srcset={portrait.srcset} sizes="(max-width: 480px) 90vw, (max-width: 760px) 400px, (max-width: 1400px) 39vw, 535px" alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
       <figcaption class="ao-founder-byline">
         <strong>{founder.name}</strong>
         <span>{founder.role}</span>

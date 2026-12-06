@@ -10,8 +10,8 @@ const { capture } = Astro.props;
   <div class="android-frame">
     <div class="android-display">
       {capture?.kind === 'image' ? (
-        <a href={capture.src} aria-label="Open full Android capture">
-          <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
+        <a href={capture.full ?? capture.src} aria-label="Open full Android Workforce capture">
+          <img src={capture.src} srcset={capture.srcset} sizes="(max-width: 320px) 214px, (max-width: 680px) 244px, (max-width: 1350px) 20vw, 258px" alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
         </a>
       ) : capture?.kind === 'video' ? (
         <video src={capture.src} poster={capture.poster} aria-label={capture.alt} width={capture.width} height={capture.height} controls playsinline preload="none">
@@ -47,10 +47,10 @@ const { capture } = Astro.props;
   }
   .android-display {
     display: grid;
-    aspect-ratio: 9 / 19.5;
+    aspect-ratio: 1440 / 2993;
     overflow: hidden;
     border-radius: 24px;
-    background: var(--ao-navy);
+    background: #0b0c10;
   }
   .android-display :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
   .android-display a { display: block; min-height: 0; }

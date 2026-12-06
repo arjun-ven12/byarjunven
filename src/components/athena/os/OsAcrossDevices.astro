@@ -20,9 +20,9 @@ const steps = [
 
     <div class="devices" data-ao-reveal="devices">
       <div class="desktop">
-        <OsMedia mediaKey="objectives" />
+        <OsMedia mediaKey="command" sizes="(max-width: 680px) 90vw, (max-width: 1400px) 73vw, 1030px" />
       </div>
-      <div class="phone" data-pending={osAndroid.primary ? undefined : ''}>
+      <div class="phone">
         <AndroidFrame capture={osAndroid.primary} />
       </div>
     </div>
@@ -43,19 +43,18 @@ const steps = [
   .ao-heading { max-width: 860px; }
   .devices {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(155px, 17vw, 230px);
+    grid-template-columns: minmax(0, 1fr) clamp(170px, 20vw, 275px);
     align-items: end;
     padding-inline-end: clamp(0px, 3vw, 38px);
-    perspective: 1700px;
+    column-gap: 4px;
   }
-  .desktop { min-width: 0; transform: rotateY(2deg); transform-origin: left center; }
+  .desktop { min-width: 0; }
   .phone {
     position: relative;
     z-index: 1;
-    margin-left: clamp(-38px, -3vw, -22px);
-    margin-bottom: -10px;
-    max-width: 246px;
-    transform: translateY(3%) rotate(2deg);
+    margin-left: clamp(-38px, -3vw, -16px);
+    margin-bottom: clamp(-25px, -1.7vw, -10px);
+    max-width: 270px;
   }
   .continuity {
     display: grid;
@@ -81,15 +80,13 @@ const steps = [
   .continuity strong { font-size: .97rem; }
   .continuity p { margin-top: 3px; color: var(--ao-muted); font-size: .89rem; line-height: 1.5; }
 
-  @media (max-width: 780px) {
-    .devices { grid-template-columns: minmax(0, 1fr) 155px; padding: 0; }
+  @media (max-width: 860px) {
+    .devices { padding: 0; }
     .continuity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
   }
-  @media (max-width: 580px) {
-    .devices { grid-template-columns: minmax(0, 1fr); gap: 27px; perspective: none; }
-    .desktop { transform: none; }
-    .phone { grid-row: 1; width: min(72%, 247px); margin: 0; justify-self: center; transform: none; }
-    .phone[data-pending] { grid-row: auto; width: min(50%, 162px); }
+  @media (max-width: 680px) {
+    .devices { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .phone { width: min(77%, 252px); margin: 0; justify-self: center; }
     .continuity { margin-top: 32px; }
     .continuity li { gap: 7px; }
   }

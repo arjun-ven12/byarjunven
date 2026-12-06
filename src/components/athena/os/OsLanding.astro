@@ -8,6 +8,8 @@ import OsPrivacy from './OsPrivacy.astro';
 import OsFounder from './OsFounder.astro';
 import OsDemo from './OsDemo.astro';
 import OsAcrossDevices from './OsAcrossDevices.astro';
+import OsMedia from './OsMedia.astro';
+import { osMedia } from '../../../lib/athena-os-media';
 import OsPlanner from './OsPlanner.astro';
 import { athenaRoot, athenaSales } from '../../../lib/athena';
 import { site } from '../../../lib/site';
@@ -18,7 +20,7 @@ import '../../../styles/athena-os-business.css';
 const { hero, capabilities: possibilities, memory, agents, access } = osCopy;
 const [heroOpening, heroClosing] = hero.title.split(', ');
 ---
-<Base title={hero.title.slice(0, -1)} description={hero.description} variant="athena" image="/images/athena/os/command.webp">
+<Base title={hero.title.slice(0, -1)} description={hero.description} variant="athena" image={osMedia.command.asset.src}>
   <header class="ao-header" slot="header">
     <div class="ao-wrap ao-nav">
       <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
@@ -122,6 +124,9 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
             <p>Permissions and resource limits govern work. Reviews can inform later assignments.</p>
           </div>
         </figure>
+        <div class="ao-workforce-detail" data-ao-reveal>
+          <OsMedia mediaKey="workforce" presentation="detail" sizes="(max-width: 1000px) 90vw, 950px" />
+        </div>
       </div>
     </section>
 

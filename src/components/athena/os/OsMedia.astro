@@ -1,28 +1,26 @@
 ---
+import OsCaptureImage from './OsCaptureImage.astro';
 import MacWindow from '../minimalist/MacWindow.astro';
 import { osMedia, type OsMediaKey, type CaptureSlot } from '../../../lib/athena-os-media';
 
 interface Props {
   mediaKey: OsMediaKey;
-  priority?: boolean;
+  sizes?: string;
   showCaption?: boolean;
   linkToImage?: boolean;
   presentation?: 'window' | 'detail';
 }
-const { mediaKey, priority = false, showCaption = true, linkToImage = true, presentation = 'window' } = Astro.props;
+const { mediaKey, sizes = '(max-width: 740px) 90vw, (max-width: 1420px) 60vw, 850px', showCaption = true, linkToImage = true, presentation = 'window' } = Astro.props;
 const ImageFrame = linkToImage ? 'a' : 'div';
 const slot: CaptureSlot = osMedia[mediaKey];
 const { title, alt, asset, ratio } = slot;
-const caption = slot.caption ?? 'Actual Athena OS interface · disconnected local capture';
+const caption = slot.caption ?? 'Athena OS interface capture';
 ---
 <figure class="ao-media" data-media-key={mediaKey}>
   <MacWindow {title} tone="dark" chrome={presentation === 'window'} class={presentation === 'detail' ? 'ao-media-detail' : undefined}>
     {asset?.kind === 'image' ? (
-      <ImageFrame class="am-capture-link" href={linkToImage ? asset.src : undefined} aria-label={linkToImage ? `Open full capture of ${title}` : undefined}>
-        <picture>
-          {asset.mobile && <source media="(max-width: 640px)" srcset={asset.mobile.src} width={asset.mobile.width} height={asset.mobile.height} />}
-          <img src={asset.src} {alt} width={asset.width} height={asset.height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
-        </picture>
+      <ImageFrame class="am-capture-link" href={linkToImage ? (asset.full ?? asset.src) : undefined} aria-label={linkToImage ? `Open full capture of ${title}` : undefined}>
+        <OsCaptureImage {asset} {alt} {sizes} />
       </ImageFrame>
     ) : asset?.kind === 'video' ? (
       <video src={asset.src} poster={asset.poster} width={asset.width} height={asset.height} aria-label={alt} controls preload="none" playsinline>
