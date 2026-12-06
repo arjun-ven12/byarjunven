@@ -1,5 +1,6 @@
 ---
 import MacWindow from '../minimalist/MacWindow.astro';
+import OsCaptureImage from './OsCaptureImage.astro';
 import OsMedia from './OsMedia.astro';
 import { osArchitecture, osCopy, workflowViews } from '../../../lib/athena-os';
 import { osMedia, type CaptureSlot } from '../../../lib/athena-os-media';
@@ -32,10 +33,9 @@ const firstStage = osMedia[workflowViews[0].media].title;
                   return (
                     <div class="ao-demo-shot" id={`journey-${id}`} data-ao-shot data-window-title={capture.title} hidden={index !== 0}>
                       {image ? (
-                        <picture>
-                          {image.mobile && <source media="(max-width: 640px)" srcset={image.mobile.src} width={image.mobile.width} height={image.mobile.height} />}
-                          <img src={image.src} alt={capture.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-                        </picture>
+                        <a class="am-capture-link" href={image.full ?? image.src} aria-label={`Open full capture of ${capture.title}`}>
+                          <OsCaptureImage asset={image} alt={capture.alt} sizes="(max-width: 740px) 80vw, (max-width: 1420px) 61vw, 875px" />
+                        </a>
                       ) : (
                         <p class="ao-media-placeholder">{capture.alt}</p>
                       )}

@@ -26,11 +26,11 @@ const { id, label, views } = Astro.props;
           <p class="ao-output"><strong>Possible output</strong> {view.output}</p>
           {view.boundary && <p class="ao-boundary">{view.boundary}</p>}
         </div>
-        <div class="ao-panel-window"><OsMedia mediaKey={view.media} showCaption={false} /></div>
+        <div class="ao-panel-window"><OsMedia mediaKey={view.media} showCaption={false} presentation={view.id === 'brand' ? 'detail' : 'window'} sizes={view.id === 'brand' ? '(max-width: 520px) 88vw, 450px' : undefined} /></div>
       </section>
     ))}
   </div>
-  <p class="ao-cap-evidence">Actual Athena OS interfaces · disconnected local captures</p>
+  <p class="ao-cap-evidence">Athena OS interfaces · Example objectives are illustrative</p>
 </div>
 <script>
   import '../../../lib/athena-inspect';
