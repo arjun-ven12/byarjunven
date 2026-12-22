@@ -1,0 +1,79 @@
+---
+import Capture from './Capture.astro';
+import ValidationChart from './ValidationChart.astro';
+const stages = [
+  { name: 'Discover', title: 'Start with a testable hypothesis.', detail: 'Rank a sample universe and record the signal, the market conditions and what would make you abandon the idea.', metric: 'Evidence to collect', value: 'Trend · volume · volatility', href: '#strategy', media: 'scan' },
+  { name: 'Develop', title: 'Give the idea precise rules.', detail: 'Define signals, exits and sizing. Save a version so you can reproduce the experiment after the rules change.', metric: 'Example rule', value: '12 / 32 session averages', href: '#strategy', media: 'strategy' },
+  { name: 'Validate', title: 'Compare against a reference.', detail: 'Run a replay with declared fees and evaluate the full path, including the worst drawdown.', metric: 'Example baseline', value: 'Buy and hold', href: '#validation' },
+  { name: 'Stress-test', title: 'Explore a range of outcomes.', detail: 'Rerun the scenario under greater costs or different return sequences to see how much the conclusion depends on the assumptions.', metric: 'Website simulation', value: '200 resampled paths', href: '#stress' },
+  { name: 'Allocate', title: 'Consider the rest of the portfolio.', detail: 'Compare proposed exposure with existing holdings and check the risk budget before preparing a paper order.', metric: 'Example exposure cap', value: '35% of sample equity', href: '#risk' },
+  { name: 'Execute & monitor', title: 'Review before anything moves.', detail: 'Inspect the paper proposal, record a decision and compare resulting exposure against the plan. Live trading is disabled.', metric: 'Execution mode', value: 'Paper only', href: '#execution', media: 'risk' },
+] as const;
+---
+<section class="qt-section qt-workflow" id="workflow" aria-labelledby="qt-workflow-title">
+  <div class="qt-wrap" id="platform">
+    <header class="qt-section-head"><h2 id="qt-workflow-title">From an idea to a systematic strategy.</h2></header>
+    <div class="qt-workbench" data-workbench>
+      <div class="qt-step-controls" role="group" aria-label="Workflow stage" hidden>
+        {stages.map((stage,index)=><button type="button" aria-pressed={index===0} aria-controls={`qt-step-${index}`}>{stage.name}</button>)}
+      </div>
+      {stages.map((stage,index)=>(
+        <article class="qt-work-step" id={`qt-step-${index}`}>
+          <div>
+            <p class="qt-label">{stage.name}</p><h3>{stage.title}</h3><p>{stage.detail}</p>
+            <dl><dt>{stage.metric}</dt><dd>{stage.value}</dd></dl>
+            <a class="qt-link" href={stage.href}>Explore this stage <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="qt-work-diagram">
+            {'media' in stage ? <><Capture name={stage.media} /><p class="qt-caption">Product capture · demo data</p></> :
+              stage.name === 'Allocate' ? <div class="qt-allocation-example"><strong>Illustrative exposure</strong><span>18% current → 30% proposed</span><span>35% cap</span></div> :
+              <ValidationChart kind={stage.name === 'Validate' ? 'backtest' : 'monte-carlo'} />}
+          </div>
+        </article>
+      ))}
+      <div class="qt-work-foot" hidden>
+        <progress max={stages.length} value="1" aria-label="Workflow progress"></progress>
+        <span data-step-count>1 / {stages.length}</span>
+        <button data-play type="button">Play walkthrough</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const workflow = document.querySelector<HTMLElement>('[data-workbench]')!;
+  const tabs = Array.from(workflow.querySelectorAll<HTMLButtonElement>('.qt-step-controls button'));
+  const panels = workflow.querySelectorAll('article');
+  const progress = workflow.querySelector('progress')!;
+  const counter = workflow.querySelector('[data-step-count]')!;
+  const play = workflow.querySelector<HTMLButtonElement>('[data-play]')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer: number | undefined;
+  let active = 0;
+  let visible = false;
+  let playing = !motion.matches;
+  function show(index: number) {
+    active = index;
+    panels.forEach((panel, i) => panel.hidden = i !== active);
+    tabs.forEach((button,i) => button.setAttribute('aria-pressed', String(i===active)));
+    progress.value = index + 1;
+    counter.textContent = (index + 1) + ' / ' + tabs.length;
+  }
+  function sync() {
+    clearInterval(timer);
+    play.textContent = playing ? 'Pause walkthrough' : 'Play walkthrough';
+    if (playing && visible) timer = window.setInterval(() => show((active+1)%tabs.length), 6500);
+  }
+  tabs.forEach((tab,i) => tab.addEventListener('click', () => {playing=false; show(i); sync();}));
+  workflow.addEventListener('focusin', event => {
+    if (event.target !== play) {
+      playing = false;
+      sync();
+    }
+  });
+  play.addEventListener('click', () => {playing=!playing; sync();});
+  motion.addEventListener('change', () => {if(motion.matches) {playing=false; sync();}});
+  new IntersectionObserver(([entry]) => {visible=entry.isIntersecting; sync();}, {threshold:.15}).observe(workflow);
+  show(0);
+  workflow.querySelector<HTMLElement>('.qt-step-controls')!.hidden = false;
+  workflow.querySelector<HTMLElement>('.qt-work-foot')!.hidden = false;
+</script>

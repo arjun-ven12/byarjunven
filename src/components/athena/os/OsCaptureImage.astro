@@ -5,10 +5,11 @@ interface Props {
   asset: ImageCapture;
   alt: string;
   sizes: string;
+  priority?: boolean;
 }
-const { asset, alt, sizes } = Astro.props;
+const { asset, alt, sizes, priority = false } = Astro.props;
 ---
 <picture>
   {asset.mobile && <source media="(max-width: 640px)" srcset={asset.mobile.srcset ?? asset.mobile.src} {sizes} width={asset.mobile.width} height={asset.mobile.height} />}
-  <img src={asset.src} srcset={asset.srcset} {sizes} {alt} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
+  <img src={asset.src} srcset={asset.srcset} {sizes} {alt} width={asset.width} height={asset.height} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" />
 </picture>

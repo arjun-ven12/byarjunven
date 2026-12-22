@@ -1,24 +1,25 @@
 ---
+import { athenaBusiness, athenaDiscovery } from "../../../lib/athena";
 const examples = [
   {
     sector: 'Engineering & Construction',
-    title: 'Engineering systems, built around your work.',
-    detail: 'AI-powered CAD integrations, 2D/3D design workflows, engineering calculations, and technical software.',
+    title: 'Spend less time preparing technical work.',
+    detail: 'Turn project data into draft calculations, CAD schedules and engineering documents for your team to review.',
   },
   {
     sector: 'Finance & Investment',
-    title: 'Intelligence for complex decisions.',
-    detail: 'Private analytical environments, financial modeling, risk analysis, and specialized quantitative workflows.',
+    title: 'Make financial analysis faster.',
+    detail: 'Consolidate data, generate research and risk reports, and build specialist tools around your financial workflows.',
   },
   {
     sector: 'Business Operations',
-    title: 'Connect the business. Coordinate the work.',
-    detail: 'Integrated sales, marketing, CRM, administration, and operational automation.',
+    title: 'Free your team from repetitive work.',
+    detail: 'Connect your CRM, email and business tools to prepare reports, draft follow-ups, update records and route approvals.',
   },
   {
-    sector: 'Your Industry',
-    title: 'Built for what your business needs.',
-    detail: 'Custom applications, specialized AI capabilities, and intelligent systems tailored to your existing operations.',
+    sector: 'Private Enterprise AI',
+    title: 'Use AI with control over your data.',
+    detail: 'Scope private AI environments that let your employees search internal knowledge and automate sensitive processes with defined permissions.',
   },
 ];
 ---
@@ -26,8 +27,8 @@ const examples = [
   <div class="ao-wrap">
     <header class="ao-heading ao-business-heading" data-ao-reveal>
       <p class="ao-label">Athena / Business Solutions</p>
-      <h2 id="ao-business-title">Your business wasn’t built from a template. Your intelligence shouldn’t be either.</h2>
-      <p>Custom AI systems, software, and autonomous workflows engineered around your operations. Powered by Athena’s intelligence infrastructure.</p>
+      <h2 id="ao-business-title">Intelligence engineered around your business.</h2>
+      <p>Athena Business builds AI systems around the work your company already does. We connect your tools, automate repeatable tasks and build custom software so your team can spend more time delivering for customers.</p>
     </header>
 
     <div class="ao-business-examples" data-ao-reveal>
@@ -44,8 +45,8 @@ const examples = [
     </div>
 
     <div class="ao-business-close" data-ao-reveal>
-      <h3>Built around your business. Not the other way around.</h3>
-      <a class="ao-button ao-business-cta" href="#contact-sales">Discuss a Custom Solution <span aria-hidden="true">↓</span></a>
+      <h3>Find the work you could automate first.</h3>
+      <div class="ao-actions"><a class="ao-button ao-business-cta" href={athenaBusiness + "#assessment"}>Free opportunity assessment <span aria-hidden="true">↗</span></a><a class="ao-link" href={athenaDiscovery}>Book a discovery call <span aria-hidden="true">↗</span></a><a class="ao-link" href={athenaBusiness}>Explore Athena Business <span aria-hidden="true">↗</span></a></div>
     </div>
   </div>
 </section>

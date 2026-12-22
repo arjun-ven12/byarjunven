@@ -1,0 +1,41 @@
+---
+import { portfolioLink } from '../lib/product-links';
+import ProductNav from '../components/ProductNav.astro';
+import Base from './Base.astro';
+import { athenaBuildPath, athenaRoot, athenaBusiness } from '../lib/athena';
+import { osArchitecture, osPricing, osResearch } from '../lib/athena-os';
+import '../styles/athena-os.css';
+import '../styles/athena-os-resources.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const path = Astro.url.pathname;
+const onOverview = path === athenaBuildPath;
+const navigation = [
+  { href: onOverview ? '#capabilities' : athenaRoot + '#capabilities', label: 'Capabilities' },
+  { href: osResearch, label: 'Research' },
+  { href: onOverview ? '#privacy' : osArchitecture, label: 'Privacy' },
+  { href: athenaBusiness, label: 'Business' },
+];
+---
+<Base {...Astro.props} variant="athena">
+  <ProductNav slot="header" product="Athena OS" accessHref={osPricing} productHref={athenaRoot} links={navigation} />
+  <slot />
+  <footer class="ao-footer" slot="footer">
+    <div class="ao-wrap">
+      <a class="ao-brand" href={athenaRoot} aria-label="Athena OS overview">
+        <span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span>
+      </a>
+      <nav aria-label="Athena OS resources">
+        <a href={athenaRoot + '#faq'}>FAQ</a>
+        <a href={athenaRoot + '#contact'}>Contact</a>
+        <a href={portfolioLink('/privacy/')}>Website privacy</a>
+        <a href={portfolioLink('/#products')}>Arjun Ven</a>
+      </nav>
+    </div>
+  </footer>
+</Base>

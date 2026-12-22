@@ -1,0 +1,68 @@
+---
+import { athenaDiscovery, athenaSales } from '../../../lib/athena';
+import { site } from '../../../lib/site';
+---
+<section id="assessment" class="ao-section ab-assessment" aria-labelledby="assessment-title">
+  <div class="ao-wrap">
+    <header class="ao-heading">
+      <p class="ao-label">Free opportunity assessment</p>
+      <h2 id="assessment-title">How much time could you get back?</h2>
+      <p>Choose a task your team repeats every week. Enter the time it takes and your staff cost to estimate what automation could recover.</p>
+    </header>
+    <div class="ab-calculator">
+      <form id="opportunity-form">
+        <h3>Describe your workflow</h3>
+        <label for="process">What task takes up your team’s time?</label>
+        <input id="process" name="process" placeholder="e.g. Preparing engineering reports" maxlength="160" required />
+        <label for="tools">Software and tools involved</label>
+        <input id="tools" name="tools" placeholder="e.g. Excel, AutoCAD, internal portal" maxlength="200" />
+        <div class="ab-fields">
+          <div><label for="people">People involved</label><input id="people" name="people" type="number" value="5" min="1" max="10000" required /></div>
+          <div><label for="hours">Hours per person each week</label><input id="hours" name="hours" type="number" value="6" min="0.5" max="168" step="0.5" required /></div>
+          <div><label for="rate">Hourly labour cost (SGD)</label><input id="rate" name="rate" type="number" value="35" min="0" max="10000" step="1" required /></div>
+          <div><label for="share">Assumed time saved</label><select id="share" name="share"><option value="20">20% · conservative</option><option value="40" selected>40% · moderate</option><option value="60">60% · optimistic</option></select></div>
+        </div>
+        <button class="ao-button" type="submit">Calculate potential savings <span aria-hidden="true">→</span></button>
+        <p class="ab-note">Your inputs stay in your browser until you choose to share your report.</p>
+      </form>
+      <div class="ab-result" id="opportunity-result" aria-live="polite">
+        <p class="ao-label">Your opportunity report</p>
+        <h3>Estimate your potential</h3>
+        <p>Complete the assessment to see the time and labour capacity your team could recover.</p>
+        <div class="ab-result-metrics">
+          <div><strong id="hours-result">—</strong><span>Hours recovered per week</span></div>
+          <div><strong id="year-result">—</strong><span>Annual value of time recovered</span></div>
+        </div>
+        <p id="result-detail">Based on your inputs and selected time reduction.</p>
+        <p class="ab-note">Illustrative estimate using 52 weeks per year. Capacity value is not necessarily cash savings and excludes implementation and operating costs.</p>
+        <div class="ao-actions">
+          <a class="ao-button" href={athenaDiscovery}>Book a discovery call <span aria-hidden="true">↗</span></a>
+          <a id="report-email" class="ao-link" href={athenaSales} data-email={site.email}>Share by email <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#opportunity-form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const people = Number(values.get('people'));
+      const hours = Number(values.get('hours'));
+      const rate = Number(values.get('rate'));
+      const share = Number(values.get('share'));
+      const weekly = people * hours * share / 100;
+      const annual = weekly * 52 * rate;
+      const number = new Intl.NumberFormat('en-SG', { maximumFractionDigits: 1 });
+      const currency = new Intl.NumberFormat('en-SG', { style: 'currency', currency: 'SGD', currencyDisplay: 'code', maximumFractionDigits: 0 });
+      document.querySelector('#hours-result')!.textContent = number.format(weekly) + 'h';
+      document.querySelector('#year-result')!.textContent = currency.format(annual);
+      document.querySelector('#result-detail')!.textContent = `At ${share}% time reduction, your team could recover approximately ${number.format(weekly * 52)} hours per year from this workflow.`;
+      const email = document.querySelector<HTMLAnchorElement>('#report-email')!;
+      const report = [`Workflow: ${values.get('process')}`, `Tools: ${values.get('tools') || 'Not provided'}`, `People: ${people}`, `Hours per person weekly: ${hours}`, `Hourly labour cost: SGD ${rate}`, `Assumed time reduction: ${share}%`, `Estimated weekly hours recovered: ${number.format(weekly)}`, `Estimated annual labour-capacity value: ${currency.format(annual)}`, '', 'I would like to discuss this opportunity with Athena Business.'].join('\n');
+      email.href = `mailto:${email.dataset.email}?subject=${encodeURIComponent('Athena Business opportunity assessment')}&body=${encodeURIComponent(report)}`;
+    });
+  }
+</script>

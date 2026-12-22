@@ -33,3 +33,36 @@ const views = [
 <script>
   import '../../lib/athena-inspect';
 </script>
+
+<style>
+  .at-lab-gallery {
+    --capture-ink: var(--ao-paper, #f4f7f7);
+    --capture-muted: var(--ao-dim, #adbdc7);
+    --capture-accent: var(--ao-mint, #8bd6c4);
+    --capture-line: var(--ao-dark-line, #324653);
+    background: var(--ao-navy, #101e2a);
+    color: var(--capture-ink);
+    border: 1px solid var(--capture-line);
+    border-radius: 12px;
+  }
+  .at-lab-gallery :focus-visible { outline: 2px solid var(--capture-accent); outline-offset: -3px; }
+  .at-lab-gallery .at-label { color: var(--capture-accent); font-size: .8rem; font-weight: 750; }
+  .at-gallery-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-inline: 13px; gap: 0 13px; border-bottom: 1px solid var(--capture-line); }
+  .at-gallery-top > span { padding-block: 8px; }
+  .at-gallery-top ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .at-gallery-top a { display: flex; align-items: center; min-height: 46px; padding: 8px clamp(8px, 1.3vw, 14px); color: var(--capture-muted); text-decoration: none; font-size: .82rem; font-weight: 750; border-bottom: 2px solid transparent; }
+  .at-gallery-top a:is(:hover, [aria-selected="true"]) { border-color: var(--capture-accent); color: var(--capture-ink); background: var(--ao-elevated, #192a36); }
+  .at-lab-view { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 14px clamp(16px, 4vw, 60px); padding: clamp(12px, 2.8vw, 36px); }
+  .at-lab-view + .at-lab-view { border-top: 1px solid var(--capture-line); }
+  .at-lab-view[role="tabpanel"] { border-top: 0; }
+  .at-lab-image { display: block; background: #0d141b; border: 1px solid var(--capture-line); border-radius: 6px; overflow: hidden; }
+  .at-lab-image img { display: block; width: 100%; height: auto; }
+  .at-lab-graph .at-lab-image { max-width: 650px; }
+  .at-lab-equation .at-lab-image { max-width: 370px; }
+  .at-lab-view figcaption h3 { font-size: clamp(1.4rem, 3vw, 2.8rem); margin-block: 8px; text-wrap: pretty; }
+  .at-lab-view figcaption p { color: var(--capture-muted); font-size: .93rem; }
+  .at-lab-view figcaption .at-label { color: var(--capture-accent); }
+  @media (max-width: 740px) {
+    .at-lab-view { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

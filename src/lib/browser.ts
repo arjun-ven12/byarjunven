@@ -106,6 +106,18 @@ document.addEventListener('click', (event) => {
 });
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-newsletter]')) {
+  const paused = form.parentElement?.querySelector<HTMLElement>('[data-letters-paused]');
+  if (paused) {
+    fetch('/api/letters/status', { signal: AbortSignal.timeout(4000) })
+      .then(async response => {
+        if (!response.ok || (await response.json()).configured !== false) return;
+        form.style.display = 'none';
+        paused.hidden = false;
+        const signoff = form.parentElement?.querySelector<HTMLElement>('.signoff');
+        if (signoff) signoff.hidden = true;
+      })
+      .catch(() => { /* Preserve the regular submission path if this check fails. */ });
+  }
   const status = form.querySelector<HTMLElement>('.form-status');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (!status || !button) continue;

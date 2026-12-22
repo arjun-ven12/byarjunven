@@ -244,19 +244,22 @@
 :root[data-palette="editorial-white"] {
   --white: #ffffff;
   --ivory: #f6f2ec;
-  --paper: #faf9f6;
-  --wash: #efeae3;
-  --writing-bg: #e9eff4;
+  --paper: #f3eee5;
+  --wash: #ebe3d7;
+  --writing-bg: var(--paper);
   --surface: var(--wash);
-  --neutral-rule: #dfd9d1;
+  --neutral-rule: #cfc0b0;
+  --slate-ink: #37566c;
   --line: var(--neutral-rule);
   --line-strong: #c9c1b7;
 
-  --achievements-bg: var(--white);
-  --products-bg: var(--ivory);
-  --case-studies-bg: var(--white);
-  --collaboration-bg: var(--ivory);
-  --testimonials-bg: var(--white);
+  --achievements-bg: var(--paper);
+  --products-bg: var(--paper);
+  --case-studies-bg: var(--paper);
+  --collaboration-bg: var(--paper);
+  --testimonials-bg: var(--paper);
+  --research-bg: var(--paper);
+  --philosophy-bg: var(--paper);
   --footer-bg: var(--paper);
 
   --link-ink: var(--slate-ink);
@@ -265,7 +268,7 @@
   --dock-current: var(--navy-hover);
   --technical-rule: var(--line);
   --technical-divider: var(--line-strong);
-  --technical-workflow: var(--ivory);
+  --technical-workflow: var(--wash);
   --technical-panel: var(--paper);
   --newsletter-ink: var(--ivory);
   --newsletter-cta-fill: var(--ivory);

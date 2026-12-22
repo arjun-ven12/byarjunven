@@ -74,11 +74,6 @@ export const osMedia = {
       mobile: responsive('campaign-focus', 470, 614, [360]), full: captureUrl('campaign-full', 1920),
     },
   },
-  branding: {
-    title: 'Brand package setup · Android',
-    alt: 'Android Business and Campaigns form with the Brand Package option selected',
-    asset: { kind: 'image', ...responsive('branding', 850, 925, [420]), full: captureUrl('branding-full', 900) },
-  },
   research: {
     title: 'Research workflows',
     alt: 'Workflow runs for research and evidence gathering, with work awaiting assignment',
@@ -97,6 +92,7 @@ export const osMedia = {
   },
   automation: {
     title: 'Demonstration Studio',
+    caption: 'Raw input is blocked. Generated commands require review before activation.',
     alt: 'Automation preview showing a semantic recording timeline and review requirements for generated commands',
     asset: {
       kind: 'image', ...responsive('automation', 1120, 545, [480]),

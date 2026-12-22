@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 interface Props { product: Product; }
 const { product } = Astro.props;
-const showQuantLanding = product.slug === 'quants-trade' && import.meta.env.QUANTS_TRADE_REDESIGN === 'true';
+const showQuantLanding = product.slug === 'quants-trade';
 const isAthena = product.slug === 'athena';
 const sales = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' business inquiry')}`;
 const askAccess = `mailto:${site.email}?subject=${encodeURIComponent(product.name + ' access inquiry')}`;

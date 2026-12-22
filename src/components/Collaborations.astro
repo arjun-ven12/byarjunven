@@ -1,5 +1,5 @@
 ---
-import { appCaseStudy, originalPortfolio } from '../lib/site';
+import { appCaseStudy } from '../lib/site';
 
 interface Collaborator {
   name: string;
@@ -31,11 +31,11 @@ const collaborators: Collaborator[] = [
   <div class="frame section-pad collaboration-layout">
     <div class="collaboration-intro">
       <h2 id="collaborations-title">Collaborations</h2>
-      <p>Creators and professionals I worked with through DisplayZen.</p>
+      <p>Creators and professionals I’ve worked with.</p>
     </div>
     <a class="collaboration-proof" href={appCaseStudy + '#results'}>
       <strong>15+</strong>
-      <span>Creator collaborations reported by DisplayZen <small>Android app case study <span aria-hidden="true">↗</span></small></span>
+      <span>Creator collaborations <small>Android app case study <span aria-hidden="true">↗</span></small></span>
     </a>
     <ul class="collaboration-list" role="list">
       {collaborators.map(person => (
@@ -50,6 +50,5 @@ const collaborators: Collaborator[] = [
         </li>
       ))}
     </ul>
-    <a class="text-link collaboration-archive" href={originalPortfolio + '#experience'}>Original collaborator roster <span aria-hidden="true">↗</span></a>
   </div>
 </section>

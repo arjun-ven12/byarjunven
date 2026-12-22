@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import RelatedWork from '../../components/RelatedWork.astro';
 import WritingList from '../../components/WritingList.astro';
+import { osFounderPortrait as portrait } from '../../lib/athena-os-media';
 import { getWriting, readTime, formatDate, type Essay } from '../../lib/writing';
 
 export async function getStaticPaths() {
@@ -21,23 +22,51 @@ interface Props { essay: Essay; related: Essay[]; }
 const { essay, related } = Astro.props;
 const { Content } = await render(essay);
 const { title, published, description } = essay.data;
+const openingIsSummary = Boolean(description && essay.body?.trimStart().startsWith(`*${description}*
+
+`));
 ---
 <Base {title} {description} article={published ? { published: published.toISOString() } : undefined}>
-  <article class="frame" data-reader>
-    <progress class="reading-progress" aria-label="Reading progress" max="100" value="0" hidden></progress>
-    <header class="page-heading article-heading">
-      <a href="/writing/" class="text-link"><span aria-hidden="true">←</span> Writing</a>
-      <h1>{title}</h1>
-      {description && <p>{description}</p>}
-      <p class="entry-meta">
-        <span>Arjun Ven</span>
-        {published && <time datetime={published.toISOString()}>{formatDate(published)}</time>}
-        <span>{readTime(essay.body ?? '')} min read</span>
-      </p>
-    </header>
-    <div class="article-body"><Content /></div>
-    <RelatedWork references={essay.data.related} label="Related to this essay" exclude={`essay:${essay.id}`} />
-  </article>
+  <div class="essay-shell">
+    <article class="frame essay-reader" data-reader>
+      <progress class="reading-progress" aria-label="Reading progress" max="100" value="0" hidden></progress>
+      <aside class="essay-sidebar" aria-label="About the author and newsletter">
+        <div class="essay-sidebar-inner">
+          <section class="essay-subscribe">
+            <h2>Letters from Arjun</h2>
+            <p>Weekly essays on human nature and the possibilities of science and technology.</p>
+            <a class="essay-subscribe-link" href="/letters/">Subscribe for free <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="essay-author">
+            <img src={portrait.src} srcset={portrait.srcset} sizes="64px" width="64" height="80" alt="Arjun Ven" />
+            <div><h2>Hi, I’m Arjun.</h2><p>Writer &amp; founder</p></div>
+          </section>
+          <p class="essay-author-note">I write about the questions we ask, the systems we build, and the possibilities of science and technology.</p>
+          <a class="text-link essay-sidebar-link" href="/#about">About Arjun <span aria-hidden="true">↗</span></a>
+          <a class="text-link essay-sidebar-link" href="/writing/">Explore all essays <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+      <div class="essay-column">
+        <header class="article-heading essay-heading">
+          <a href="/#writing" class="text-link"><span aria-hidden="true">←</span> All essays</a>
+          <h1>{title}</h1>
+          <p class="entry-meta">
+            <span>Arjun Ven</span>
+            {published && <time datetime={published.toISOString()}>{formatDate(published)}</time>}
+            <span>{readTime(essay.body ?? '')} min read</span>
+          </p>
+        </header>
+        {description && (
+          <section class="essay-snapshot" aria-label="Essay summary">
+            <p class="essay-snapshot-label">In this essay</p>
+            <p>{openingIsSummary ? <em>{description}</em> : description}</p>
+          </section>
+        )}
+        <div class:list={['article-body essay-paper', { 'opening-in-summary': openingIsSummary }]}><Content /></div>
+        <div class="essay-related"><RelatedWork references={essay.data.related} label="Related to this essay" exclude={`essay:${essay.id}`} /></div>
+      </div>
+    </article>
+  </div>
   {related.length > 0 && (
     <section class="frame related" aria-labelledby="related-title">
       <h2 id="related-title">Related essays</h2>
@@ -46,3 +75,87 @@ const { title, published, description } = essay.data;
   )}
   <Newsletter source="article" />
 </Base>
+
+<style>
+  .essay-shell {
+    --essay-dark: #17232c;
+    --essay-light: #edf5f7;
+    --essay-blue: #cae3eb;
+    background: var(--essay-dark);
+    color: #f5f1ea;
+    font-family: var(--sans);
+  }
+  .essay-reader {
+    display: grid;
+    grid-template-columns: minmax(220px, .92fr) minmax(0, 2.15fr);
+    gap: clamp(32px, 5vw, 78px);
+    align-items: start;
+    max-width: 1390px;
+    padding-block: clamp(44px, 6vw, 84px);
+  }
+  .essay-sidebar { min-width: 0; }
+  .essay-sidebar-inner {
+    position: sticky;
+    top: calc(var(--nav-scroll-offset, 72px) + 28px);
+  }
+  .essay-sidebar { align-self: stretch; }
+  .essay-subscribe {
+    background: var(--essay-blue);
+    color: #17232c;
+    border-radius: 9px;
+    padding: clamp(18px, 2vw, 30px);
+    margin-bottom: 32px;
+  }
+  .essay-subscribe h2 { font: 750 1.55rem/1.18 var(--sans); letter-spacing: -.045em; margin: 0 0 12px; }
+  .essay-subscribe p { font-size: .97rem; line-height: 1.65; }
+  .essay-subscribe-link {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #172d40; color: #fff7ed; border-radius: 6px;
+    padding: 12px 14px; font-size: .9rem; font-weight: 740;
+    text-decoration: none; margin-top: 20px;
+  }
+  .essay-author {
+    border-top: 1px solid #70909d70;
+    padding-top: 22px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .essay-author img { width: 64px; height: 64px; object-fit: cover; object-position: center 30%; border-radius: 8px; }
+  .essay-author h2 { font: 750 1.22rem/1.3 var(--sans); letter-spacing: -.032em; }
+  .essay-author p, .essay-author-note { font-size: .9rem; color: #c9d6df; line-height: 1.65; }
+  .essay-author-note { margin-top: 18px; }
+  .essay-sidebar-link { color: #c6ddea; display: flex; width: fit-content; margin-top: 8px; }
+  .essay-column { min-width: 0; }
+  .essay-heading { width: 100%; max-width: none; padding: 0 0 24px; }
+  .essay-heading > .text-link { color: #c6ddea; margin-bottom: 18px; }
+  .essay-heading h1 {
+    max-width: 25ch; color: #fff7ed; margin: 0;
+    font: 750 clamp(2.45rem, 4.65vw, 4.4rem)/1.1 var(--sans);
+    letter-spacing: -.055em; text-wrap: balance;
+  }
+  .essay-heading .entry-meta { font: 550 .88rem/1.5 var(--sans); color: #c6d1d8; gap: 8px 14px; margin-top: 18px; }
+  .essay-heading .entry-meta > span + :is(span, time), .essay-heading .entry-meta time + span { display: inline-flex; align-items: center; gap: 9px; }
+  .essay-heading .entry-meta > :not(:first-child)::before { content: '·'; color: #8fa8b7; }
+  .essay-snapshot { background: var(--essay-blue); color: #233a47; border-radius: 8px; padding: clamp(18px, 2.8vw, 30px); margin-bottom: 15px; }
+  .essay-snapshot .essay-snapshot-label { font: 800 .86rem/1.4 var(--sans); margin: 0 0 8px; letter-spacing: .035em; }
+  .essay-snapshot p:last-child { font: 500 clamp(1rem, 1.5vw, 1.22rem)/1.55 var(--sans); margin: 0; }
+  .essay-paper {
+    max-width: none; margin: 0; padding: clamp(22px, 4vw, 52px);
+    background: var(--essay-light); color: #1b2a34; border-radius: 8px;
+    font: 450 clamp(1rem, 1.4vw, 1.16rem)/1.8 var(--sans);
+  }
+  .essay-paper.opening-in-summary > :global(p:first-child) { display: none; }
+  .essay-paper :global(h2) { font: 800 clamp(1.58rem, 2.6vw, 2.4rem)/1.25 var(--sans); letter-spacing: -.045em; margin-block: 1.65em .65em; }
+  .essay-paper :global(h3) { font: 780 clamp(1.25rem, 2vw, 1.75rem)/1.35 var(--sans); margin-block: 1.5em .6em; }
+  .essay-paper > :global(p:first-child) { font-size: inherit; line-height: inherit; }
+  .essay-paper :global(p + p) { margin-top: 1em; }
+  .essay-paper :global(blockquote) { border-color: #38576a; }
+  .essay-related { color: #dbe7ec; }
+  .essay-related :global(a) { color: #c6ddea; }
+  @media (max-width: 800px) {
+    .essay-reader { grid-template-columns: minmax(0,1fr); gap: 30px; padding-top: 36px; }
+    .essay-column { grid-row: 1; }
+    .essay-sidebar-inner { position: static; }
+    .essay-subscribe { margin-bottom: 22px; }
+    .essay-heading h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+  }
+</style>

@@ -1,14 +1,70 @@
 ---
+import { athenaBusiness } from '../../../lib/athena';
 import { plans } from '../../../lib/athena-os';
+const comparison = [
+  ['Best fit', 'Individuals exploring AI', 'Professionals and builders', 'Organizations and teams'],
+  ['Example outcome', 'A structured project plan', 'A coordinated build, research or automation workflow', 'A custom system integrated into your operations'],
+  ['Capacity', 'Exact limits pending', 'Higher capacity planned. Limits pending', 'Sized for your workload'],
+  ['Integrations', 'Foundational tools planned', 'Advanced integrations planned', 'Custom integrations and private infrastructure'],
+  ['Cost and access', 'Free plan proposed. Enquire for timing', 'Price and launch date pending', 'Custom quote available by enquiry'],
+];
+interface Props { enquiryOnly?: boolean; }
+const { enquiryOnly = false } = Astro.props;
 ---
-<div class="ao-pricing">
-  {plans.map(({ id, title, type, summary, description, cta, href, primary }) => (
+<div class:list={['ao-pricing', { 'ao-plan-guide': !enquiryOnly }]}>
+  {plans.map(({ id, title, type, description, summary, example, steps, cta, href, primary }) => (
     <article {id} data-ao-reveal class:list={['ao-plan', { 'ao-plan-pro': primary }]}>
       <p class="ao-caption">{type}</p>
       <h3>{title}</h3>
-      <p class="ao-plan-summary">{summary}</p>
-      <p>{description}</p>
-      <a class:list={['ao-button', { 'ao-button-outline': !primary }]} {href} aria-label={`${cta} · ${title}`} data-product-event="athena">{cta} <span aria-hidden="true">{href.startsWith("#") ? "↓" : "↗"}</span></a>
+      {enquiryOnly ? (
+        <p class="ao-plan-description">{description}</p>
+      ) : (
+        <>
+          <p class="ao-plan-fit">{summary}</p>
+          <div class="ao-plan-example">
+            <p class="ao-caption">Example project</p>
+            <h4>{example}</h4>
+            <ol role="list">
+              {steps.map((step, i) => <li><span aria-hidden="true">0{i + 1}</span>{step}</li>)}
+            </ol>
+          </div>
+        </>
+      )}
+      <a class:list={['ao-button', { 'ao-button-outline': !primary }]} {href} data-product-event="athena">
+        {cta} <span aria-hidden="true">↗</span>
+      </a>
     </article>
   ))}
 </div>
+<details class="comparison">
+  <summary>Compare capacity, integrations and access</summary>
+  <p>These examples illustrate intended uses. Individual plan features and limits may change before launch.</p>
+  <table>
+    <thead><tr><th scope="col">Plan guide</th>{plans.map(plan=><th scope="col">{plan.title}</th>)}</tr></thead>
+    <tbody>{comparison.map(([title,...values])=><tr>
+      <th scope="row">{title}</th>
+      {values.map((value,i)=><td data-plan={plans[i].title}>{value}</td>)}
+    </tr>)}</tbody>
+  </table>
+</details>
+<style>
+  .comparison { margin-top:28px; border-block:1px solid var(--ao-line); }
+  summary { cursor:pointer; padding:20px 0; font-weight:730; color:var(--ao-dark-teal); }
+  .comparison p { margin-bottom:18px; color:var(--ao-muted); }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; font-size:.95rem; line-height:1.5; }
+  th,td { padding:16px 12px; vertical-align:top; border-top:1px solid var(--ao-line); }
+  thead th { background:var(--ao-air); }
+  @media(max-width:740px){
+    table,tbody,tr,th,td { display:block; }
+    thead { display:none; }
+    th { background:var(--ao-air); }
+    td { padding:10px 0; display:grid; grid-template-columns:36% 1fr; gap:10px; border:none; }
+    td::before { content:attr(data-plan); font-weight:680; }
+  }
+</style>
+{!enquiryOnly && (
+  <div class="ao-pricing-links">
+    <a class="ao-link" href={athenaBusiness + "#packages"}>How business pricing works <span aria-hidden="true">↗</span></a>
+    <a class="ao-link" href={athenaBusiness}>Explore business solutions <span aria-hidden="true">↗</span></a>
+  </div>
+)}

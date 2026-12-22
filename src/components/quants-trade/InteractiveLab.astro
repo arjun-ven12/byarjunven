@@ -1,0 +1,200 @@
+---
+import ValidationChart from './ValidationChart.astro';
+---
+<section class="qt-section qt-lab" id="strategy" aria-labelledby="qt-lab-title">
+  <div class="qt-wrap">
+    <header class="qt-section-head qt-split-head">
+      <div><p class="qt-label">Interactive Strategy Studio</p><h2 id="qt-lab-title">Every strategy begins with an idea.</h2></div>
+      <p>Choose a rule, set its parameters, then see how it would behave in a synthetic market. This website demo uses deterministic rules.</p>
+    </header>
+    <div class="qt-lab-studio">
+      <form id="qt-rules">
+        <h3>Compose a strategy</h3>
+        <label>Template <select name="model"><option value="trend">Moving-average trend</option><option value="pullback">Trend pullback</option></select></label>
+        <div class="qt-rule-inputs">
+          <label>Fast average <input name="fast" type="number" min="2" max="35" value="12" required /></label>
+          <label>Slow average <input name="slow" type="number" min="3" max="80" value="32" required /></label>
+          <label>Cost per side (bps) <input name="cost" type="number" min="0" max="100" value="10" required /></label>
+          <label>Risk budget (%) <input name="risk" type="number" min=".25" max="5" step=".25" value="1" required /></label>
+        </div>
+        <button class="qt-button" type="submit">Build strategy and run replay</button>
+        <p role="status" data-rule-status></p>
+      </form>
+      <div class="qt-rule-result">
+        <h3>Strategy specification</h3>
+        <dl data-rule-preview>
+          <div><dt>Objective</dt><dd>Follow an established trend.</dd></div>
+          <div><dt>Entry and exit</dt><dd>Hold when the 12-session average is above the 32-session average. Exit when the condition fails.</dd></div>
+          <div><dt>Risk and sizing</dt><dd>A 1% budget with a hypothetical 5% stop implies a 20% allocation before costs. The replay uses full exposure when invested.</dd></div>
+          <div><dt>Execution and checks</dt><dd>Use the prior close signal. Review data, fills, and costs before any paper run.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to run the research demos.</p></noscript>
+  </div>
+</section>
+<section class="qt-section qt-validation" id="validation" aria-labelledby="qt-replay-title">
+  <div class="qt-wrap">
+    <header class="qt-section-head qt-split-head">
+      <div><p class="qt-label">Backtesting and quantitative research</p><h2 id="qt-replay-title">See what the rules would have done.</h2></div>
+      <p>Compare the strategy against buy and hold on the same synthetic prices. Change the rule or trading costs above to rerun the replay.</p>
+    </header>
+    <figure class="qt-plot">
+      <figcaption>Equity index · synthetic prices · starts at 100</figcaption>
+      <canvas data-replay-chart aria-hidden="true"></canvas>
+      <div class="qt-plot-key"><span>Strategy</span><span>Buy and hold</span></div>
+      <dl class="qt-results" data-replay-results aria-live="polite"></dl>
+    </figure>
+    <p class="qt-method">The replay assumes immediate fills after the prior close signal, a flat cost per side and full investment on holding days. Production research also supports portfolio tests, parameter sweeps and walk-forward windows.</p>
+    <details class="qt-validation-detail"><summary>Inspect walk-forward evaluation and cost sensitivity</summary>
+      <div>
+        <ValidationChart kind="walk-forward" />
+        <ValidationChart kind="sensitivity" />
+      </div>
+    </details>
+  </div>
+</section>
+<section class="qt-section qt-stress" id="stress" aria-labelledby="qt-stress-title">
+  <div class="qt-wrap">
+    <header class="qt-section-head qt-split-head">
+      <div><p class="qt-label">Monte Carlo</p><h2 id="qt-stress-title">What if the same returns came in a different order?</h2></div>
+      <p>Resample daily strategy returns with replacement across 200 paths. Adjust shock size to see how that changes the range of outcomes.</p>
+    </header>
+    <div class="qt-stress-layout">
+      <div class="qt-stress-controls">
+        <label>Return multiplier <output data-stress-value>1.0×</output><input type="range" min="0.5" max="2" step="0.1" value="1" data-volatility /></label>
+        <button type="button" data-resample class="qt-button">Resample paths</button>
+        <dl class="qt-results" data-stress-results aria-live="polite"></dl>
+        <p class="qt-method">Synthetic replay returns. Independent sampling leaves out changing market regimes and serial dependence.</p>
+      </div>
+      <figure class="qt-plot">
+        <figcaption>Sample of 200 simulated paths · indexed to 100</figcaption>
+        <canvas data-stress-chart aria-hidden="true"></canvas>
+        <div class="qt-plot-key"><span>Median final outcome path</span><span>Simulated paths</span></div>
+      </figure>
+    </div>
+  </div>
+</section>
+<script>
+  import { replay, drawdown, resample } from '../../lib/quant-preview';
+  const form = document.querySelector<HTMLFormElement>('#qt-rules')!;
+  const status = form.querySelector('[data-rule-status]')!;
+  const sizing = document.querySelector<HTMLInputElement>('[data-volatility]')!;
+  const replayChart = document.querySelector<HTMLCanvasElement>('[data-replay-chart]')!;
+  const stressChart = document.querySelector<HTMLCanvasElement>('[data-stress-chart]')!;
+  const percent = (number: number) => number.toFixed(1) + '%';
+  let result = replay({ fast: 12, slow: 32, cost: 10, model: 'trend' });
+  let paths: ReturnType<typeof resample> = [];
+  let seed = 42;
+
+  function facts(selector: string, rows: string[][]) {
+    const target = document.querySelector(selector)!;
+    target.replaceChildren(...rows.map(([label, value]) => {
+      const group = document.createElement('div');
+      const title = document.createElement('dt');
+      const content = document.createElement('dd');
+      title.textContent = label;
+      content.textContent = value;
+      group.append(title, content);
+      return group;
+    }));
+  }
+  function plot(canvas: HTMLCanvasElement, series: number[][], colors: string[]) {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height || !series.length) return;
+    const scale = Math.min(devicePixelRatio, 2);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext('2d')!;
+    ctx.scale(scale, scale);
+    const values = series.flat();
+    const low = Math.floor(Math.min(...values) / 5) * 5 - 1;
+    const high = Math.ceil(Math.max(...values) / 5) * 5 + 1;
+    const left = 40;
+    const floor = height - 25;
+    ctx.font = '11px system-ui';
+    for (let tick = 0; tick < 5; tick++) {
+      const y = 12 + (floor - 12) * tick / 4;
+      ctx.fillStyle = '#a3b1bd';
+      ctx.fillText(Math.round(high - (high - low) * tick / 4).toString(), 4, y + 4);
+      ctx.strokeStyle = '#8796aa35';
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(width - 9, y);
+      ctx.stroke();
+    }
+    series.forEach((path, index) => {
+      ctx.strokeStyle = colors[index] ?? '#9bafc529';
+      ctx.lineWidth = index === series.length - 1 ? 2 : 1;
+      ctx.beginPath();
+      path.forEach((value, point) => {
+        const x = left + point / (path.length - 1) * (width - left - 9);
+        const y = 12 + (high - value) / (high - low) * (floor - 12);
+        if (point === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    ctx.fillText('Session 0', left, height - 5);
+    ctx.textAlign = 'right';
+    ctx.fillText('Session ' + (series[0].length - 1), width - 10, height - 5);
+  }
+  function draw() {
+    plot(replayChart, [result.benchmark, result.equity], ['#a5b4c7', '#f5c477']);
+    if (paths.length) {
+      const samples = paths.filter((_,i) => i % 4 === 0).map(item => item.path);
+      plot(stressChart, [...samples, paths[99].path], [...samples.map(() => '#a4b4cc35'), '#f5c477']);
+    }
+  }
+  function stress() {
+    const multiplier = sizing.valueAsNumber;
+    document.querySelector('[data-stress-value]')!.textContent = multiplier.toFixed(1) + '×';
+    paths = resample(result.returns, multiplier, seed);
+    const risk = paths.map(path => path.drawdown).sort((a,b) => a-b);
+    facts('[data-stress-results]', [
+      ['10th–90th percentile return', percent(paths[19].ending-100) + ' to ' + percent(paths[179].ending-100)],
+      ['Median ending index', paths[99].ending.toFixed(1)],
+      ['90th percentile drawdown', percent(risk[179]*100)],
+    ]);
+    draw();
+  }
+  function run() {
+    const data = new FormData(form);
+    const fast = Number(data.get('fast'));
+    const slow = Number(data.get('slow'));
+    const cost = Number(data.get('cost'));
+    const risk = Number(data.get('risk'));
+    if (fast >= slow) {
+      status.textContent = 'The fast average must use fewer sessions than the slow average.';
+      return;
+    }
+    const model = data.get('model') === 'pullback' ? 'pullback' : 'trend';
+    const entry = `Hold when SMA(${fast}) is above SMA(${slow})` + (model === 'pullback' ? ' and price is below the fast average.' : '.');
+    facts('[data-rule-preview]', [
+      ['Objective', model === 'trend' ? 'Follow an established trend.' : 'Test pullbacks within an established trend.'],
+      ['Entry and exit', entry + ' Exit when the condition fails.'],
+      ['Risk and sizing', `${risk}% risk budget ÷ hypothetical 5% stop = ${risk*20}% example allocation. Replay uses full exposure while invested and does not model the stop.`],
+      ['Execution and checks', `Prior close signal, ${cost} bps per side. Review fills and validate on unseen data.`],
+    ]);
+    result = replay({ fast, slow, cost, model });
+    facts('[data-replay-results]', [
+      ['Strategy change', percent(result.equity.at(-1)!-100)],
+      ['Buy-and-hold change', percent(result.benchmark.at(-1)!-100)],
+      ['Maximum drawdown', percent(drawdown(result.equity)*100)],
+      ['Entries', String(result.entries)],
+    ]);
+    stress();
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    status.textContent = '';
+    run();
+    if (!status.textContent) status.textContent = 'Strategy, replay and simulation updated.';
+  });
+  sizing.addEventListener('input', stress);
+  document.querySelector('[data-resample]')!.addEventListener('click', () => {seed++; stress();});
+  new ResizeObserver(draw).observe(replayChart);
+  new ResizeObserver(draw).observe(stressChart);
+  run();
+</script>

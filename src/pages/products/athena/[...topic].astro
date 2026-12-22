@@ -2,6 +2,8 @@
 import Athena from '../../../layouts/Athena.astro';
 import OsLanding from '../../../components/athena/os/OsLanding.astro';
 import OsArchitecture from '../../../components/athena/os/OsArchitecture.astro';
+import OsPricing from '../../../components/athena/os/OsPricing.astro';
+import OsResearch from '../../../components/athena/os/OsResearch.astro';
 import MinimalistLanding from '../../../components/athena/minimalist/MinimalistLanding.astro';
 import ProductExperience from '../../../components/athena/ProductExperience.astro';
 import Breakthrough from '../../../components/athena/prototype/Breakthrough.astro';
@@ -24,7 +26,10 @@ const related = topic ? topics.filter(({ slug }) =>
   topic.related.includes(slug) && (showAthenaExperience || publicAthenaTopics.includes(slug))) : [];
 const isBusiness = topic?.slug === 'business-operations' || topic?.slug === 'security-privacy';
 ---
-{Astro.params.topic === 'architecture' ? <OsArchitecture /> : topic ? (
+{Astro.params.topic === 'architecture' ? <OsArchitecture />
+  : useAthenaOsLanding && topic?.slug === 'pricing' ? <OsPricing />
+  : useAthenaOsLanding && topic?.slug === 'research' ? <OsResearch />
+  : topic ? (
 <Athena title={topic.label} description={topic.summary}>
   <section class="at-topic-hero at-dark">
     <div class="at-wrap">

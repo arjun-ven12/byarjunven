@@ -1,18 +1,14 @@
 ---
+import OsCaptureImage from './athena/os/OsCaptureImage.astro';
+import { osMedia } from '../lib/athena-os-media';
+
 interface Props { kind: string; preload?: boolean; }
 const { kind, preload = false } = Astro.props;
 ---
 {kind === 'athena' ? (
   <figure class="product-visual athena-visual">
-    <div class="agent-flow" role="img" aria-label="An illustrative flow from an objective through two specialized agents to a research brief">
-      <div class="flow-objective">Objective</div>
-      <ul role="list">
-        <li>Research agent</li>
-        <li>Synthesis agent</li>
-      </ul>
-      <div class="flow-output">Research brief</div>
-    </div>
-    <figcaption>Illustrative agent workflow</figcaption>
+    <OsCaptureImage asset={osMedia.engineering.asset} alt={osMedia.engineering.alt} sizes="(max-width: 740px) 85vw, 44vw" priority={preload} />
+    <figcaption>{osMedia.engineering.title} · Athena OS</figcaption>
   </figure>
 ) : (
   <figure class="product-visual quant-visual">

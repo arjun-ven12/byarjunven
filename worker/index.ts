@@ -1,3 +1,4 @@
+import { productDomains, publicProductURL, siteOrigin } from '../src/lib/product-domains.ts';
 import type { SubscriptionStatus } from '../src/lib/subscription';
 import { plannerPath } from '../src/lib/athena-planner.ts';
 import { planObjective, plannerAvailable, plannerResponse, type PlannerEnv } from './athena-planner.ts';
@@ -122,13 +123,33 @@ async function subscribe(request: Request, env: Env, form: URLSearchParams) {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const productDomain = productDomains.find(({ origin }) => origin === url.origin);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const destination = publicProductURL(url.pathname);
+      if (destination && (productDomain || url.origin === siteOrigin)) {
+        destination.search = url.search;
+        return Response.redirect(destination, 308);
+      }
+    }
+    if (url.pathname === '/api/letters/status' && request.method === 'GET') {
+      const configured = Boolean(env.MAILERLITE_API_KEY && env.MAILERLITE_GROUP_ID);
+      return Response.json({ configured }, { headers: responseHeaders });
+    }
     const isPlanner = url.pathname === plannerPath;
     if (isPlanner && request.method === 'GET') {
       return Response.json({ available: plannerAvailable(env) }, { headers: responseHeaders });
     }
     if (!isPlanner && url.pathname !== '/api/subscribe' && url.pathname !== '/api/analytics') {
       if (url.pathname.startsWith('/api/')) return new Response(null, { status: 404, headers: responseHeaders });
-      const asset = await env.ASSETS.fetch(request);
+      const assetURL = new URL(url);
+      if (productDomain && !/^\/(?:_astro\/|images\/|favicon\.svg$|robots\.txt$)/.test(url.pathname)) {
+        if (!url.pathname.endsWith('/') && !url.pathname.split('/').at(-1)?.includes('.')) {
+          assetURL.pathname += '/';
+          return Response.redirect(assetURL, 308);
+        }
+        assetURL.pathname = productDomain.prefix + url.pathname;
+      }
+      const asset = await env.ASSETS.fetch(new Request(assetURL, request));
       if (env.PREVIEW_SITE !== 'true' || !asset.headers.get('Content-Type')?.includes('text/html')) return asset;
       const preview = new Response(asset.body, asset);
       preview.headers.set('X-Robots-Tag', 'noindex');
@@ -150,7 +171,8 @@ export default {
     if (!form) return isAnalytics ? new Response(null, { status: 400, headers: responseHeaders }) : result(request, 'invalid', 400);
     if (!isAnalytics) return subscribe(request, env, form);
     const event = form.get('event') ?? '';
-    const page = form.get('page') ?? '';
+    const submittedPage = form.get('page') ?? '';
+    const page = productDomain && submittedPage.startsWith('/') ? productDomain.prefix + submittedPage : submittedPage;
     const referral = form.get('referral') ?? '';
     const product = form.get('product') ?? '';
     if (isPagePath(page) && referralNames.has(referral)) {

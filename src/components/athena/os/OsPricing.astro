@@ -1,0 +1,24 @@
+---
+import AthenaOs from '../../../layouts/AthenaOs.astro';
+import OsAccess from './OsAccess.astro';
+import { athenaBusiness } from '../../../lib/athena';
+import { accessStatus } from '../../../lib/athena-os';
+
+const title = 'Pricing & Access';
+---
+<AthenaOs {title} description={accessStatus}>
+  <div class="ao ao-topic-page">
+    <div class="ao-wrap">
+      <header class="ao-heading">
+        <h1>{title}</h1>
+        <p>{accessStatus}</p>
+      </header>
+      <OsAccess />
+      <section class="ao-topic-section" aria-labelledby="business-pricing">
+        <h2 id="business-pricing">How business pricing works</h2>
+        <p>We scope pricing around your workflow, systems, deployment, and support needs. A proposal can include discovery, implementation, infrastructure, and ongoing support.</p>
+        <a class="ao-link" href={athenaBusiness + '#packages'}>See examples of business deployments <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </div>
+</AthenaOs>

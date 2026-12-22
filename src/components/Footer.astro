@@ -7,6 +7,10 @@ import { site } from '../lib/site';
       <a class="wordmark" href="/" aria-label="Arjun Ven home">Arjun Ven<span>.</span></a>
       <nav aria-label="Footer">
         <a href="/writing/">Writing</a><a href="/#products">Products</a><a href="/#case-studies">Case Studies</a><a href="/letters/">Newsletter</a>
+        {site.instagram && <a href={site.instagram}>Instagram</a>}
+        {site.x && <a href={site.x}>X</a>}
+        {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+        <a href={site.github}>GitHub</a>
       </nav>
     </div>
     <div class="footer-bottom">

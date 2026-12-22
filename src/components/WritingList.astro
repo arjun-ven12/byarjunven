@@ -1,13 +1,35 @@
 ---
 import { readTime, formatDate, type Essay } from '../lib/writing';
-interface Props { essays: Essay[]; upcoming?: boolean; showStatus?: boolean; }
-const { essays, upcoming = false, showStatus = false } = Astro.props;
+interface Props { essays: Essay[]; upcoming?: boolean; showStatus?: boolean; preview?: boolean; }
+const { essays, upcoming = false, showStatus = false, preview = false } = Astro.props;
 ---
-<ol class="editorial-list" role="list">
+<ol class:list={['editorial-list', { 'essay-previews': preview }]} role="list">
   {essays.map((essay) => (
     <li>
       {upcoming ? (
-        <div class="editorial-row"><h3>{essay.data.title}</h3>{showStatus && <span class="entry-status">Upcoming</span>}</div>
+        preview ? (
+          <details class="essay-draft">
+            <summary class="editorial-row"><h3>{essay.data.title}</h3></summary>
+            <div class="essay-preview">
+              {essay.data.description && <p>{essay.data.description}</p>}
+              <span class="essay-preview-meta">Coming soon</span>
+            </div>
+          </details>
+        ) : (
+          <div class="editorial-row"><h3>{essay.data.title}</h3>{showStatus && <span class="entry-status">Upcoming</span>}</div>
+        )
+      ) : preview ? (
+        <a class="editorial-row essay-public" href={`/writing/${essay.id}/`}>
+          <h3>{essay.data.title}</h3>
+          <div class="essay-preview">
+            {essay.data.description && <p>{essay.data.description}</p>}
+            <div class="essay-preview-meta">
+              {essay.data.published && <time datetime={essay.data.published.toISOString()}>{formatDate(essay.data.published)}</time>}
+              <span>{readTime(essay.body ?? '')} min read</span>
+              <span class="essay-read-link">Read essay <span aria-hidden="true">↗</span></span>
+            </div>
+          </div>
+        </a>
       ) : (
         <a class="editorial-row" href={`/writing/${essay.id}/`}>
           <div><h3>{essay.data.title}</h3>{essay.data.description && <p>{essay.data.description}</p>}</div>
@@ -20,3 +42,64 @@ const { essays, upcoming = false, showStatus = false } = Astro.props;
     </li>
   ))}
 </ol>
+
+<script>
+  const hover = matchMedia('(hover: hover)');
+  for (const draft of document.querySelectorAll<HTMLDetailsElement>('.essay-draft')) {
+    draft.addEventListener('pointerenter', event => {
+      if (hover.matches && event.pointerType === 'mouse') draft.open = true;
+    });
+    draft.addEventListener('pointerleave', event => {
+      if (hover.matches && event.pointerType === 'mouse') draft.open = false;
+    });
+  }
+</script>
+
+<style>
+  .essay-previews > li { border-bottom: 1px solid var(--line-strong); }
+  .essay-previews .editorial-row {
+    display: block;
+    padding-inline: 14px;
+    border-bottom: 0;
+  }
+  .essay-draft, .essay-public { border-radius: 9px; }
+  .essay-draft summary { cursor: pointer; list-style: none; }
+  .essay-draft summary::-webkit-details-marker { display: none; }
+  .essay-previews .editorial-row h3 { translate: none; transition: none; }
+  .essay-draft[open], .essay-previews .essay-public:is(:hover, :focus-visible) {
+    background: var(--navy, #172d40);
+    color: #fff7ea;
+  }
+  .essay-previews :is(.essay-draft[open], .essay-public:is(:hover, :focus-visible)) h3 {
+    color: #fff7ea;
+  }
+  .essay-previews :is(.essay-draft[open], .essay-public:is(:hover, :focus-visible)) .essay-preview {
+    color: #c6ddea;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .essay-draft[open], .essay-previews .essay-public:is(:hover, :focus-visible) {
+      animation: essay-card-enter .42s cubic-bezier(.2, .75, .3, 1) both;
+    }
+    .essay-previews :is(.essay-draft[open], .essay-public:is(:hover, :focus-visible)) .essay-preview {
+      animation: essay-copy-enter .32s .025s ease-out both;
+    }
+    @keyframes essay-card-enter {
+      0% { box-shadow: 0 0 0 0 #172d4000; }
+      48% { transform: scale(1.012); box-shadow: 0 0 0 4px #172d4021; }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 #172d4000; }
+    }
+    @keyframes essay-copy-enter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  .essay-preview { padding: 0 14px 14px; font-size: .9rem; color: #324d64; line-height: 1.5; }
+  .essay-preview p { margin: 0 0 8px; color: inherit; }
+  .essay-public .essay-preview { display: none; padding: 10px 0 0; }
+  .essay-public:is(:hover, :focus-visible) .essay-preview { display: block; }
+  .essay-preview-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .76rem; font-weight: 670; }
+  .essay-read-link { margin-left: auto; }
+  @media (hover: none) {
+    .essay-public .essay-preview { display: block; }
+  }
+</style>

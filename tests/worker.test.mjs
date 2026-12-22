@@ -101,3 +101,35 @@ test('analytics stores coarse events and honors privacy signals', async () => {
     { indexes: ['product_cta'], blobs: ['/products/athena/pricing/', 'instagram', 'athena'], doubles: [1] },
   ]);
 });
+
+test('newsletter configuration check discloses only a boolean and never enrols anyone', async () => {
+  for (const bindings of [{}, { MAILERLITE_GROUP_ID: '1234' }, env]) {
+    const response = await worker.fetch(new Request(origin + '/api/letters/status'), bindings);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await response.json(), { configured: bindings === env });
+  }
+});
+
+test('product domains redirect legacy links and serve existing assets', async () => {
+  const calls = [];
+  const assetEnv = { ASSETS: {
+    fetch(request) {
+      calls.push(new URL(request.url).pathname);
+      return new Response('asset');
+    },
+  } };
+  const oldLink = await worker.fetch(new Request(origin + '/products/athena/pricing/?from=home'), assetEnv);
+  assert.equal(oldLink.status, 308);
+  assert.equal(oldLink.headers.get('location'), 'https://athena.arjunven.com/pricing/?from=home');
+
+  const quant = await worker.fetch(new Request(origin + '/products/quants-trade/'), assetEnv);
+  assert.equal(quant.headers.get('location'), 'https://quantstrade.arjunven.com/');
+
+  await worker.fetch(new Request('https://athena.arjunven.com/pricing/'), assetEnv);
+  await worker.fetch(new Request('https://quantstrade.arjunven.com/'), assetEnv);
+  await worker.fetch(new Request('https://athena.arjunven.com/_astro/app.js'), assetEnv);
+  assert.deepEqual(calls, ['/products/athena/pricing/', '/products/quants-trade/', '/_astro/app.js']);
+
+  const slash = await worker.fetch(new Request('https://athena.arjunven.com/pricing'), assetEnv);
+  assert.equal(slash.headers.get('location'), 'https://athena.arjunven.com/pricing/');
+});

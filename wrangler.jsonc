@@ -4,14 +4,20 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-07-01",
   "workers_dev": false,
+  "keep_vars": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "arjunven.com", "custom_domain": true },
+    { "pattern": "athena.arjunven.com", "custom_domain": true },
+    { "pattern": "quantstrade.arjunven.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/api/*"
+      "/*"
     ]
   },
 
@@ -31,6 +37,7 @@
   "env": {
     "preview": {
       "workers_dev": true,
+      "routes": [],
       "preview_urls": false,
       "ai": { "binding": "PLANNER_AI" },
       "d1_databases": [

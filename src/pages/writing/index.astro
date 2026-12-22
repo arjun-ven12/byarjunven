@@ -5,6 +5,7 @@ import WritingList from '../../components/WritingList.astro';
 import FeaturedEssay from '../../components/FeaturedEssay.astro';
 import { getWriting } from '../../lib/writing';
 const { published, upcoming, featured } = await getWriting();
+const archive = published.filter((essay) => essay.id !== featured?.id);
 ---
 <Base title="Writing" description="Essays by Arjun Ven on human nature, technology, and the ideas that shape how we think and build.">
   <header class="frame page-heading writing-masthead">
@@ -14,10 +15,10 @@ const { published, upcoming, featured } = await getWriting();
   </header>
   <div class="frame archive">
     {featured && <FeaturedEssay essay={featured} />}
-    {published.length > 0 && (
+    {archive.length > 0 && (
       <section class="archive-group" aria-labelledby="archive-title">
         <h2 id="archive-title">Essay archive</h2>
-        <WritingList essays={published} />
+        <WritingList essays={archive} />
       </section>
     )}
     {upcoming.length > 0 && (

@@ -1,0 +1,279 @@
+---
+import { osArchitecture } from '../../../lib/athena-os';
+import { osMedia } from '../../../lib/athena-os-media';
+
+const graph = osMedia.workforce.asset;
+const stages = [
+  {
+    label: 'Discover', title: 'Why do so many trials end before the first project?',
+    work: [
+      ['Coordinator', 'Sets a goal for the team. Convert more trials into paying customers without increasing ad spend.'],
+      ['Analyst', 'Finds the biggest drop in the signup journey. Of 1,000 trial users, 640 leave before creating a project.'],
+      ['Researcher', 'Reviews support tickets and spots a pattern. New users are being asked to upload a file before they know what the product does.'],
+    ],
+    note: 'Experiment proposal', summary: 'Let people try a sample project first.',
+    detail: 'Keep the upload option. Add a working example so visitors can see the result before sharing their own data.',
+    status: 'Hypothesis ready', evidence: 'Evidence',
+    checks: ['The funnel shows where people leave. Support tickets suggest a reason, but they only represent users who reached out.', 'Compare the two experiences with randomly assigned trial users. Measure paid upgrades within 14 days.'],
+    action: 'See what the team builds',
+  },
+  {
+    label: 'Build', title: 'From a support ticket to a working feature.',
+    work: [
+      ['Coordinator', 'Proposes a temporary onboarding specialist from a template. Its brief covers the first screen, the sample data and the handoff to engineering.'],
+      ['AI engineer', 'Builds the sample project in the approved repository and adds an event to measure how often people open it.'],
+      ['Reviewer', 'Catches a bug. Opening the sample counts as creating a real project. The engineer separates the events and adds a test to keep them distinct.'],
+    ],
+    note: 'Ready for your review', summary: 'One new path. Two separate events.',
+    detail: 'The revised build lets people explore sample data without inflating the activation metric. Starting the experiment requires your approval.',
+    status: 'Launch approval required', evidence: 'Test results',
+    checks: ['First build · Opening the demo incorrectly recorded a project creation.', 'Revised build · Opening the demo records only sample_opened. A successful import records project_created.', 'The experiment uses the same price and trial length for both groups.'],
+    action: 'Preview experiment results',
+  },
+  {
+    label: 'Improve', title: 'Which version earned more paid customers?',
+    work: [
+      ['Analyst', 'Compares two groups of 1,000 trial users. The original experience converted 80 people. The sample project version converted 110.'],
+      ['Reviewer', 'Flags a question before a wider rollout. Do those extra customers renew after the first month?'],
+      ['Coordinator', 'Proposes a renewal check for the next experiment. With your approval, the team can reuse the measurement plan and the engineer’s test.'],
+    ],
+    note: 'Illustrative revenue impact', summary: '30 more paying customers.',
+    detail: 'Change the monthly price to explore the potential value of those 30 subscriptions.',
+    status: 'Next test proposed', evidence: 'Assumptions',
+    checks: ['The difference is 11% − 8% = 3 percentage points. These sample results do not predict future performance.', 'The estimate assumes the same conversion rates at every price and excludes discounts, cancellations, refunds and costs.'],
+    action: 'Replay example',
+  },
+];
+const funnel = [['Trials',1000],['Projects',360],['Paid',80]] as const;
+const conversions = [['Original',80],['Sample',110]] as const;
+---
+<section id="memory" class="ao-section" aria-labelledby="ao-memory-title">
+  <div class="ao-wrap" id="agents">
+    <header>
+      <div>
+        <p class="ao-label">Adaptive multi-agent systems</p>
+        <h2 id="ao-memory-title">Specialists that <span>learn together.</span></h2>
+      </div>
+      <p>Athena creates specialist AI agents to research opportunities, build software and test what works. When the team needs a new skill, Athena can propose a specialist for the job. Your feedback shapes how they tackle the next project.</p>
+    </header>
+    <div class="simulation">
+      <div class="bar">
+        <strong><span aria-hidden="true">Λ</span> Turn more trials into customers</strong>
+        <small>Interactive example · Sample data</small>
+      </div>
+      <div class="stage-nav" role="group" aria-label="Experiment stage" hidden>
+        {stages.map((s,i) => <button type="button" aria-controls={'report-'+i} aria-pressed={i===0}><span>0{i+1}</span>{s.label}</button>)}
+      </div>
+      {stages.map((s,i) => (
+        <article id={'report-'+i} aria-labelledby={'report-title-'+i}>
+          <div class="work">
+            <h3 id={'report-title-'+i} tabindex="-1">{s.title}</h3>
+            <ol role="list">
+              {s.work.map(([role,task]) => (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={role==='AI engineer' ? 'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18' : role==='Coordinator' ? 'M9 3h6v5H9zM12 8v5M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z' : role==='Analyst' ? 'M4 20V12M12 20V4M20 20V8' : role==='Reviewer' ? 'M4 12l5 5 11-11' : 'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4'}/>
+                  </svg>
+                  <div><strong>{role}</strong><p>{task}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="output">
+            {i===1 ? (
+              <figure>
+                <figcaption>Onboarding preview <span>Variant B</span></figcaption>
+                <div class="prototype">
+                  <strong>Start your first project</strong>
+                  <div>Explore a ready-made example or bring your own data.</div>
+                  <span>Open sample project →</span> Import my file
+                </div>
+              </figure>
+            ) : (
+              <figure>
+                <figcaption>{i===0?'Trial journey':'Paid upgrades'} <span>{i===0?'Original experience':'Per 1,000 trials'}</span></figcaption>
+                <div class="chart">
+                  {(i===0?funnel:conversions).map(([label,value]) => (
+                    <div class="row">
+                      <span>{label}</span>
+                      <div class="track"><div class="amount" style={`width:${value/(i===0?1000:110)*100}%`}></div></div>
+                      <b>{value.toLocaleString('en-US')}</b>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+            )}
+            <div class="insight">
+              <small>{s.note}</small>
+              <p>{s.summary}</p>
+              <div>{s.detail}</div>
+              {i===2 && <div class="estimate">
+                <label for="plan-price">Monthly price <output for="plan-price">$50</output></label>
+                <input id="plan-price" data-gain={conversions[1][1] - conversions[0][1]} type="range" min="10" max="200" step="5" value="50" aria-valuetext="50 dollars" />
+                <output for="plan-price" class="gain">+$1,500 per month</output>
+              </div>}
+            </div>
+          </div>
+          <details class="checks">
+            <summary>
+              <span>{s.status}</span>
+              <span>{s.evidence} · View details</span>
+            </summary>
+            {s.checks.map(check => <p>{check}</p>)}
+          </details>
+          <footer hidden>
+            <span>0{i+1} / 03　·　{s.label}</span>
+            <button type="button">{s.action} <span aria-hidden="true">{i===2?'↺':'→'}</span></button>
+          </footer>
+        </article>
+      ))}
+    </div>
+    <div class="context">
+      <div>
+        <h3>How the team improves</h3>
+        <p>Athena can use past outcomes to revise assignments and suggest better workflows. Memory Studio lets you inspect the source, access and retention of saved decisions. These improvements happen without retraining the underlying models.</p>
+        <a class="ao-link" href={osArchitecture+'#memory-and-training'}>Explore memory and training <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h3>How Athena picks specialists</h3>
+        <p>Athena can reuse an existing role or propose a temporary specialist from a template. Each gets a specific task, the inputs it needs and criteria for success. If a check fails, Athena can retry within limits, reassign the work or ask for help.</p>
+        <a class="ao-link" href={graph.full ?? graph.src}>View Athena’s workforce graph <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector('#memory .simulation');
+  if (demo) {
+    const price = demo.querySelector<HTMLInputElement>('#plan-price')!;
+    const difference = Number(price.dataset.gain);
+    function updateEstimate() {
+      const value = price.valueAsNumber;
+      price.setAttribute('aria-valuetext', value + ' dollars');
+      price.parentElement!.querySelector('output')!.value = '$' + value;
+      price.parentElement!.querySelector<HTMLOutputElement>('.gain')!.value = '+$' + (value * difference).toLocaleString('en-US') + ' per month';
+    }
+    price.addEventListener('input', updateEstimate);
+    updateEstimate();
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('.stage-nav button');
+    const panels = demo.querySelectorAll('article');
+    function select(index: number) {
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel,i) => { panel.hidden = i !== index; });
+    }
+    buttons.forEach((button,i) => button.addEventListener('click', () => select(i)));
+    panels.forEach((panel,i) => {
+      const footer = panel.querySelector('footer')!;
+      footer.hidden = false;
+      footer.querySelector('button')!.addEventListener('click', () => {
+        const next = (i+1) % panels.length;
+        select(next);
+        if (!next) { price.value = price.defaultValue; updateEstimate(); }
+        buttons[next].focus({preventScroll:true});
+        buttons[next].scrollIntoView({block:'nearest'});
+      });
+    });
+    select(0);
+    demo.querySelector<HTMLElement>('.stage-nav')!.hidden = false;
+  }
+</script>
+
+<style>
+  #memory { background:var(--ao-air); }
+  header, .context, article { display:grid; grid-template-columns:1fr 1fr; gap:clamp(26px,5vw,84px); }
+  header { grid-template-columns:1.6fr 1fr; align-items:end; }
+  #ao-memory-title { font-size:clamp(2.3rem,4.65vw,4.8rem); margin-top:16px; text-wrap:initial; }
+  #ao-memory-title span { display:block; }
+  header > p, .context p { line-height:1.6; color:var(--ao-muted); }
+  header > p { font-size:clamp(1rem,1.32vw,1.23rem); }
+  .simulation {
+    --pad:clamp(20px,3.4vw,48px);
+    margin-block:clamp(32px,4vw,60px);
+    background:var(--ao-navy); color:white; border-radius:20px;
+    padding:0 var(--pad); font-size:1rem;
+  }
+  .bar, footer, figcaption, .bar strong, button { display:flex; align-items:center; gap:12px; }
+  .bar, footer, figcaption { justify-content:space-between; }
+  .bar { padding-block:26px; }
+  .bar strong { font-size:1.12rem; letter-spacing:-.025em; }
+  .bar strong span { color:var(--ao-mint); font-size:1.45rem; }
+  small, footer, figcaption span { color:var(--ao-dim); font-size:.85rem; font-weight:600; }
+  .stage-nav { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--ao-dark-line); }
+  button { cursor:pointer; border:none; background:none; font:inherit; color:inherit; }
+  .simulation :focus-visible { outline-color:var(--ao-mint); }
+  .stage-nav button { justify-content:center; padding:18px 0; font-weight:680; color:var(--ao-dim); }
+  .stage-nav span { font-size:.8rem; font-variant-numeric:tabular-nums; }
+  .stage-nav button:hover, .stage-nav button[aria-pressed=true] { color:var(--ao-mint); }
+  .stage-nav button[aria-pressed=true] { box-shadow:inset 0 -3px currentColor; background:#a5e0d20b; }
+  article { padding-top:var(--pad); row-gap:var(--pad); grid-template-columns: .92fr 1.08fr; }
+  .work h3 { font-size:clamp(1.55rem,2.45vw,2.4rem); }
+  ol { list-style:none; margin:30px 0 0; padding:0; }
+  li { display:flex; position:relative; gap:16px; }
+  li:not(:last-child) { padding-bottom:22px; }
+  li:not(:last-child)::after { content:''; position:absolute; left:19px; top:40px; bottom:0; border-left:1px dashed #4f7178; }
+  li svg { flex:none; width:40px; height:40px; padding:9px; border-radius:50%; background:#193438; fill:none; stroke:var(--ao-mint); stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
+  li p, .insight div, details { font-size:.96rem; line-height:1.55; color:var(--ao-dim); margin-top:5px; }
+  .output { background:#142531; border:1px solid #304450; border-radius:14px; align-self:stretch; display:grid; align-content:center; padding:clamp(18px,2.25vw,36px); }
+  figcaption { font-size:1.1rem; font-weight:700; }
+  .chart { display:grid; gap:14px; margin:22px 0 16px; }
+  .row { display:grid; grid-template-columns:4em 1fr 3em; gap:12px; align-items:center; font-size:.87rem; font-variant-numeric:tabular-nums; }
+  .row b { text-align:right; }
+  .track { background:#273c49; border-radius:5px; }
+  .amount { background:var(--ao-mint); height:30px; display:flex; overflow:hidden; border-radius:5px; transform-origin:left; }
+  .row:first-child .amount { background:#80afcb; }
+  .prototype { margin-top:18px; padding:20px; border-radius:10px; background:var(--ao-air); color:var(--ao-navy); font-size:.88rem; font-weight:650; }
+  .prototype strong { font-size:1.2rem; letter-spacing:-.035em; }
+  .prototype div { margin:6px 0 12px; color:var(--ao-muted); font-weight:500; }
+  .prototype span { display:inline-block; margin:4px 14px 4px 0; padding:10px; background:var(--ao-dark-teal); color:white; border-radius:6px; }
+  .insight .estimate { margin-top:16px; }
+  .estimate label { display:flex; justify-content:space-between; }
+  .estimate input { display:block; accent-color:var(--ao-mint); width:100%; margin:0; height:36px; cursor:pointer; }
+  .gain { color:var(--ao-mint); font-size:1.35rem; font-weight:750; }
+  .insight { border-top:1px solid var(--ao-dark-line); padding-top:20px; margin-top:24px; }
+  .insight small, summary { color:var(--ao-mint); font-weight:700; }
+  .insight p { font-size:clamp(1.2rem,1.75vw,1.6rem); font-weight:670; line-height:1.24; letter-spacing:-.035em; margin:8px 0; }
+  summary { cursor:pointer; padding-block:8px; font-size:.9rem; }
+  .checks { grid-column:1/-1; border-block:1px solid var(--ao-dark-line); margin:0 0 calc(-1 * var(--pad)); }
+  .checks summary { display:flex; gap:12px; align-items:center; padding:17px 0; }
+  .checks summary::-webkit-details-marker { display:none; }
+  .checks summary span:first-child { color:#f7c18a; margin-right:auto; }
+  .checks summary::after { content:'+'; font-size:1.15rem; }
+  .checks[open] summary::after { content:'−'; }
+  .checks p { margin-bottom:14px; }
+  @media (max-width:640px) {
+    .checks summary { display:grid; grid-template-columns:1fr auto; gap:3px; }
+    .checks summary::after { grid-column:2; grid-row:1/3; }
+  }
+  footer { grid-column:1/-1; padding:20px 0; }
+  footer button { background:var(--ao-mint); border-radius:8px; color:var(--ao-navy); font-weight:750; padding:13px 18px; min-height:46px; justify-content:center; }
+  footer button:hover { background:#c6f4ea; }
+  .context h3 { font-size:clamp(1.35rem,2vw,1.85rem); margin-bottom:10px; }
+  .context > div + div { padding-left:5vw; border-left:1px solid #c3d4d5; }
+  @media (prefers-reduced-motion:no-preference) {
+    .amount { animation:grow .6s var(--ao-ease-out); }
+    @keyframes grow { from { transform:scaleX(0); } }
+  }
+  @media (max-width:900px) {
+    header, article { grid-template-columns:1fr; }
+    #ao-memory-title { text-wrap:balance; }
+    .context > div + div { padding:0; border:0; }
+  }
+  @media (max-width:640px) {
+    .context { grid-template-columns:1fr; }
+    .simulation { margin-inline:-8px; --pad:16px; border-radius:14px; }
+    .bar { align-items:start; flex-direction:column; gap:4px; padding-block:18px; }
+    .stage-nav button { flex-direction:column; gap:4px; font-size:.8rem; padding-block:12px; }
+    article { padding-top:26px; }
+    li { gap:10px; }
+    ol { margin-top:20px; }
+    .output { padding:14px; }
+    .row { font-size:.75rem; gap:4px; }
+    footer > span { display:none; }
+    footer button { width:100%; padding-inline:8px; }
+  }
+  @media (max-width:400px) {
+    .row { grid-template-columns:1fr auto; }
+    .track { grid-row:2; grid-column:1/-1; }
+  }
+</style>

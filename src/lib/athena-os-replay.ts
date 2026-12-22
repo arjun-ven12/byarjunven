@@ -15,6 +15,10 @@ for (const replay of document.querySelectorAll<HTMLElement>('[data-ao-demo]')) {
   let current = 0;
   let timer: number | undefined;
   let finished = false;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let autoStart = !motion.matches;
+  let resumeOnReturn = false;
+  let inView = false;
   const formatStage = (number: number) => String(number).padStart(2, '0');
 
   function showStage(index: number) {
@@ -48,24 +52,49 @@ for (const replay of document.querySelectorAll<HTMLElement>('[data-ao-demo]')) {
     announcement!.textContent = `Paused at stage ${current + 1} of ${stages.length}.`;
   }
 
-  button.addEventListener('click', () => {
-    if (timer !== undefined) {
-      pause();
-      return;
-    }
+  const play = () => {
+    autoStart = false;
+    resumeOnReturn = false;
     if (finished) showStage(0);
     finished = false;
     for (const image of replay.querySelectorAll('img')) image.loading = 'eager';
     timer = window.setInterval(tick, stageDuration);
     button.textContent = 'Pause walkthrough';
     announcement.textContent = 'Playing the illustrative walkthrough.';
+  };
+
+  button.addEventListener('click', () => {
+    if (timer !== undefined) pause();
+    else play();
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && timer !== undefined) pause();
+
+  const syncPlayback = () => {
+    if (document.hidden || !inView) {
+      if (timer !== undefined) {
+        pause();
+        resumeOnReturn = true;
+      }
+    } else if (autoStart || resumeOnReturn) {
+      play();
+    }
+  };
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    autoStart = resumeOnReturn = false;
+    if (timer !== undefined) pause();
   });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      syncPlayback();
+    }, { threshold: 0.35 });
+    observer.observe(replay.querySelector('.ao-demo-viewport') ?? replay);
+  }
+  document.addEventListener('visibilitychange', syncPlayback);
   const jumpToStage = () => {
     const index = shots.findIndex((shot) => `#${shot.id}` === location.hash);
     if (index < 0) return;
+    autoStart = resumeOnReturn = false;
     if (timer !== undefined) pause();
     showStage(index);
     finished = false;

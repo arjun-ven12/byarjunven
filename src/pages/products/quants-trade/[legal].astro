@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductNav from '../../../components/ProductNav.astro';
+import { qtRoot, qtMedia } from '../../../lib/quants-trade';
+import { quantLegalLinks, quantLegalPages, showQuantLegalDrafts } from '../../../lib/quant-legal';
+import { portfolioLink } from '../../../lib/product-links';
+import '../../../styles/quants-trade.css';
+
+export function getStaticPaths() {
+  return showQuantLegalDrafts ? quantLegalPages.map(page => ({ params: { legal: page.slug }, props: { page } })) : [];
+}
+const { page } = Astro.props;
+---
+<Base title={page.title + ' | Quant’s Trade'} description={page.summary} image={qtMedia.hero.src} variant="quants-trade" noindex>
+  <ProductNav slot="header" product="Quant’s Trade" productHref={qtRoot} accessHref={qtRoot + '#access'} />
+  <div class="qt qt-legal">
+    <div class="qt-wrap">
+      <header class="legal-heading">
+        <a class="qt-link" href={qtRoot}>← Quant’s Trade</a>
+        <p class="qt-label">Legal and privacy</p>
+        <h1>{page.title}</h1>
+        <p>{page.summary}</p>
+        <p class="legal-status">Draft for legal review · Product terms subject to final approval</p>
+      </header>
+      <div class="legal-grid">
+        <nav class="legal-nav" aria-label="Legal documents">
+          {quantLegalLinks.map((link, index) => <a href={link.href} aria-current={quantLegalPages[index].slug === page.slug ? 'page' : undefined}>{link.label}</a>)}
+        </nav>
+        <article class="legal-content">
+          {page.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+          <p class="legal-contact"><a href="mailto:hello@arjunven.com">Contact us</a> · <a href={portfolioLink('/privacy/')}>Website privacy policy</a></p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer class="qt-footer" slot="footer">
+    <div class="qt-wrap">
+      <a class="qt-brand" href={qtRoot}>Quant’s Trade</a>
+      <nav aria-label="Legal links">{quantLegalLinks.map(link => <a href={link.href}>{link.label}</a>)}</nav>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .qt-legal { padding-block: clamp(45px, 7vw, 90px); }
+  .legal-heading { max-width: 780px; margin-bottom: clamp(28px, 5vw, 65px); }
+  .legal-heading h1 { max-width: none; font-size: clamp(2.6rem, 5.5vw, 5.2rem); margin: 13px 0; }
+  .legal-heading > p:not(.qt-label) { color: var(--qt-muted); margin-top: 14px; }
+  .legal-heading .legal-status { display: inline-block; font-size: .83rem; padding: 7px 12px; border-radius: 6px; background: var(--qt-soft); }
+  .legal-grid { display: grid; grid-template-columns: minmax(180px, .65fr) minmax(0, 1.8fr); gap: clamp(28px, 6vw, 90px); align-items: start; }
+  .legal-nav { display: grid; gap: 8px; position: sticky; top: 114px; }
+  .legal-nav a { padding: 12px; border-radius: 7px; color: var(--qt-muted); text-decoration: none; font-size: .94rem; font-weight: 690; }
+  .legal-nav a[aria-current], .legal-nav a:hover { background: var(--qt-soft); color: var(--qt-ink); }
+  .legal-content section { padding: 24px 0; border-top: 1px solid var(--qt-line); }
+  .legal-content section:first-child { padding-top: 0; border-top: 0; }
+  .legal-content h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); max-width: none; margin-bottom: 12px; }
+  .legal-content p { line-height: 1.75; color: var(--qt-muted); overflow-wrap: anywhere; }
+  .legal-contact { border-top: 1px solid var(--qt-line); padding-top: 16px; }
+  .qt-footer nav { flex-wrap: wrap; }
+  @media(max-width:760px) { .legal-grid { grid-template-columns: 1fr; } .legal-nav { position: static; grid-template-columns: 1fr 1fr; } }
+  @media(max-width:380px) { .legal-nav { grid-template-columns: 1fr; } }
+</style>

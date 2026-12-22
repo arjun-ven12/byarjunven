@@ -1,7 +1,11 @@
+import { productLink } from './product-links';
 import { site } from './site';
 
-export const athenaRoot = '/products/athena/';
+export const athenaBuildPath = '/products/athena/';
+export const athenaRoot = productLink(athenaBuildPath);
 export const athenaAccess = `mailto:${site.email}?subject=Athena%20access%20enquiry`;
+export const athenaBusiness = productLink(athenaBuildPath + 'business/');
+export const athenaDiscovery = import.meta.env.PUBLIC_ATHENA_DISCOVERY_URL || 'https://calendly.com/hello-arjunven/30min';
 export const athenaSales = `mailto:${site.email}?subject=Athena%20business%20enquiry`;
 export const athenaDescription = 'An autonomous AI operating system that builds, researches, operates and evolves. Powered by an adaptive ecosystem of specialized agents, Athena transforms ambitious objectives into real-world outcomes.';
 export const researchImages = {

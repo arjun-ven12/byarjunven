@@ -1,34 +1,33 @@
 ---
+const path = Astro.url.pathname;
 const links = [
   { label: 'Home', href: '/' },
-  { label: 'Writing', href: '/writing/' },
+  { label: 'Writing', href: path === '/' ? '#writing' : '/writing/' },
   { label: 'Products', href: '/#products' },
   { label: 'Case Studies', href: '/#case-studies' },
-  { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];
-const path = Astro.url.pathname;
 function current(href: string) {
   if (href === '/') return path === '/';
   if (href === '/#products') return path.startsWith('/products/');
   if (href === '/#case-studies') return path.startsWith('/work/');
-  if (href === '/#newsletter') return path.startsWith('/letters/');
+  if (href === '/letters/') return path.startsWith('/letters/');
   return href.startsWith('/writing/') && path.startsWith('/writing/');
 }
-const more = [...links.slice(2, 4), { label: 'Collaborations', href: '/#collaborations' }, ...links.slice(4)];
+const more = [links[3], { label: 'Collaborations', href: '/#collaborations' }, ...links.slice(4)];
 ---
-<header class="site-header">
+<header class="site-header floating-nav">
   <div class="frame header-inner">
     <a class="wordmark" href="/" aria-label="Arjun Ven home">Arjun Ven<span>.</span></a>
     <nav class="primary-nav" aria-label="Primary">
       {links.map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="button button-outline header-cta" href="/#newsletter" aria-current={current('/#newsletter') ? 'page' : undefined}>Subscribe <span aria-hidden="true">↗</span></a>
+    <a class="button button-outline header-cta" href="/#newsletter" aria-current={current('/letters/') ? 'page' : undefined}>Subscribe <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile" data-mobile-nav>
-  {links.slice(0, 2).map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
-  <a class="dock-letters" href="/#newsletter" aria-current={current('/#newsletter') ? 'page' : undefined}>Letters</a>
+  {links.slice(0, 3).map(({ label, href }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+  <a class="dock-letters" href="/letters/" aria-current={current('/letters/') ? 'page' : undefined}>Letters</a>
   <details>
     <summary>More <span aria-hidden="true">⌃</span></summary>
     <ul>

@@ -1,0 +1,31 @@
+---
+import AthenaOs from '../../../layouts/AthenaOs.astro';
+import ResearchCapture from '../ResearchCapture.astro';
+import { athenaRoot, researchImages } from '../../../lib/athena';
+
+const title = 'Athena Research';
+const description = 'Athena’s internal research program explores how to inspect and test classical, quantum, and hybrid algorithms.';
+---
+<AthenaOs {title} {description}>
+  <div class="ao ao-topic-page">
+    <div class="ao-wrap">
+      <header class="ao-heading">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      <section class="ao-topic-section" aria-labelledby="research-example">
+        <h2 id="research-example">Worked example · Inspecting a simulated quantum circuit</h2>
+        <p>In the captured Bell circuit fixture, the simulator starts with two qubits in the zero state. Apply a Hadamard gate to the first qubit, then inspect the four state amplitudes before applying the next gate.</p>
+        <code class="ao-example-values">[0.70711, 0.70711, 0, 0]</code>
+        <p>The capture shows two equal nonzero amplitudes and two zeros. Squaring the nonzero amplitudes gives approximately 50% probability each at this step. This is a result from a local statevector simulation of the first gate. Physical hardware runs and speed comparisons remain open.</p>
+        <a class="ao-link" href={researchImages.desktop}>Open the simulation capture <span aria-hidden="true">↗</span></a>
+      </section>
+      <ResearchCapture />
+      <section class="ao-topic-section" aria-labelledby="research-scope">
+        <h2 id="research-scope">What the lab is testing</h2>
+        <p>The local lab can connect mathematical operations into graphs, show their equations, and compare selected classical and hybrid experiments. The next steps are broader simulations, comparisons against classical baselines, and validation on physical hardware.</p>
+        <a class="ao-link" href={athenaRoot + '#capabilities'}>Explore Athena OS capabilities <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </div>
+</AthenaOs>

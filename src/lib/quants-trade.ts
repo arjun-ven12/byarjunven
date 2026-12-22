@@ -1,12 +1,12 @@
+import { productLink } from './product-links';
 import { site } from './site';
 
-export const qtRoot = '/products/quants-trade/';
+export const qtRoot = productLink('/products/quants-trade/');
 export const qtAccess = (plan?: 'Free' | 'Pro') =>
   `mailto:${site.email}?subject=${encodeURIComponent(`Quant's Trade ${plan ? plan + ' ' : ''}access inquiry`)}`;
 export const qtHero = {
-  title: 'From market insight to systematic execution.',
-  description: 'Discover opportunities, build trading algorithms, evaluate them through rigorous quantitative testing, manage portfolio risk, and automate supported trading workflows—all within one intelligent platform.',
-  tagline: 'Advanced quantitative finance. Without unnecessary complexity.',
+  description: 'Quant’s Trade is an AI-powered environment for building systematic trading strategies, testing them against data and reviewing portfolio risk before execution.',
+  tagline: 'Strategy development, quantitative research and portfolio review',
 };
 
 export const qtMedia = {
@@ -63,9 +63,18 @@ export const matrix = [
 ] as const;
 
 export const faq = [
-  { question: 'Does AI place trades from a prompt?', answer: 'AI can draft and explain strategies. Rules are interpreted by the quantitative engine, and orders are subject to configured permissions and risk checks.' },
-  { question: 'Can I trade live through Moomoo?', answer: 'Live trading is disabled pending end-to-end broker acceptance and explicit activation. Paper workflows depend on the configured account and environment.' },
-  { question: 'Are the example results real investment returns?', answer: 'The captures use the product’s demo data. The validation examples use synthetic inputs. They do not measure profitability or predict future returns.' },
-  { question: 'Do the risk controls prevent losses?', answer: 'Risk controls can flag, reduce, or block proposed orders. Gaps, slippage, broker failures, and other conditions can still cause losses.' },
-  { question: 'How do I get access?', answer: 'Request access to discuss availability. Free and Pro are intended plans. Pricing, limits, and inclusions are pending.' },
+  { question: 'What is Quant’s Trade?', answer: 'A workspace for market research, strategy development, testing, portfolio review and supported paper execution.' },
+  { question: 'Do I need programming experience?', answer: 'You can start by choosing structured rules and reviewing an AI-assisted draft. Reviewing assumptions and risk still matters.' },
+  { question: 'How does the Strategy Copilot work?', answer: 'With a configured AI provider, it can draft structured rules, explain assumptions and suggest revisions for review. The quantitative engine evaluates the rules.' },
+  { question: 'Can I create my own trading algorithms?', answer: 'Yes. Strategy Lab supports custom entry and exit rules, sizing and versioned experiments using supported inputs and indicators.' },
+  { question: 'What research tools are available?', answer: 'Market screening, research workspaces, historical backtesting, cost and parameter sensitivity, walk-forward evaluation and Monte Carlo stress tests.' },
+  { question: 'How does backtesting work?', answer: 'The engine replays a defined strategy on historical inputs using specified timing, costs and execution assumptions. Review the data and test settings alongside the results.' },
+  { question: 'What is Monte Carlo simulation?', answer: 'It repeats a model under varied inputs to estimate a range of outcomes. This page’s demo resamples synthetic returns to illustrate the method.' },
+  { question: 'Can I connect a brokerage account?', answer: 'Moomoo integration requires a configured OpenD environment, a supported account and appropriate permissions.' },
+  { question: 'Does Quant’s Trade support paper trading?', answer: 'Yes. Internal paper workflows are implemented. Broker-connected paper mode requires compatible account configuration.' },
+  { question: 'Is live trading available?', answer: 'Live trading is disabled. Broker acceptance and explicit activation are required before any live release.' },
+  { question: 'Does Quant’s Trade give financial advice?', answer: 'The platform provides research and testing tools. You are responsible for investment decisions.' },
+  { question: 'How are broker credentials protected?', answer: 'The reviewed broker credential store uses encryption. Account data is owner-scoped, and deployment and broker configuration determine access.' },
+  { question: 'Can I access Quant’s Trade for free?', answer: 'Free and Pro are planned. Public registration, pricing and usage limits are pending. The website demos are open to explore.' },
+  { question: 'How do I request access?', answer: 'Use the enquiry link above and tell us what you want to research, build or test.' },
 ];

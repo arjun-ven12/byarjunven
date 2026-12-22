@@ -46,6 +46,10 @@ const id = `letters-${source}`;
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       )}
+      <div data-letters-paused hidden>
+        <p>Email signup is paused. You can still read the essays online.</p>
+        <a class="button button-light" href="/writing/">Browse essays <span aria-hidden="true">↗</span></a>
+      </div>
       <p class="signoff">{letters.signoff}</p>
     </div>
   </div>

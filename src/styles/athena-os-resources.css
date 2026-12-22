@@ -1,0 +1,53 @@
+body:has(.ao-header-glass) {
+  --ao-muted: #465858;
+  --ao-paper: #f6f2ec;
+  --ao-off: #ebe3d7;
+  --ao-air: #eeebe3;
+  --ao-line: #cfc5b7;
+  --ao-space: clamp(56px, 8.4vw, 112px);
+  --nav-surface: var(--paper);
+  background: var(--paper);
+}
+
+html:has(.ao-header-glass) { --nav-scroll-offset: 68px; }
+
+.ao-header-glass a:hover,
+.ao-header-glass a[aria-current="page"]:not(.ao-brand),
+body:has(.ao-header-glass) .ao-footer a:hover { color: var(--ao-dark-teal); }
+
+body:has(.ao-header-glass) .ao :is(h1,h2,h3) { font-family: var(--serif); font-weight: 510; }
+body:has(.ao-header-glass) .ao h1 { letter-spacing: -.051em; line-height: .92; }
+body:has(.ao-header-glass) .ao h2 { letter-spacing: -.044em; }
+body:has(.ao-header-glass) .ao-architecture h1 { letter-spacing: -.065em; }
+body:has(.ao-header-glass) .ao-heading > p:not(.ao-label) { max-width: 55ch; margin-top: .75rem; font: 450 clamp(1.2rem, 1.65vw, 1.48rem)/1.43 var(--serif); }
+
+.ao-topic-page { padding-block: clamp(45px, 7vw, 96px); }
+body:has(.ao-header-glass) .ao-topic-page h1 { max-width: 18ch; font-size: clamp(3rem, 7vw, 6.75rem); letter-spacing: -.042em; }
+.ao-topic-page .ao-heading, body:has(.ao-header-glass) .ao-architecture .ao-heading {
+  border-bottom: 1px solid var(--ao-line);
+  padding-bottom: clamp(18px, 3.2vw, 43px);
+}
+.ao-topic-page .ao-heading + .ao-pricing { margin-top: clamp(20px, 3vw, 42px); }
+.ao-topic-section { max-width: 73ch; margin-top: clamp(27px, 5vw, 56px); padding-top: clamp(18px, 3vw, 32px); border-top: 1px solid var(--ao-line); }
+body:has(.ao-header-glass) .ao-topic-section h2 { font-size: clamp(1.75rem, 4vw, 3rem); text-wrap: pretty; }
+.ao-topic-section p, body:has(.ao-header-glass) .ao-architecture section p {
+  margin-top: .75rem;
+  color: var(--ao-muted);
+  font: 450 clamp(1.16rem, 1.55vw, 1.4rem)/1.45 var(--serif);
+}
+.ao-topic-section + .at-lab-gallery { margin-top: clamp(17px, 3vw, 35px); }
+.ao-example-values { display: inline-block; margin-top: .85rem; padding: .5rem .75rem; background: var(--ao-air); border-radius: 6px; font-size: clamp(.8rem, 2.8vw, 1rem); }
+.ao-topic-page .at-lab-gallery { max-width: 1020px; }
+
+body:has(.ao-header-glass) .ao-plan { background: var(--ao-paper); }
+body:has(.ao-header-glass) .ao-plan-pro { background: var(--ao-air); }
+.ao .ao-plan-description { color: var(--ao-muted); line-height: 1.55; margin-bottom: 22px; }
+
+@media (max-width: 570px) {
+  html:has(.ao-header-glass) { --nav-scroll-offset: 56px; }
+}
+@media (max-width: 380px) {
+  html:has(.ao-header-glass) { --nav-scroll-offset: 96px; }
+  .ao-header-glass .ao-nav { flex-wrap: wrap; gap: 0; padding-block: 3px; }
+  .ao-header-glass .ao-nav nav { flex: 1 0 100%; justify-content: space-between; }
+}

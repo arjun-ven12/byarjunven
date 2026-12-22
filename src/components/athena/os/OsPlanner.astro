@@ -1,4 +1,6 @@
 ---
+import { portfolioLink } from '../../../lib/product-links';
+import AgentMap from './AgentMap.astro';
 import MacWindow from '../minimalist/MacWindow.astro';
 import { objectiveMax, objectiveMin, plannerPath } from '../../../lib/athena-planner';
 
@@ -19,25 +21,17 @@ const sections = [
         <p>Describe the outcome you want. Get a proposed plan for the work.</p>
         <form action={plannerPath} method="post" data-ao-planner>
           <label for="athena-planner-objective">Your objective</label>
-          <textarea id="athena-planner-objective" name="objective" rows="3" minlength={objectiveMin} maxlength={objectiveMax} aria-describedby="ao-planner-privacy" required placeholder="Create a software company, then plan its first application, brand, and launch."></textarea>
+          <textarea id="athena-planner-objective" name="objective" readonly rows="3" minlength={objectiveMin} maxlength={objectiveMax} aria-describedby="ao-planner-privacy" required placeholder="Build a booking app for independent tutors and plan its pilot launch."></textarea>
           <div class="ao-planner-actions">
             <button type="submit" class="ao-button" disabled>Generate Plan</button>
             <p data-planner-status role="status"></p>
             <button type="button" class="ao-planner-back" data-planner-back hidden>Back to previous plan</button>
           </div>
-          <p id="ao-planner-privacy">Cloudflare Workers AI processes your text. Athena’s site doesn’t save it. Leave out confidential details. <a href="/privacy/#athena-planner-privacy">Privacy details</a></p>
+          <p id="ao-planner-privacy">Cloudflare Workers AI processes your text. Athena’s site doesn’t save it. Leave out confidential details. <a href={portfolioLink('/privacy/#athena-planner-privacy')}>Privacy details</a></p>
           <noscript><p>Enable JavaScript to generate a plan, or <a href="#workflow">view the walkthrough</a>.</p></noscript>
         </form>
       </div>
-      <aside class="ao-planner-outline" aria-label="What a plan includes">
-        <p class="ao-planner-kicker">Planning preview</p>
-        <ol role="list">
-          <li><span>01</span> Understand the objective</li>
-          <li><span>02</span> Identify the work and specialists</li>
-          <li><span>03</span> Set dependencies and review points</li>
-        </ol>
-        <p>Planning only. Execution stays outside this demo.</p>
-      </aside>
+      <AgentMap />
     </div>
     <div class="ao-planner-results" data-planner-results hidden>
       <header>
@@ -96,29 +90,100 @@ const sections = [
   const details = result?.querySelector<HTMLDetailsElement>('details');
   const tasks = result?.querySelector<HTMLOListElement>('[data-plan-tasks]');
 
+  function typeExample(field: HTMLTextAreaElement) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const example = field.placeholder;
+    if (motion.matches || field.value || field.matches(':focus') || !('IntersectionObserver' in window)) return;
+
+    let timer: number | undefined;
+    let index = 0;
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      field.placeholder = example;
+      field.removeEventListener('focus', stop);
+      field.removeEventListener('input', stop);
+      motion.removeEventListener('change', stop);
+    };
+    const type = () => {
+      if (field.value || field.matches(':focus') || ++index >= example.length) return stop();
+      field.placeholder = example.slice(0, index) + '▏';
+      timer = window.setTimeout(type, example[index - 1] === ',' ? 190 : 44);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.4) return;
+      observer.disconnect();
+      timer = window.setTimeout(type, 300);
+    }, { threshold: 0.4 });
+    field.placeholder = '▏';
+    field.addEventListener('focus', stop);
+    field.addEventListener('input', stop);
+    motion.addEventListener('change', stop);
+    observer.observe(field);
+  }
+
+  if (input) typeExample(input);
+
   if (editor && form && input && button && status && result && heading && strategy && stages && tasks && back && details) {
     const openResult = () => {
       editor.hidden = true;
       result.hidden = false;
       heading.focus();
     };
+    let sampleMode = false;
     back.addEventListener('click', openResult);
     result.querySelector('[data-planner-edit]')?.addEventListener('click', (event) => {
       event.preventDefault();
       result.hidden = true;
       editor.hidden = false;
-      back.hidden = false;
+      back.hidden = sampleMode;
       status.textContent = '';
-      input.focus();
+      if (sampleMode) button.focus();
+      else input.focus();
     });
+    function showSampleOption() {
+      sampleMode = true;
+      input!.readOnly = true;
+      button!.type = 'button';
+      button!.disabled = false;
+      button!.textContent = 'View sample plan';
+      status!.textContent = '';
+      editor!.querySelector('h2')!.textContent = 'See how Athena plans a project.';
+      editor!.querySelector('h2 + p')!.textContent = 'See how a project brief becomes a plan with tasks and review points.';
+      form!.querySelector('label')!.textContent = 'Example objective';
+      form!.querySelector('#ao-planner-privacy')!.textContent = 'This example is prewritten. No request is sent to an AI model.';
+      result!.querySelector('[data-planner-edit]')!.textContent = 'Back to example';
+      result!.querySelector('.ao-planner-result-top p')!.textContent = 'Sample plan';
+      button!.addEventListener('click', () => showPlan({
+        objective: 'Launch a booking app for independent tutors',
+        strategy: 'Start with one tutor and one student. Test a complete booking before inviting a small pilot group.',
+        research: ['Ask tutors how they handle schedule changes and double bookings.'],
+        specialists: [
+          { role: 'Product lead', contribution: 'Define the first booking flow.' },
+          { role: 'Engineer', contribution: 'Build and test availability checks.' },
+          { role: 'Designer', contribution: 'Prepare the booking page and launch copy.' },
+        ],
+        tasks: [
+          { title: 'Define the pilot', task: 'Agree on available times, cancellation rules and a successful booking.', dependsOn: [] },
+          { title: 'Build the prototype', task: 'Use sample calendars and test two requests for the same slot.', dependsOn: [1] },
+          { title: 'Prepare the launch', task: 'Review the booking flow, brand assets and invitation draft before release.', dependsOn: [2] },
+        ],
+        tools: ['Test calendar', 'Prototype workspace'],
+        deliverables: ['Booking prototype', 'Test report', 'Pilot invitation draft'],
+        approvals: ['The owner reviews the prototype and approves any invitations.'],
+        assumptions: ['The pilot uses sample data and excludes payments.'],
+      }));
+    }
     status.textContent = 'Connecting to the planner…';
     fetch(form.action, { signal: AbortSignal.timeout(6000) })
       .then(async (response) => response.ok && (await response.json()).available === true)
       .then((available) => {
-        button.disabled = !available;
-        status.textContent = available ? '' : 'Live planning is unavailable on this deployment.';
+        if (!available) return showSampleOption();
+        input.readOnly = false;
+        button.disabled = false;
+        status.textContent = '';
       })
-      .catch(() => { status.textContent = 'Planner connection unavailable. Reload to try again.'; });
+      .catch(showSampleOption);
 
     function fillList(key: string, values: string[]) {
       const list = result!.querySelector(`[data-plan-list="${key}"]`);
@@ -164,7 +229,7 @@ const sections = [
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (button.disabled) return;
+      if (sampleMode || button.disabled) return;
       button.disabled = true;
       back.disabled = true;
       button.textContent = 'Planning…';

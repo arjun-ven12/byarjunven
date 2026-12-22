@@ -13,7 +13,8 @@ export const site = {
   email: 'hello@arjunven.com',
   github: 'https://github.com/arjun-ven12',
   linkedin: '',
-  instagram: '',
+  instagram: 'https://www.instagram.com/byarjunven/',
+  x: '',
   image: '/images/headland-social.jpg',
 };
 
@@ -51,6 +52,12 @@ export const studies = {
     preview: 'Order execution and portfolio risk in simulated trading',
     imageAlt: 'BlackSealed investment simulator on a desktop screen',
     source: 'https://arjunaravapalli.framer.website/work/stocks-and-deriavative-options',
+    overview: {
+      problem: 'Order type and options leverage can hide risks that a portfolio balance alone won’t show.',
+      work: 'I built a trading simulator to compare execution, options exposure, and settlement designs.',
+      result: 'In simulation, limit orders reduced slippage but missed more fills. Options exposure could exceed what the cash invested suggested.',
+      resultsAnchor: 'results-and-observations',
+    },
   },
   displayzen: {
     name: 'DisplayZen',
@@ -60,5 +67,11 @@ export const studies = {
     preview: '200+ reported pre-launch waitlist signups',
     imageAlt: 'White architectural structure against a teal sky in the original DisplayZen case study',
     source: 'https://arjunaravapalli.framer.website/work/product-monetisation-growth',
+    overview: {
+      problem: 'Could an educational product validate demand early and acquire customers organically?',
+      work: 'I built a waitlist-led launch, set up attribution, and compared organic and paid acquisition.',
+      result: 'The launch drew 200+ waitlist signups. The study reports a 5.5% waitlist-to-purchase rate and a 1.5% paid visitor-to-purchase rate.',
+      resultsAnchor: 'quantitative-results-summary',
+    },
   },
 };

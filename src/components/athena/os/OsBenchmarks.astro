@@ -1,0 +1,64 @@
+---
+const benchmarks = [
+  {
+    target: '50%',
+    label: 'Less hands-on time',
+    method: 'Active time spent briefing, coordinating, reviewing and correcting work compared with a manual workflow.',
+  },
+  {
+    target: '2×',
+    label: 'Work completed per day',
+    method: 'Accepted deliverables per working day across identical project briefs, deadlines and acceptance criteria.',
+  },
+  {
+    target: '30%',
+    label: 'Lower cost per deliverable',
+    method: 'Human labour, model inference, tool fees and retries per accepted deliverable at the same quality threshold.',
+  },
+  {
+    target: '99%',
+    label: 'Acceptance-test pass rate',
+    method: 'Proportion of independently defined tests passed, accounting for failures and unfinished tasks.',
+  },
+];
+---
+<section id="benchmarks" class="ao-section ao-benchmarks" aria-labelledby="ao-benchmarks-title">
+  <div class="ao-wrap">
+    <header class="ao-heading" data-ao-reveal>
+      <p class="ao-label">Performance &amp; validation · Benchmark targets</p>
+      <h2 id="ao-benchmarks-title">Intelligence measured by results.</h2>
+      <p>We measure Athena’s performance by completed work, time, cost and quality. The figures below are targets for validation.</p>
+    </header>
+    <div class="ao-benchmark-panel" data-ao-reveal>
+      <dl class="ao-benchmark-grid">
+        {benchmarks.map(({ target, label, method }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd class="ao-benchmark-value">{target}</dd>
+            <dd class="ao-benchmark-method">{method}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+<style>
+  .ao-benchmarks { background: var(--ao-paper); }
+  .ao-benchmark-panel { border: 1px solid var(--ao-line); border-radius: 14px; overflow: hidden; background: var(--ao-off); }
+  .ao-benchmark-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ao-benchmark-grid > div { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 3vw, 34px); border-inline-end: 1px solid var(--ao-line); }
+  .ao-benchmark-grid > div:last-child { border-inline-end: 0; }
+  .ao-benchmark-grid dt { font-size: 1rem; font-weight: 760; }
+  .ao-benchmark-value { order: -1; color: var(--ao-dark-teal); font-weight: 750; font-size: clamp(2.6rem, 5.3vw, 5rem); letter-spacing: -.07em; line-height: 1; }
+  .ao-benchmark-method { font-size: .9rem; line-height: 1.6; color: var(--ao-muted); }
+  @media (max-width: 900px) {
+    .ao-benchmark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ao-benchmark-grid > div:nth-child(2n) { border-inline-end: 0; }
+    .ao-benchmark-grid > div:nth-child(-n+2) { border-bottom: 1px solid var(--ao-line); }
+  }
+  @media (max-width: 460px) {
+    .ao-benchmark-grid { grid-template-columns: 1fr; }
+    .ao-benchmark-grid > div { border-inline-end: 0; }
+    .ao-benchmark-grid > div:not(:last-child) { border-bottom: 1px solid var(--ao-line); }
+  }
+</style>

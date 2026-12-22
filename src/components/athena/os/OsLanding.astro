@@ -1,4 +1,6 @@
 ---
+import { portfolioLink } from '../../../lib/product-links';
+import ProductNav from '../../ProductNav.astro';
 import Base from '../../../layouts/Base.astro';
 import Explorer from './Explorer.astro';
 import OsAccess from './OsAccess.astro';
@@ -8,28 +10,29 @@ import OsPrivacy from './OsPrivacy.astro';
 import OsFounder from './OsFounder.astro';
 import OsDemo from './OsDemo.astro';
 import OsAcrossDevices from './OsAcrossDevices.astro';
-import OsMedia from './OsMedia.astro';
+import OsTeam from './OsTeam.astro';
+import OsBenchmarks from './OsBenchmarks.astro';
 import { osMedia } from '../../../lib/athena-os-media';
 import OsPlanner from './OsPlanner.astro';
-import { athenaRoot, athenaSales } from '../../../lib/athena';
+import { athenaRoot, athenaBusiness, athenaDiscovery } from '../../../lib/athena';
 import { site } from '../../../lib/site';
-import { capabilities, osCopy, osArchitecture } from '../../../lib/athena-os';
+import { capabilities, osCopy } from '../../../lib/athena-os';
 import '../../../styles/athena-os.css';
 import '../../../styles/athena-os-business.css';
 
-const { hero, capabilities: possibilities, memory, agents, access } = osCopy;
+const { hero, capabilities: possibilities, access } = osCopy;
 const [heroOpening, heroClosing] = hero.title.split(', ');
 ---
 <Base title={hero.title.slice(0, -1)} description={hero.description} variant="athena" image={osMedia.command.asset.src}>
-  <header class="ao-header" slot="header">
-    <div class="ao-wrap ao-nav">
-      <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
-      <nav aria-label="Athena OS"><a href="#capabilities">Capabilities</a><a href="#privacy">Privacy</a></nav>
-      <a class="ao-nav-cta" href="#contact">Contact <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
-
-  <div class="ao">
+  <ProductNav slot="header" overlay product="Athena OS" accessHref="#access" productHref={athenaRoot} links={[
+    { href: '#workflow', label: 'Workflow' },
+    { href: '#capabilities', label: 'Capabilities' },
+    { href: '#across-devices', label: 'Devices' },
+    { href: '#privacy', label: 'Privacy' },
+    { href: '#memory', label: 'Intelligence' },
+    { href: athenaBusiness, label: 'Business' },
+  ]} />
+  <div class="ao ao-landing">
     <section class="ao-hero" aria-labelledby="ao-title">
       <div class="ao-wrap">
         <div class="ao-hero-copy">
@@ -41,7 +44,7 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
               <a class="ao-button" href="#objective-planner" data-product-event="athena">{hero.primary} <span aria-hidden="true">↓</span></a>
               <a class="ao-link" href="#access">{hero.secondary} <span aria-hidden="true">↓</span></a>
             </div>
-            <a class="ao-hero-devices" href="#across-devices">Web and paired Android <span aria-hidden="true">↓</span></a>
+            <a class="ao-hero-devices ao-hero-business" href={athenaBusiness}>Business solutions also available <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="ao-hero-visual">
@@ -58,7 +61,9 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
           <h2 id="ao-capabilities-title">{possibilities.title}</h2>
           <p>{possibilities.description}</p>
         </header>
-        <Explorer id="cap" label="Capability examples" views={capabilities} />
+        <div data-capability-track>
+          <Explorer id="cap" label="Capability examples" views={capabilities} />
+        </div>
       </div>
     </section>
 
@@ -66,69 +71,9 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
 
     <OsPrivacy />
 
-    <section id="memory" class="ao-section ao-memory" aria-labelledby="ao-memory-title">
-      <div class="ao-wrap">
-        <header class="ao-heading" data-ao-reveal>
-          <p class="ao-label">{memory.eyebrow}</p>
-          <h2 id="ao-memory-title">{memory.title}</h2>
-          <p>{memory.description}</p>
-        </header>
-        <figure class="ao-learning-system" data-ao-reveal aria-labelledby="ao-learning-system-title">
-          <figcaption class="ao-diagram-label" id="ao-learning-system-title">Continuous improvement · Architecture</figcaption>
-          <div class="ao-learning-operations">
-            <ol class="ao-learning-track" role="list">
-              <li><span>01</span><div><h3>Experience</h3><p>{memory.experience}</p></div></li>
-              <li><span>02</span><div><h3>Optimization</h3><p>{memory.optimization}</p></div></li>
-            </ol>
-            <p class="ao-learning-return"><span aria-hidden="true">↑</span> Reviewed approaches can be reused and evaluated again.</p>
-          </div>
-          <div class="ao-learning-model">
-            <p class="ao-diagram-label">03 <span>Separate research track</span></p>
-            <h3>Model Evolution</h3>
-            <p>{memory.evolution}</p>
-          </div>
-        </figure>
-        <a class="ao-link ao-learning-link" href={osArchitecture + '#memory-and-training'}>How Athena adapts <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+    <OsTeam />
 
-    <section id="agents" class="ao-section ao-agents" aria-labelledby="ao-agents-title">
-      <div class="ao-wrap">
-        <header class="ao-heading" data-ao-reveal>
-          <p class="ao-label">{agents.eyebrow}</p>
-          <h2 id="ao-agents-title">{agents.title}</h2>
-          <p>{agents.description}</p>
-        </header>
-        <figure class="ao-ecosystem" data-ao-reveal aria-labelledby="ao-ecosystem-title">
-          <figcaption class="ao-diagram-label" id="ao-ecosystem-title">Athena’s agent ecosystem · Architecture illustration</figcaption>
-          <div class="ao-ecosystem-network">
-            <div class="ao-ecosystem-core">
-              <span class="ao-ecosystem-mark" aria-hidden="true">Λ</span>
-              <h3>Athena Core</h3>
-              <p>Match capabilities to the work and delegate within defined limits.</p>
-            </div>
-            <div class="ao-ecosystem-teams">
-              <h3>Specialist teams</h3>
-              <ul role="list" aria-label="Examples of specialist capabilities">
-                {agents.specialties.map((name) => <li>{name}</li>)}
-              </ul>
-              <p>Example capabilities. Assignments depend on fit and availability.</p>
-            </div>
-            <div class="ao-ecosystem-work">
-              <h3>Tasks &amp; responsibilities</h3>
-              <p>Specialists own defined tasks, coordinate handoffs, and share permitted context.</p>
-            </div>
-          </div>
-          <div class="ao-ecosystem-governance">
-            <h3>Evaluation &amp; governance</h3>
-            <p>Permissions and resource limits govern work. Reviews can inform later assignments.</p>
-          </div>
-        </figure>
-        <div class="ao-workforce-detail" data-ao-reveal>
-          <OsMedia mediaKey="workforce" presentation="detail" sizes="(max-width: 1000px) 90vw, 950px" />
-        </div>
-      </div>
-    </section>
+    <OsBenchmarks />
 
     <OsFounder />
 
@@ -154,7 +99,7 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
           <p>For business solutions, partnerships, product enquiries, and collaboration.</p>
         </div>
         <div class="ao-contact-actions">
-          <a id="contact-sales" class="ao-button" href={athenaSales} data-product-event="athena">Contact Sales <span aria-hidden="true">↗</span></a>
+          <a id="contact-sales" class="ao-button" href={athenaDiscovery} data-product-event="athena">Book a discovery call <span aria-hidden="true">↗</span></a>
           <a class="ao-link" href={`mailto:${site.email}?subject=Athena%20product%20enquiry`}>General enquiries <span aria-hidden="true">↗</span></a>
           <a class="ao-link" href={`mailto:${site.email}?subject=Athena%20partnership%20enquiry`}>Partnerships <span aria-hidden="true">↗</span></a>
         </div>
@@ -165,7 +110,7 @@ const [heroOpening, heroClosing] = hero.title.split(', ');
   <footer class="ao-footer" slot="footer">
     <div class="ao-wrap">
       <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
-      <nav aria-label="Athena OS resources"><a href="#faq">FAQ</a><a href="#access">Plans</a><a href="/privacy/">Website privacy</a></nav>
+      <nav aria-label="Athena OS resources"><a href="#faq">FAQ</a><a href="#access">Plans</a><a href={portfolioLink('/privacy/')}>Website privacy</a></nav>
     </div>
   </footer>
 </Base>

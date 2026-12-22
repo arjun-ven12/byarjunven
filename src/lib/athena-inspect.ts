@@ -29,7 +29,49 @@ for (const widget of document.querySelectorAll<HTMLElement>('[data-athena-inspec
     if (previous) previous.disabled = index === 0;
     if (next) next.disabled = index === tabs.length - 1;
     if (indicator) indicator.textContent = `${index + 1} of ${tabs.length} · ${tabs[index].dataset.label}`;
-    if (focus) tabs[index].focus();
+    if (focus) tabs[index].focus({ preventScroll: !!track });
+    if (track && list instanceof HTMLElement && list.scrollWidth > list.clientWidth) {
+      const tab = tabs[index];
+      const shift = tab.getBoundingClientRect().left - list.getBoundingClientRect().left;
+      list.scrollLeft += shift + (tab.offsetWidth - list.clientWidth) / 2;
+    }
+  }
+
+  const track = widget.closest<HTMLElement>('[data-capability-track]');
+  let select = activate;
+  if (track) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let step = 0;
+    let inset = 0;
+    const offset = () => inset - track.getBoundingClientRect().top;
+    const sync = () => {
+      if (!step) return;
+      const index = Math.max(0, Math.min(tabs.length - 1, Math.round(offset() / step)));
+      if (index !== current) activate(index, tabs.includes(document.activeElement as HTMLAnchorElement));
+    };
+    select = (index, focus = false) => {
+      activate(index, focus);
+      if (step) window.scrollBy({ top: index * step - offset(), behavior: 'instant' });
+    };
+    const layout = () => {
+      const height = document.documentElement.clientHeight;
+      inset = Math.max(12, Math.round((height - widget.offsetHeight) / 2));
+      step = motion.matches || widget.offsetHeight > height - 24 ? 0 : Math.round(height * 0.56);
+      track.style.setProperty('--cap-height', widget.offsetHeight + 'px');
+      track.style.setProperty('--cap-travel', (tabs.length - 1) * step + 'px');
+      widget.style.setProperty('--cap-inset', inset + 'px');
+      track.toggleAttribute('data-pinned', step > 0);
+      sync();
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', layout);
+    motion.addEventListener('change', layout);
+    new ResizeObserver(layout).observe(widget);
+    window.addEventListener('load', () => {
+      layout();
+      const index = fromHash();
+      if (index >= 0) select(index);
+    }, { once: true });
   }
 
   tabs.forEach((tab, index) => {
@@ -41,7 +83,7 @@ for (const widget of document.querySelectorAll<HTMLElement>('[data-athena-inspec
     panel.tabIndex = 0;
     tab.addEventListener('click', (event) => {
       event.preventDefault();
-      activate(index);
+      select(index);
     });
     tab.addEventListener('keydown', (event) => {
       const target = {
@@ -54,13 +96,13 @@ for (const widget of document.querySelectorAll<HTMLElement>('[data-athena-inspec
       }[event.key];
       if (target === undefined) return;
       event.preventDefault();
-      activate(target, true);
+      select(target, true);
     });
   });
   const fromHash = () => tabs.findIndex((tab) => tab.hash === location.hash);
   window.addEventListener('hashchange', () => {
     const index = fromHash();
-    if (index >= 0) activate(index);
+    if (index >= 0) select(index);
   });
   previous?.addEventListener('click', () => {
     if (current > 0) {

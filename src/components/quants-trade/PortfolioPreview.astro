@@ -1,0 +1,19 @@
+<div class="qt-exposure" data-exposure>
+  <h3>Preview the allocation</h3>
+  <p>Sample portfolio worth $100,000 with $18,000 in the selected sector.</p>
+  <label for="qt-exposure-order">Proposed purchase <output for="qt-exposure-order">$12,000</output></label>
+  <input id="qt-exposure-order" type="range" min="0" max="30000" step="1000" value="12000" />
+  <meter min="0" max="50" low="35" high="35" optimum="20" value="30" aria-label="Sector allocation percent"></meter>
+  <p data-exposure-result role="status">18% → 30% sector exposure. Within the illustrative 35% limit.</p>
+</div>
+<script>
+  const order = document.querySelector<HTMLInputElement>('#qt-exposure-order')!;
+  const group = order.closest('[data-exposure]')!;
+  order.addEventListener('input', () => {
+    const allocation = 18 + order.valueAsNumber / 1000;
+    group.querySelector('output')!.value = '$' + order.valueAsNumber.toLocaleString('en-US');
+    group.querySelector('meter')!.value = allocation;
+    group.querySelector('[data-exposure-result]')!.textContent =
+      `18% → ${allocation}% sector exposure. ${allocation > 35 ? 'Exceeds' : 'Within'} the illustrative 35% limit.`;
+  });
+</script>

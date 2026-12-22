@@ -13,7 +13,13 @@ const firstStage = osMedia[workflowViews[0].media].title;
   <div class="ao-wrap">
     <header class="ao-heading" data-ao-reveal>
       <h2 id="ao-workflow-title">{workflow.title}</h2>
+      <p>Give Athena an objective and let its specialists coordinate the steps from planning to delivery. Review the work, track progress and spend more time on the decisions that matter.</p>
     </header>
+    <ul class="ao-workflow-benefits" aria-label="How Athena creates value" role="list">
+      <li><h3>Save time</h3><p>Automate recurring tasks and reduce the hours spent chasing updates, gathering information and coordinating handoffs.</p></li>
+      <li><h3>Finish more work</h3><p>Coordinate specialist agents across engineering, research and operations, with dependencies and review points in one place.</p></li>
+      <li><h3>Control operating costs</h3><p>Set budgets and approval rules, choose appropriate models and track execution so resources go toward the work that matters.</p></li>
+    </ul>
     <div class="ao-demo" data-ao-demo data-ao-reveal>
       <div class="ao-demo-brief">
         <p class="ao-demo-disclosure">{recording.asset?.kind === 'video' ? recording.caption ?? 'Recorded Athena OS demo' : workflow.disclosure}</p>

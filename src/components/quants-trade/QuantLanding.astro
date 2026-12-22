@@ -1,66 +1,81 @@
 ---
+import { quantLegalLinks, showQuantLegalDrafts } from '../../lib/quant-legal';
+import { portfolioLink } from '../../lib/product-links';
+import ProductNav from '../ProductNav.astro';
 import Base from '../../layouts/Base.astro';
 import Capture from './Capture.astro';
-import ResearchDemo from './ResearchDemo.astro';
-import { qtRoot, qtAccess, qtHero, journey, matrix, faq, qtMedia } from '../../lib/quants-trade';
-import { achievements, portraits } from '../../lib/site';
+import InteractiveLab from './InteractiveLab.astro';
+import TradingWorkflow from './TradingWorkflow.astro';
+import PortfolioPreview from './PortfolioPreview.astro';
+import { qtRoot, qtAccess, qtHero, matrix, faq, qtMedia } from '../../lib/quants-trade';
+import ProductFounder from '../athena/os/OsFounder.astro';
 import '../../styles/quants-trade.css';
 
-const portrait = portraits.about ?? portraits.hero;
+const layers = [
+  ['Market data', 'Configured providers supply prices and account context.'],
+  ['Quantitative engine', 'Versioned rules feed deterministic replay, sensitivity and stress tests.'],
+  ['Portfolio state', 'Saved positions and strategy attribution make proposed exposure reviewable.'],
+  ['Risk and execution', 'Checks and approval gates sit between proposals and broker adapters.'],
+];
 const plans = [
-  { title: 'Free', description: 'An introductory path for market exploration, research, and supported strategy experiments.' },
-  { title: 'Pro', description: 'A planned tier for deeper analysis, expanded compute or usage, and supported automation.' },
+  {
+    title: 'Free',
+    audience: 'Start with one strategy',
+    description: 'For traders learning how to turn a market hypothesis into rules they can test and explain.',
+    details: [
+      ['Develop a first rule', 'Define entry and exit conditions for a single idea.'],
+      ['Read a replay', 'Compare a strategy with a benchmark and see what costs do to the result.'],
+      ['Get comfortable with risk', 'Inspect drawdown and explore how a trade would change sample exposure.'],
+    ],
+    example: 'Test one moving-average rule and review where it loses money.',
+  },
+  {
+    title: 'Pro',
+    audience: 'Research across strategies',
+    description: 'For active researchers who want to run larger experiments and compare how strategies work together.',
+    details: [
+      ['Compare strategy versions', 'Study how changes to parameters, costs and test windows affect the outcome.'],
+      ['Challenge the assumptions', 'Use stress scenarios and walk-forward evaluation to investigate how a rule holds up.'],
+      ['Review portfolio fit', 'Compare allocations, concentration and exposure before preparing a paper proposal.'],
+    ],
+    example: 'Compare several rule versions across assets, then stress-test the portfolio.',
+  },
 ] as const;
+const structuredProduct = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Quant’s Trade',
+    applicationCategory: 'FinanceApplication', description: qtHero.description,
+    url: new URL(qtRoot, Astro.site).href, image: new URL(qtMedia.hero.src, Astro.site).href,
+  });
 ---
 <Base title="Quant’s Trade" description={qtHero.description} image={qtMedia.hero.src} variant="quants-trade">
-  <header class="qt-header" slot="header">
-    <div class="qt-wrap qt-nav">
-      <a class="qt-brand" href={qtRoot}><span class="qt-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quant’s Trade</a>
-      <nav aria-label="Quant’s Trade"><a href="#platform">Platform</a><a href="#validation">Validation</a></nav>
-      <a class="qt-nav-cta" href="#access">Access <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredProduct} />
+  <ProductNav slot="header" overlay product="Quant’s Trade" accessHref="#access" productHref={qtRoot} links={[
+    { href: '#workflow', label: 'Workflow' },
+    { href: '#strategy', label: 'Strategy' },
+    { href: '#validation', label: 'Research' },
+    { href: '#risk', label: 'Portfolio' },
+    { href: '#infrastructure', label: 'Infrastructure' },
+  ]} />
 
   <div class="qt">
     <section class="qt-hero" aria-labelledby="qt-title">
       <div class="qt-wrap">
         <div class="qt-hero-copy">
-          <p class="qt-label">AI-first quantitative trading platform</p>
-          <h1 id="qt-title">{qtHero.title}</h1>
+          <p class="qt-label">The intelligent quantitative trading platform</p>
+          <h1 id="qt-title">Trade with conviction.<br /><span>Built on evidence.</span></h1>
           <div class="qt-hero-aside">
             <p>{qtHero.description}</p>
             <div class="qt-actions">
-              <a class="qt-button" href={qtAccess()} data-product-event="quants-trade">Request Access <span aria-hidden="true">↗</span></a>
-              <a class="qt-link" href="#platform">Explore the Platform <span aria-hidden="true">↓</span></a>
+              <a class="qt-button" href="#strategy">Explore Quant’s Trade <span aria-hidden="true">↓</span></a>
+              <a class="qt-link" href="#access">View access options <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
-        <div class="qt-hero-visual">
-          <div class="qt-hero-primary"><Capture name="hero" priority /></div>
-          <div class="qt-hero-secondary"><Capture name="scan" /></div>
-        </div>
-        <p class="qt-hero-caption"><span>{qtHero.tagline}</span><span>Actual product interface · simulated demo data</span></p>
       </div>
     </section>
 
-    <section class="qt-section qt-overview" id="platform" aria-labelledby="qt-platform-title">
-      <div class="qt-wrap">
-        <header class="qt-section-head qt-split-head">
-          <div><p class="qt-label">The investment workflow</p><h2 id="qt-platform-title">One platform.<br /> The entire quantitative process.</h2></div>
-          <p>From identifying an opportunity to reviewing the decision that follows, each stage gives the next one better evidence.</p>
-        </header>
-        <div class="qt-overview-layout">
-          <ol class="qt-journey" role="list">
-            {journey.map(({ title, text, href }, index) => (
-              <li><a href={href}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong>{title}</strong><p>{text}</p></a></li>
-            ))}
-          </ol>
-          <div class="qt-scan-window"><Capture name="scan" /><p class="qt-caption">Actual market scanner · simulated demo opportunities</p></div>
-        </div>
-      </div>
-    </section>
-
-    <ResearchDemo />
+    <TradingWorkflow />
+    <InteractiveLab />
 
     <section class="qt-section qt-matrix-section" id="matrix" aria-labelledby="qt-matrix-title">
       <div class="qt-wrap qt-matrix-layout">
@@ -102,7 +117,7 @@ const plans = [
             <p class="qt-risk-block">A separate demo proposal is blocked when sector exposure and risk budget are too high and news sensitivity is elevated.</p>
           </div>
         </div>
-        <div class="qt-risk-media"><Capture name="risk" /><p class="qt-caption">Actual approval preview · simulated demo data</p></div>
+        <PortfolioPreview />
       </div>
     </section>
 
@@ -120,6 +135,22 @@ const plans = [
       </div>
     </section>
 
+    <section class="qt-section qt-infrastructure" id="infrastructure" aria-labelledby="qt-infra-title">
+      <div class="qt-wrap">
+        <header class="qt-section-head qt-split-head">
+          <div><p class="qt-label">System architecture</p><h2 id="qt-infra-title">From market data to an approved proposal.</h2></div>
+          <p>Copilots can help draft and interpret rules. The evaluation engine calculates outcomes, while the risk layer checks proposals against account and strategy limits.</p>
+        </header>
+        <ol class="qt-layers">
+          {layers.map(([title,description]) => <li><h3>{title}</h3><p>{description}</p></li>)}
+        </ol>
+        <div class="qt-control">
+          <div><h3>Account access and control</h3><p>Broker credentials use encrypted storage. Owner-scoped access and approval gates govern supported account workflows.</p></div>
+          <div><h3>Start at your level</h3><p>Begin with a template and a paper workflow. Experienced researchers can move into versioned rules, portfolio replay and stress tests.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="qt-section qt-memory" id="memory" aria-labelledby="qt-memory-title">
       <div class="qt-wrap qt-memory-layout">
         <header class="qt-section-head">
@@ -132,37 +163,34 @@ const plans = [
       </div>
     </section>
 
-    <section class="qt-section qt-founder" aria-labelledby="qt-founder-title">
-      <div class="qt-wrap qt-founder-layout">
-        <div class="qt-founder-identity" data-portrait-slot="quants-trade-founder">
-          {portrait && <img src={portrait.src} alt="Portrait of Arjun Ven" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />}
-          <strong>Arjun Ven</strong><span>Founder &amp; Creator, Quant’s Trade</span>
-          <a class="qt-link" href="/#about">About Arjun Ven <span aria-hidden="true">↗</span></a>
-        </div>
-        <div>
-          <p class="qt-label">Behind Quant’s Trade</p>
-          <h2 id="qt-founder-title">Built by a product founder.</h2>
-          <p>Arjun Ven founded DisplayZen before building Quant’s Trade. These are historical DisplayZen results.</p>
-          <dl class="qt-founder-metrics">
-            {achievements.map(({ value, detail, context }) => <div><dt>{value}</dt><dd>{detail}{context === 'Historical Google Play ranking' && ' on Google Play'}</dd></div>)}
-          </dl>
-          <a class="qt-link" href="/work/displayzen/">DisplayZen case study <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+    <ProductFounder product={{
+      heading: 'Behind Quant’s Trade.',
+      role: 'Founder & Creator, Quant’s Trade',
+      background: 'Arjun Ven built and commercialized digital products as founder of DisplayZen. He brings that experience to Quant’s Trade, a platform for developing, testing and reviewing systematic trading strategies.',
+    }} />
 
     <section class="qt-section qt-access" id="access" aria-labelledby="qt-access-title">
       <div class="qt-wrap">
         <header class="qt-section-head">
           <p class="qt-label">Access</p>
-          <h2 id="qt-access-title">Start where you are.</h2>
-          <p>Free and Pro are intended plans. Public registration, pricing, and limits remain unconfirmed.</p>
+          <h2 id="qt-access-title">Choose how you want to research.</h2>
+          <p>Free and Pro are planned. The workflows below show who each plan is designed for. Pricing, plan limits and launch timing are still being finalized.</p>
         </header>
         <div class="qt-plans">
-          {plans.map(({ title, description }) => (
-            <article><h3>{title}</h3><p>{description}</p><a class="qt-button" href={qtAccess(title)} data-product-event="quants-trade" aria-label={`Request Access · ${title}`}>Request Access <span aria-hidden="true">↗</span></a></article>
+          {plans.map(({ title, audience, description, details, example }) => (
+            <article class:list={{ 'qt-plan-pro': title === 'Pro' }}>
+              <header><h3>{title}</h3><span>Planned</span></header>
+              <p class="qt-plan-audience">{audience}</p>
+              <p>{description}</p>
+              <dl>
+                {details.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+              </dl>
+              <div class="qt-plan-example"><strong>Example project</strong><p>{example}</p></div>
+              <a class="qt-button" href={qtAccess(title)} data-product-event="quants-trade">Ask about {title} <span aria-hidden="true">↗</span></a>
+            </article>
           ))}
         </div>
+        <a class="qt-link qt-access-demo" href="#strategy">Try the public Strategy Studio <span aria-hidden="true">↑</span></a>
       </div>
     </section>
 
@@ -175,10 +203,10 @@ const plans = [
 
     <section class="qt-section qt-final" aria-labelledby="qt-final-title">
       <div class="qt-wrap">
-        <h2 id="qt-final-title">Markets are complex. Your trading system shouldn’t be.</h2>
-        <p>Research with greater depth. Build with greater freedom. Test with greater rigor. Execute with greater control.</p>
+        <h2 id="qt-final-title">Better decisions begin with better questions.</h2>
+        <p>Explore systematic trading through research, testing and portfolio review.</p>
         <div class="qt-actions"><a class="qt-button" href={qtAccess()} data-product-event="quants-trade">Request Access <span aria-hidden="true">↗</span></a><a class="qt-link" href="#strategy">Explore Quant’s Trade <span aria-hidden="true">↑</span></a></div>
-        <p class="qt-disclosure">Trading involves risk, including loss of capital. Simulated results do not predict future performance. This page provides product information and does not provide investment advice.</p>
+        <p class="qt-disclosure">Trading involves risk, including loss of capital. Simulated results do not predict future performance. This page provides product information and does not provide investment advice. {showQuantLegalDrafts && <a href={qtRoot + 'risk/'}>Read the risk disclosure</a>}</p>
       </div>
     </section>
   </div>
@@ -186,7 +214,7 @@ const plans = [
   <footer class="qt-footer" slot="footer">
     <div class="qt-wrap">
       <a class="qt-brand" href={qtRoot}><span class="qt-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quant’s Trade</a>
-      <nav aria-label="Quant’s Trade resources"><a href="/#products">By Arjun Ven</a><a href="/privacy/">Website privacy</a></nav>
+      <nav aria-label="Quant’s Trade resources"><a href={portfolioLink('/#products')}>By Arjun Ven</a>{showQuantLegalDrafts ? quantLegalLinks.map(link => <a href={link.href}>{link.label}</a>) : <a href={portfolioLink('/privacy/')}>Website privacy</a>}</nav>
     </div>
   </footer>
 </Base>

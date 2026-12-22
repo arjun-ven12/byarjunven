@@ -8,9 +8,10 @@ interface Props {
   sizes?: string;
   showCaption?: boolean;
   linkToImage?: boolean;
+  priority?: boolean;
   presentation?: 'window' | 'detail';
 }
-const { mediaKey, sizes = '(max-width: 740px) 90vw, (max-width: 1420px) 60vw, 850px', showCaption = true, linkToImage = true, presentation = 'window' } = Astro.props;
+const { mediaKey, sizes = '(max-width: 740px) 90vw, (max-width: 1420px) 60vw, 850px', showCaption = true, linkToImage = true, priority = false, presentation = 'window' } = Astro.props;
 const ImageFrame = linkToImage ? 'a' : 'div';
 const slot: CaptureSlot = osMedia[mediaKey];
 const { title, alt, asset, ratio } = slot;
@@ -20,7 +21,7 @@ const caption = slot.caption ?? 'Athena OS interface capture';
   <MacWindow {title} tone="dark" chrome={presentation === 'window'} class={presentation === 'detail' ? 'ao-media-detail' : undefined}>
     {asset?.kind === 'image' ? (
       <ImageFrame class="am-capture-link" href={linkToImage ? (asset.full ?? asset.src) : undefined} aria-label={linkToImage ? `Open full capture of ${title}` : undefined}>
-        <OsCaptureImage {asset} {alt} {sizes} />
+        <OsCaptureImage {asset} {alt} {sizes} {priority} />
       </ImageFrame>
     ) : asset?.kind === 'video' ? (
       <video src={asset.src} poster={asset.poster} width={asset.width} height={asset.height} aria-label={alt} controls preload="none" playsinline>

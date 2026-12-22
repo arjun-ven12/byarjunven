@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductNav from '../../../components/ProductNav.astro';
+import BusinessAssessment from '../../../components/athena/os/BusinessAssessment.astro';
+import { athenaRoot, athenaBusiness, athenaDiscovery, athenaSales } from '../../../lib/athena';
+import { appCaseStudy } from '../../../lib/site';
+import { productLink, portfolioLink } from '../../../lib/product-links';
+import '../../../styles/athena-os.css';
+import '../../../styles/athena-business-page.css';
+
+const solutions = [
+  { title: 'Sales & customer enquiries', detail: 'Your team receives enquiries across email, forms and CRM. We can connect these systems to qualify leads, gather relevant information, draft responses and prepare follow-ups.', outcome: 'Faster responses and less time chasing potential customers.' },
+  { title: 'Operations & administration', detail: 'Pull information from spreadsheets, documents and business tools, prepare recurring reports, update records and route exceptions or approvals to the right person.', outcome: 'Fewer repetitive tasks and more time for high-value work.' },
+  { title: 'Engineering & construction', detail: 'Connect project data and supported CAD or MEP workflows to prepare schedules, calculations, document packages and technical checks for engineers to review.', outcome: 'More engineering capacity and less manual documentation.' },
+  { title: 'Finance & quantitative systems', detail: 'Consolidate financial data, run approved calculations, produce portfolio or risk reports and build specialist tools around your research and reporting processes.', outcome: 'Faster preparation of reviewable analysis and reports.' },
+  { title: 'Custom software & integrations', detail: 'Build client portals, internal dashboards and applications that connect the tools your team already uses. Automate information handoffs between otherwise disconnected systems.', outcome: 'Fewer disconnected tools and duplicated records.' },
+  { title: 'Private enterprise AI', detail: 'Give authorized employees AI-assisted access to internal documents, procedures and workflows. Scope private hosting, model routing, permissions and approval requirements around your data.', outcome: 'A controlled environment for sensitive business work.' },
+];
+const workflowExample = [
+  ['Capture', 'A customer requests a proposal through your website or email.'],
+  ['Prepare', 'Athena can retrieve the relevant service information, check the CRM and draft a tailored proposal.'],
+  ['Review', 'Your team reviews the proposal and approves any external communication.'],
+  ['Follow through', 'With configured integrations, the system can update the CRM and schedule the next follow-up.'],
+];
+const packages = [
+  { title: 'AI opportunity assessment', price: 'Free', detail: 'Enter a repetitive task and estimate how much staff time and labour capacity you could recover.', href: '#assessment', action: 'Start assessment' },
+  { title: 'Detailed workflow audit', price: 'S$500–1,500', detail: 'Receive a workflow map, an assessment of what can be automated and a prioritized implementation proposal.' },
+  { title: 'Focused automation', price: 'S$2,000–5,000', detail: 'Get one working automation for a repeatable process, such as weekly reporting or enquiry follow-ups, with agreed tests.' },
+  { title: 'Custom AI business system', price: 'S$5,000–20,000', detail: 'Get a tailored system connecting multiple tools, with AI specialists, reviewable outputs and a deployment plan.' },
+  { title: 'Complex enterprise deployment', price: 'S$20,000+', detail: 'Engage us for private AI infrastructure, multi-system engineering, bespoke software or complex enterprise integrations.' },
+  { title: 'Hosting, maintenance & support', price: 'S$300–2,000/mo', detail: 'Keep the system running with agreed hosting, monitoring, maintenance and workflow improvements.' },
+];
+const steps = [
+  ['Assess', 'Estimate the time your team spends on a repetitive process.'],
+  ['Discover', 'Discuss your priorities, tools and what a better outcome looks like.'],
+  ['Audit & quote', 'Receive a proposal outlining the work, expected deliverables, success criteria and costs.'],
+  ['Build & validate', 'We build and test the system with your team before rollout.'],
+  ['Support & improve', 'Track agreed outcomes and improve the system as your business grows.'],
+];
+---
+<Base title="Athena Business" description="Custom AI systems, intelligent automation and enterprise software designed around your business." variant="athena">
+  <ProductNav slot="header" overlay product="Athena Business" productHref={athenaBusiness} accessHref={athenaDiscovery} accessLabel="Discovery call" links={[
+    { href: athenaRoot, label: 'Athena OS' }, { href: '#solutions', label: 'Solutions' }, { href: '#assessment', label: 'Assessment' }, { href: '#packages', label: 'Packages' },
+  ]} />
+  <div class="ao ab">
+    <section class="ab-hero">
+      <div class="ao-wrap ab-hero-grid">
+        <div>
+          <p class="ao-label">Athena Business</p>
+          <h1>Intelligence engineered around your business.</h1>
+          <p>We build AI systems that help your team handle enquiries, prepare reports, automate repetitive tasks and deliver projects faster. Connect the software you already use or let us build the tools you need.</p>
+          <div class="ao-actions"><a class="ao-button" href={athenaDiscovery}>Book a discovery call <span aria-hidden="true">↗</span></a><a class="ao-link" href="#assessment">Estimate your savings <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <aside class="ab-hero-panel">
+          <p class="ao-label">Example · Prepare a customer proposal</p>
+          {workflowExample.map(([title, detail], i) => <div><span>{String(i + 1).padStart(2,'0')}</span><section><h3>{title}</h3><p>{detail}</p></section></div>)}
+        </aside>
+      </div>
+    </section>
+    <section id="solutions" class="ao-section">
+      <div class="ao-wrap">
+        <header class="ao-heading"><p class="ao-label">Private AI · Automation · Custom software</p><h2>What Athena can do for your business.</h2><p>Start with a business problem. We build and test a solution around your existing tools, data and approval requirements. Here are six examples.</p></header>
+        <div class="ab-solutions">{solutions.map(({ title, detail, outcome }) => <article><h3>{title}</h3><p>{detail}</p><p class="ab-solution-outcome">{outcome}</p></article>)}</div>
+      </div>
+    </section>
+    <BusinessAssessment />
+    <section id="delivery-process" class="ao-section ab-process" aria-labelledby="process-title">
+      <div class="ao-wrap">
+        <header class="ao-heading"><p class="ao-label">How we work with you</p><h2 id="process-title">From your first conversation to a working system.</h2><p>Start with a free assessment or a discovery call. We’ll then agree the scope, price and success criteria before implementation begins.</p></header>
+        <ol class="ab-process-steps" role="list">{steps.map(([title, detail], i) => <li><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol>
+      </div>
+    </section>
+    <section id="packages" class="ao-section ab-packages">
+      <div class="ao-wrap">
+        <header class="ao-heading"><p class="ao-label">Commercial engagements</p><h2>Choose the right starting point.</h2><p>Start with one workflow or plan a larger system. These indicative ranges in SGD help you budget before we agree the exact scope and price.</p></header>
+        <div class="ab-package-grid">{packages.map(({ title, price, detail, href, action }) => <article><h3>{title}</h3><strong>{price}</strong><p>{detail}</p><a class="ao-link" href={href ?? athenaDiscovery}>{action ?? 'Discuss this package'} <span aria-hidden="true">↗</span></a></article>)}</div>
+      </div>
+    </section>
+    <section class="ao-section ab-proof">
+      <div class="ao-wrap">
+        <header class="ao-heading"><p class="ao-label">Built by a product founder</p><h2>Experience across software, engineering and finance.</h2><p>Explore the founder’s work and the technology underpinning Athena Business.</p></header>
+        <div class="ab-solutions">
+          <article><h3>DisplayZen</h3><p>Experience building and commercialising digital products, with 10K+ paid downloads and a 4.7/5 rating across 300+ reviews.</p><a class="ao-link" href={appCaseStudy}>View the case study ↗</a></article>
+          <article><h3>Quant’s Trade</h3><p>Specialised financial technology, strategy development and quantitative research.</p><a class="ao-link" href={productLink('/products/quants-trade/')}>Explore Quant’s Trade ↗</a></article>
+          <article><h3>Athena OS</h3><p>The intelligence platform behind our approach to specialist agents, workflow coordination and governed execution.</p><a class="ao-link" href={athenaRoot}>Explore Athena OS ↗</a></article>
+          <article><h3>Arjun Ven</h3><p>Read about the founder’s work, writing and projects.</p><a class="ao-link" href={portfolioLink('/')}>Meet the founder ↗</a></article>
+        </div>
+      </div>
+    </section>
+    <section id="discovery" class="ao-section ab-discovery">
+      <div class="ao-wrap ab-discovery-grid">
+        <div class="ao-heading"><p class="ao-label">Discovery consultation</p><h2>Tell us what slows your business down.</h2><p>In 30 minutes, we’ll discuss the task, your existing software and where AI could save time or reduce manual work.</p></div>
+        <div><h3>Let's talk about your business.</h3><p>Bring an inefficient process, a project idea or a technical challenge. We’ll discuss what can be built and what a sensible first step would cost.</p><a class="ao-button" href={athenaDiscovery}>Book a 30-minute discovery call <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </div>
+  <footer class="ao-footer" slot="footer"><div class="ao-wrap"><a class="ao-brand" href={athenaBusiness}>Athena<span class="ao-os">Business</span></a><nav aria-label="Athena Business resources"><a href={athenaRoot}>Athena OS</a><a href={portfolioLink('/privacy/')}>Privacy</a><a href={athenaSales}>Contact</a></nav></div></footer>
+</Base>

@@ -1,39 +1,29 @@
-import { athenaRoot } from './athena';
+import { athenaAccess, athenaRoot, athenaBusiness } from './athena';
 import type { OsMediaKey } from './athena-os-media';
 
 export const osArchitecture = `${athenaRoot}architecture/`;
+
+export const osPricing = `${athenaRoot}pricing/`;
+export const osResearch = `${athenaRoot}research/`;
+export const accessStatus = 'Free and Pro are planned for individuals. Pricing and usage limits are still being finalised. Business enquiries are open now.';
 
 export const osCopy = {
   hero: {
     category: 'The Autonomous AI Operating System',
     title: 'Intelligence, beyond instruction.',
-    description: 'An autonomous AI operating system that brings intelligence, memory, and execution together. Athena coordinates complex objectives and adapts to how individuals and organizations work, within the controls they set.',
-    primary: 'Explore Athena',
+    description: 'Give Athena a goal. It creates a team of specialist AI agents to research, build software and automate tasks. Review the results while Athena coordinates the work, helping you finish more projects with less manual effort.',
+    primary: 'Try the planner',
     secondary: 'View Plans',
   },
   capabilities: {
     title: 'One operating system. Countless possibilities.',
-    description: 'One workspace brings together the capabilities each objective needs.',
-  },
-  memory: {
-    eyebrow: 'Adaptive intelligence',
-    title: 'Intelligence that learns how to work better.',
-    description: 'Athena is designed to learn from outcomes, refine how its agents work, and develop more capable specialized models over time.',
-    experience: 'Retain relevant decisions, task outcomes, and user corrections so the next task can build on what worked.',
-    optimization: 'Compare results with success criteria. Use the evidence to revise specialist assignments, plans, and reusable skills within approved limits.',
-    evolution: 'AthenaCoder’s research roadmap covers dataset review, fine-tuning, benchmarks, and versioned releases. Automated model-weight updates are unverified.',
+    description: 'Plan a product, build an application, analyse business data or automate a weekly report. Explore the work Athena can coordinate and the deliverables you can review.',
   },
   workflow: {
     eyebrow: 'How Athena works',
-    title: 'See what Athena can accomplish.',
+    title: 'From a goal to work you can review.',
     objective: 'Build an application, develop its brand identity, and prepare a launch campaign.',
     disclosure: 'Illustrative walkthrough · separate Athena OS captures',
-  },
-  agents: {
-    eyebrow: 'Multi-agent intelligence',
-    title: 'The right intelligence. Working as one.',
-    description: 'Athena matches specialists to the work, coordinates their responsibilities, and keeps each contribution within the permissions and resources available.',
-    specialties: ['Research', 'Engineering', 'Analytics', 'Creative work', 'Operations', 'Validation'],
   },
   founder: {
     eyebrow: 'The founder',
@@ -44,8 +34,8 @@ export const osCopy = {
   },
   access: {
     eyebrow: 'Pricing and access',
-    title: 'A place to start. Room to grow.',
-    description: 'Free and Pro are individual plans. Business Essentials is tailored to your organization.',
+    title: 'Start with Athena. Scale with your ambition.',
+    description: accessStatus,
   },
 } as const;
 
@@ -74,7 +64,7 @@ export const capabilities: OsView[] = [
     boundary: 'Publishing, outreach, and ad spend need separate approval and configured integrations.' },
   { id: 'brand', label: 'Branding & creative work', title: 'Give an idea its identity.',
     objective: 'Create a brand for a new product.', copy: 'Define what makes the brand distinct and how it should speak, look, and launch.',
-    media: 'branding', status: 'Illustrative example',
+    media: 'journey-deliver', status: 'Illustrative example',
     output: 'A brand brief, website copy, and launch plan.' },
   { id: 'investigate', label: 'Research & analytics', title: 'Turn evidence into a decision.',
     objective: 'Find where new users abandon onboarding.', copy: 'Compare evidence, test explanations, and turn findings into recommendations.',
@@ -111,9 +101,30 @@ export const workflowViews: readonly DemoStep[] = [
 ];
 
 export const plans = [
-  { id: 'free', title: 'Free', type: 'Individual', summary: 'Explore Athena.', description: 'For individuals exploring Athena through personal projects and core workflows.', cta: 'Contact', href: '#contact' },
-  { id: 'pro', title: 'Pro', type: 'Individual', summary: 'Take on larger personal projects.', description: 'Intended for more substantial personal workflows, with expanded capacity. Plan details are available on request.', cta: 'Contact', href: '#contact', primary: true },
-  { id: 'business-essentials', title: 'Business Essentials', type: 'Custom commercial engagement', summary: 'Built around your organization.', description: 'Custom AI systems, integrations, infrastructure, and intelligent workflows engineered around your organization.', cta: 'Explore Business Solutions', href: '#business-solutions' },
+  {
+    id: 'free', title: 'Free', type: 'Planned individual option',
+    description: 'Explore Athena with a personal workspace and foundational agent workflows.',
+    summary: 'For curious builders and individuals exploring AI-powered work.',
+    example: 'Planned capabilities',
+    steps: ['Personal objective planning and task breakdown', 'Foundational specialist workflows', 'Reviewable project outputs and task history'],
+    cta: 'Ask about Free access', href: athenaAccess + '%20(Free)',
+  },
+  {
+    id: 'pro', title: 'Pro', type: 'Planned individual option', primary: true,
+    description: 'For professionals and builders who need more execution capacity and advanced workflows.',
+    summary: 'For professionals and builders delivering complex projects and recurring work.',
+    example: 'Planned capabilities',
+    steps: ['Expanded specialist-agent execution and higher allowances', 'Multi-stage engineering, research and automation workflows', 'Persistent project context and more advanced integrations'],
+    cta: 'Ask about Pro access', href: athenaAccess + '%20(Pro)',
+  },
+  {
+    id: 'business-essentials', title: 'Athena Business', type: 'Business enquiries open',
+    description: 'Custom AI systems, integrations, and deployments scoped around your organization.',
+    summary: 'For organizations seeking tailored automation, software and private AI infrastructure.',
+    example: 'Custom solutions',
+    steps: ['Workflow assessment, audit and implementation', 'Private AI, custom integrations and enterprise software', 'Deployment, governance and ongoing support'],
+    cta: 'Explore Athena Business', href: athenaBusiness,
+  },
 ];
 
 export const faq = [
@@ -124,9 +135,9 @@ export const faq = [
   { question: 'How does Athena remember and adapt to my work?', answer: 'Approved project context and workflow feedback can inform later plans while leaving model weights unchanged.' },
   { question: 'Is my data private?', answer: 'External providers may receive authorized inputs. Processing and storage depend on the deployment.' },
   { question: 'Can Athena integrate with our software or build custom applications?', answer: 'Business Solutions can scope custom applications, industry tools, and integrations around your existing systems. Feasibility depends on available interfaces, permissions, and project requirements.' },
-  { question: 'How do Athena OS plans and Business Solutions differ?', answer: 'Athena OS is the general-purpose platform. Free and Pro are individual plans. Business Essentials covers custom engineering, deployment, and support built on the same platform.' },
+  { question: 'How do Athena OS plans and Business Solutions differ?', answer: 'Athena OS is the general-purpose platform. Free and Pro are planned individual options. Athena Business covers custom engineering, deployment, and support built on the same platform.' },
   { question: 'Can our business use privately hosted AI?', answer: 'Athena supports configured inference with supported open-weight models. Private deployment and any external provider routing are scoped around your workloads, infrastructure, and data requirements.' },
   { question: 'How are business solutions priced?', answer: 'Pricing is scoped to the engagement and may include discovery, one-time implementation, infrastructure, and ongoing support.' },
   { question: 'Does Athena require constant supervision?', answer: 'Permitted steps can proceed. Sensitive actions can require human approval.' },
-  { question: 'How can I access Athena?', answer: 'Contact us about individual plans or talk to sales about a business deployment.' },
+  { question: 'How can I access Athena?', answer: 'Free and Pro are planned. You can ask about availability or discuss a custom deployment with sales.' },
 ] as const;

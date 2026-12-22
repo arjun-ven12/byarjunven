@@ -11,6 +11,7 @@ const essays = defineCollection({
     draft: z.boolean().default(true),
     featured: z.boolean().default(false),
     announce: z.boolean().default(false),
+    launch: z.boolean().default(false),
     order: z.number().int().default(100),
     tags: z.array(z.string()).default([]),
     related: z.array(z.string().regex(/^(essay|product|research):[a-z0-9][a-z0-9/-]*$/)).default([]),

@@ -1,7 +1,5 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import { athenaRoot } from '../../../lib/athena';
-import '../../../styles/athena-os.css';
+import AthenaOs from '../../../layouts/AthenaOs.astro';
 
 const title = 'Privacy & Security';
 const description = 'How Athena OS routes models, governs work, and separates project memory from model training.';
@@ -37,14 +35,7 @@ const topics = [
   },
 ] as const;
 ---
-<Base {title} {description} variant="athena">
-  <header class="ao-header" slot="header">
-    <div class="ao-wrap ao-nav">
-      <a class="ao-brand" href={athenaRoot}><span class="ao-mark" aria-hidden="true">Λ</span>Athena<span class="ao-os">OS</span></a>
-      <nav aria-label="Athena OS"><a href={athenaRoot + '#privacy'}>Privacy overview</a></nav>
-      <a class="ao-nav-cta" href={athenaRoot + '#access'}>Access <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+<AthenaOs {title} {description}>
   <article class="ao ao-architecture">
     <div class="ao-wrap">
       <header class="ao-heading">
@@ -67,7 +58,4 @@ const topics = [
       </div>
     </div>
   </article>
-  <footer class="ao-footer" slot="footer">
-    <div class="ao-wrap"><a class="ao-link" href={athenaRoot}>← Athena OS overview</a></div>
-  </footer>
-</Base>
+</AthenaOs>

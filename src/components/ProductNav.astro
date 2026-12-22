@@ -1,0 +1,117 @@
+---
+import { portfolioLink } from '../lib/product-links';
+
+interface Props {
+  product: string;
+  productHref: string;
+  accessHref: string;
+  accessLabel?: string;
+  overlay?: boolean;
+  links?: { href: string; label: string }[];
+}
+
+const { product, productHref, accessHref, accessLabel = "Access", overlay = false, links = [] } = Astro.props;
+---
+<header class:list={['product-nav', { 'product-nav-overlay': overlay }]}>
+  <div class="product-nav-inner">
+    <a class="product-nav-brand" href={productHref}>{product}</a>
+    {links.length > 0 && (
+      <nav aria-label={product}>
+        {links.map(({ href, label }) => <a {href}>{label}</a>)}
+      </nav>
+    )}
+    <div class="product-nav-actions">
+      <a class="product-nav-home" href={portfolioLink('/')}>Arjun Ven <span aria-hidden="true">↗</span></a>
+      <a class="product-nav-access" href={accessHref}>{accessLabel}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .product-nav {
+    position: sticky;
+    top: 22px;
+    z-index: 10;
+    width: var(--product-section-width, min(1280px, 90%));
+    margin: 22px auto;
+    border: 1px solid #b9c7d16e;
+    border-radius: 28px;
+    color: #16222b;
+    background: #f6f8fa;
+    box-shadow: 0 8px 28px #111c2414;
+    font-family: var(--sans);
+  }
+  .product-nav-overlay {
+    position: fixed;
+    inset-inline: 0;
+    margin-block: 0;
+    border-color: #b1cbd74a;
+    color: #f5f8fb;
+    background: #10202b;
+    box-shadow: 0 8px 28px #07111b35;
+  }
+  .product-nav-overlay + :global(main) { --product-nav-overlay-space: 80px; }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .product-nav {
+      background: #f6f8fac2;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .product-nav-overlay { background: #10202bc2; }
+  }
+  .product-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 4px 9px 4px clamp(14px, 2vw, 24px);
+    gap: 12px;
+  }
+  .product-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .product-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .product-nav .product-nav-brand { font-size: 1.08rem; font-weight: 800; letter-spacing: -.04em; }
+  .product-nav nav { display: flex; gap: clamp(14px, 2vw, 32px); font-size: .85rem; }
+  .product-nav-actions { display: flex; gap: 6px; }
+  .product-nav .product-nav-home, .product-nav .product-nav-access {
+    gap: .45em;
+    padding-inline: 14px;
+    border: 1px solid #aab9c675;
+    background: #ffffff72;
+    border-radius: 22px;
+    font-size: .85rem;
+  }
+  .product-nav .product-nav-access {
+    background: #16222b;
+    color: #f5f8fb;
+    border-color: transparent;
+  }
+  .product-nav-overlay .product-nav-access { background: #e2eef4; color: #16222b; }
+  .product-nav-overlay .product-nav-home {
+    background: #ffffff12;
+    border-color: #b1cbd74a;
+  }
+  .product-nav + :global(main) :global([id]) { scroll-margin-top: 98px; }
+  @media (max-width: 820px) {
+    .product-nav-inner { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+    .product-nav nav {
+      flex: 1 0 100%;
+      order: 1;
+      overflow-x: auto;
+      gap: 16px;
+      padding-inline: 3px 12px;
+      font-size: .78rem;
+    }
+    .product-nav-inner { column-gap: 8px; }
+    .product-nav .product-nav-home, .product-nav .product-nav-access { padding-inline: 10px; }
+    .product-nav-overlay:has(nav) + :global(main) { --product-nav-overlay-space: 126px; }
+    .product-nav:has(nav) + :global(main) :global([id]) { scroll-margin-top: 146px; }
+  }
+</style>
