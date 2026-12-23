@@ -273,3 +273,11 @@
   --newsletter-ink: var(--ivory);
   --newsletter-cta-fill: var(--ivory);
 }
+
+:root[data-palette="editorial-white"]:has(> body > main > .hero) {
+  --ivory: #faf9f7;
+  --paper: #f6f5f3;
+  --wash: #edeae7;
+  --neutral-rule: #d6d1cd;
+  --line-strong: #c9c4c0;
+}

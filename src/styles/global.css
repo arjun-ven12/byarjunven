@@ -781,7 +781,7 @@ main:has(> .hero) .newsletter h2 { max-width: none; font-size: clamp(1.95rem, 4.
 .hero-margin { min-width: 0; align-self: stretch; display: grid; align-content: center; }
 .hero-margin .hero-art { min-width: 0; }
 .hero-portrait { background: var(--dark); border-color: var(--dark); }
-.hero-portrait img, .about-portrait { filter: grayscale(1); }
+.about-portrait { filter: grayscale(1); }
 
 .philosophy-band { background: var(--philosophy-bg, var(--paper)); }
 .philosophy { padding-block: clamp(54px, 7vw, 98px); }
