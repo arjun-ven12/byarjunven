@@ -21,7 +21,7 @@ const sections = [
         <p>Describe the outcome you want. Get a proposed plan for the work.</p>
         <form action={plannerPath} method="post" data-ao-planner>
           <label for="athena-planner-objective">Your objective</label>
-          <textarea id="athena-planner-objective" name="objective" readonly rows="3" minlength={objectiveMin} maxlength={objectiveMax} aria-describedby="ao-planner-privacy" required placeholder="Build a booking app for independent tutors and plan its pilot launch."></textarea>
+          <textarea id="athena-planner-objective" name="objective" rows="3" minlength={objectiveMin} maxlength={objectiveMax} aria-describedby="ao-planner-privacy" required placeholder="Build a booking app for independent tutors and plan its pilot launch."></textarea>
           <div class="ao-planner-actions">
             <button type="submit" class="ao-button" disabled>Generate Plan</button>
             <p data-planner-status role="status"></p>
@@ -137,22 +137,18 @@ const sections = [
       result.hidden = true;
       editor.hidden = false;
       back.hidden = sampleMode;
-      status.textContent = '';
-      if (sampleMode) button.focus();
-      else input.focus();
+      if (!sampleMode) status.textContent = '';
+      input.focus();
     });
     function showSampleOption() {
       sampleMode = true;
-      input!.readOnly = true;
       button!.type = 'button';
       button!.disabled = false;
       button!.textContent = 'View sample plan';
-      status!.textContent = '';
-      editor!.querySelector('h2')!.textContent = 'See how Athena plans a project.';
-      editor!.querySelector('h2 + p')!.textContent = 'See how a project brief becomes a plan with tasks and review points.';
-      form!.querySelector('label')!.textContent = 'Example objective';
-      form!.querySelector('#ao-planner-privacy')!.textContent = 'This example is prewritten. No request is sent to an AI model.';
-      result!.querySelector('[data-planner-edit]')!.textContent = 'Back to example';
+      status!.textContent = 'Live plan generation is unavailable. You can draft an objective or view a sample plan.';
+      editor!.querySelector('h2 + p')!.textContent = 'Draft an objective or see how Athena plans an example project.';
+      form!.querySelector('#ao-planner-privacy')!.textContent = 'Your draft stays on this page. The sample plan is prewritten.';
+      result!.querySelector('[data-planner-edit]')!.textContent = 'Back to your objective';
       result!.querySelector('.ao-planner-result-top p')!.textContent = 'Sample plan';
       button!.addEventListener('click', () => showPlan({
         objective: 'Launch a booking app for independent tutors',
@@ -179,7 +175,6 @@ const sections = [
       .then(async (response) => response.ok && (await response.json()).available === true)
       .then((available) => {
         if (!available) return showSampleOption();
-        input.readOnly = false;
         button.disabled = false;
         status.textContent = '';
       })
