@@ -32,7 +32,7 @@ const examples = [
     </header>
 
     <div class="ao-business-examples" data-ao-reveal>
-      <ul role="list" aria-label="Custom solution examples" aria-describedby="ao-business-scope">
+      <ul class="ao-business-grid" role="list" aria-label="Custom solution examples" aria-describedby="ao-business-scope">
         {examples.map(({ sector, title, detail }) => (
           <li>
             <p class="ao-business-sector">{sector}</p>
@@ -41,6 +41,14 @@ const examples = [
           </li>
         ))}
       </ul>
+      <div class="ao-business-mobile" aria-label="Custom solution examples">
+        {examples.map(({ sector, title, detail }, index) => (
+          <details name="business-examples" open={index === 0}>
+            <summary><span class="ao-business-sector">{sector}</span><span class="ao-business-summary-title">{title}</span></summary>
+            <p class="ao-business-detail">{detail}</p>
+          </details>
+        ))}
+      </div>
       <p class="ao-business-scope" id="ao-business-scope">Examples are subject to technical feasibility and project scope.</p>
     </div>
 

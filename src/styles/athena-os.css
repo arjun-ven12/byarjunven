@@ -500,3 +500,8 @@ body:has(.ao-landing) {
 }
 
 .ao-hero-business { display: flex; color: var(--ao-mint); }
+
+@media (max-width: 740px) {
+  .ao-landing .ao-hero { padding-block-start: max(108px, calc(62px + var(--product-nav-overlay-space, 0px))); }
+  .ao-private-system .ao-route { display: none; }
+}

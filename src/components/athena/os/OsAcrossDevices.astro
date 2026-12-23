@@ -85,9 +85,11 @@ const steps = [
     .continuity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
   }
   @media (max-width: 680px) {
-    .devices { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .phone { width: min(77%, 252px); margin: 0; justify-self: center; }
-    .continuity { margin-top: 32px; }
+    .devices { grid-template-columns: minmax(0, 1fr); gap: 0; padding-right: 12px; }
+    .desktop, .phone { grid-area: 1 / 1; }
+    .phone { width: clamp(100px, 30%, 155px); margin: 0 -12px -46px 0; justify-self: end; align-self: end; }
+    .phone :global(figcaption) { font-size: .68rem; margin-top: .4rem; }
+    .continuity { margin-top: 75px; }
     .continuity li { gap: 7px; }
   }
   @media (prefers-reduced-motion: no-preference) {

@@ -404,7 +404,7 @@ a.editorial-row:hover h3, .entry-meta .arrow { color: var(--accent); }
 .writing-selection .editorial-list + section, .writing-selection .featured-essay + section { margin-top: 30px; }
 .writing-selection .featured-essay + .editorial-list { margin-top: clamp(14px, 1.6vw, 22px); border-top: 0; }
 .writing-selection section[aria-label="Essays in preparation"] > .editorial-list { border-top: 0; }
-.writing-selection section + section[aria-labelledby="home-upcoming"] { margin-top: clamp(30px, 3.4vw, 52px); }
+.writing-selection section[aria-labelledby="home-upcoming"] { margin-top: clamp(44px, 4.5vw, 72px); }
 .editorial-row h3 { text-wrap: pretty; line-height: 1.13; }
 .writing-selection .editorial-row { padding-block: clamp(15px, 2.2vw, 28px); }
 .editorial-row { transition: color .2s, background-color .2s; }
@@ -1044,4 +1044,8 @@ html:has(.floating-nav) { --nav-scroll-offset: 90px; }
 @media (max-width: 380px) {
   .floating-nav .wordmark { font-size: 1.48rem; }
   .floating-nav .header-cta { padding-inline: 10px; font-size: .75rem; }
+}
+
+@media (max-width: 740px) {
+  #testimonials-title { font-size: clamp(2.15rem, 6.5vw, 3rem); }
 }
