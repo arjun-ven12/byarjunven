@@ -21,7 +21,24 @@
     ]
   },
 
+  "ai": { "binding": "PLANNER_AI" },
+  "d1_databases": [
+    {
+      "binding": "PLANNER_BUDGET",
+      "database_name": "byarjunven-athena-planner",
+      "database_id": "4f67dd89-6974-42c0-b8f9-1c5d90a751c1",
+      "migrations_dir": "migrations/athena-planner"
+    }
+  ],
   "ratelimits": [
+    {
+      "name": "PLANNER_LIMIT",
+      "namespace_id": "21006",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    },
     {
       "name": "SIGNUP_LIMIT",
       "namespace_id": "21001",
@@ -32,6 +49,7 @@
     }
   ],
   "vars": {
+    "PLANNER_ENABLED": "true",
     "MAILERLITE_SOURCE_FIELD": "signup_source"
   },
   "env": {

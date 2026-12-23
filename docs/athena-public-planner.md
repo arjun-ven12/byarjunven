@@ -21,7 +21,7 @@ The internal objective service records reviews and supports replanning. The [pri
 
 ## Deployment
 
-The isolated preview bindings are documented in `wrangler.jsonc`. Apply the budget schema with `npx wrangler d1 migrations apply PLANNER_BUDGET --env preview --remote` before testing. Production leaves the planner disabled until its own AI binding, rate limiter, and separate D1 budget are provisioned and approved. The retired early-access endpoint and form are absent from this implementation. The temporary review database used by the earlier lead-form preview is separate from the planner budget.
+Production and preview use separate D1 budget databases and rate-limit namespaces in `wrangler.jsonc`. Apply the production budget schema with `npx wrangler d1 migrations apply PLANNER_BUDGET --env="" --remote` before deployment. For preview, use `npx wrangler d1 migrations apply PLANNER_BUDGET --env preview --remote`. The retired early-access endpoint and form are absent from this implementation. The temporary review database used by the earlier lead-form preview is separate from the planner budget.
 
 ## Staging verification
 
